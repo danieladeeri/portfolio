@@ -9,16 +9,10 @@ import { copy, site } from '@/lib/site'
 /** The badge on a lanyard that opens the home page. */
 export function Hero() {
   return (
-    <section id="hero" className="column pt-[112px] md:pt-[123px]" data-nav-tuck aria-labelledby="hero-title">
+    <section id="hero" className="column pt-[90px] md:pt-[100px]" data-nav-tuck aria-labelledby="hero-title">
       <div className="badge px-[6px] pb-[22px] pt-[28px] md:px-[9px]">
         <Lanyard />
-        <div className="flex flex-col gap-[26px] rounded-inner bg-card px-[30px] pb-[34px] pt-[26px] shadow-card md:gap-[35px] md:px-[50px] md:pb-[50px] md:pt-[30px]">
-          <div className="flex gap-2.5" aria-hidden>
-            <span className="h-1 flex-1 rounded-full bg-line" />
-            <span className="h-1 flex-1 rounded-full bg-line" />
-            <span className="h-1 flex-1 rounded-full bg-line" />
-          </div>
-
+        <div className="flex flex-col gap-[26px] rounded-inner bg-card px-[30px] pb-[34px] pt-[32px] shadow-card md:gap-[35px] md:px-[50px] md:pb-[50px] md:pt-[46px]">
           <div className="flex items-start gap-[18px]">
             <Image src="/img/avatar.jpg" alt={site.name} width={60} height={60} priority className="size-[54px] rounded-full md:size-[60px]" />
             <div>
