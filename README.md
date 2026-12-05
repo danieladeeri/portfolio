@@ -77,9 +77,11 @@ projects or all articles look, change that one file.
 
 The contact form and newsletter sign-up are server actions in
 `src/app/actions.ts`. They send through [Resend](https://resend.com): contact
-messages are emailed to `CONTACT_TO_EMAIL`, and newsletter sign-ups are added
-to the Resend audience in `RESEND_AUDIENCE_ID`. Both have a hidden honeypot
-field against bots.
+messages are emailed to `CONTACT_TO_EMAIL`, and newsletter sign-ups are saved
+as Resend contacts on the list (segment) in `RESEND_SEGMENT_ID`. Saving
+contacts needs a full-access API key; if it fails, or no list is set, the
+address is emailed to you instead. Both forms have a hidden honeypot field
+against bots.
 
 ## Deploying (Vercel)
 

@@ -12,7 +12,7 @@ const escapeHtml = (value: string) =>
 
 const text = (form: FormData, key: string, max: number) => String(form.get(key) ?? '').trim().slice(0, max)
 
-async function resend(path: string, body: unknown): Promise<boolean> {
+async function resend(path: string, body?: unknown): Promise<boolean> {
   const key = process.env.RESEND_API_KEY
   if (!key) {
     // No email service configured yet: keep local development usable, fail honestly in production.
@@ -24,8 +24,9 @@ async function resend(path: string, body: unknown): Promise<boolean> {
   }
   const res = await fetch(`${RESEND}${path}`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    // Resend turns away requests that don't say what is calling
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'User-Agent': 'portfolio-forms/1.0' },
+    body: body === undefined ? undefined : JSON.stringify(body),
   })
   if (!res.ok) console.error(`[forms] Resend ${path} failed: ${res.status} ${await res.text()}`)
   return res.ok
@@ -60,22 +61,33 @@ export async function sendMessage(_previous: FormState, form: FormData): Promise
     : { status: 'error', message: fallback }
 }
 
-/** Newsletter: adds the address to the Resend audience, or emails it to the owner if none is set up. */
+/** Saves the address as a Resend contact on the newsletter list (a "segment"). */
+async function addToList(email: string, segment: string): Promise<boolean> {
+  if (await resend('/contacts', { email, unsubscribed: false, segments: [{ id: segment }] })) return true
+  // Someone who is already a contact can't be created again: just make sure they are on the list.
+  return resend(`/contacts/${encodeURIComponent(email)}/segments/${segment}`)
+}
+
+/**
+ * Newsletter: adds the address to the list in Resend. If there is no list, or
+ * saving to it fails, the address is emailed to the owner so it is never lost.
+ */
 export async function subscribe(_previous: FormState, form: FormData): Promise<FormState> {
   if (text(form, 'company', 200)) return { status: 'success', message: 'You’re in. Thanks for subscribing!' } // bot trap
 
   const email = text(form, 'email', 200)
   if (!EMAIL.test(email)) return { status: 'error', message: 'Please enter a valid email address.' }
 
-  const audience = process.env.RESEND_AUDIENCE_ID
-  const saved = audience
-    ? await resend(`/audiences/${audience}/contacts`, { email, unsubscribed: false })
-    : await resend('/emails', {
-        from: from(),
-        to: [to()],
-        subject: 'New newsletter subscriber',
-        text: `${email} subscribed to the newsletter on ${site.name}'s portfolio.`,
-      })
+  // RESEND_AUDIENCE_ID is the name this setting had before Resend renamed audiences to segments
+  const segment = process.env.RESEND_SEGMENT_ID || process.env.RESEND_AUDIENCE_ID
+  const saved =
+    (segment ? await addToList(email, segment) : false) ||
+    (await resend('/emails', {
+      from: from(),
+      to: [to()],
+      subject: 'New newsletter subscriber',
+      text: `${email} subscribed to the newsletter on ${site.name}'s portfolio.`,
+    }))
   return saved
     ? { status: 'success', message: 'You’re in. Thanks for subscribing!' }
     : { status: 'error', message: fallback }
