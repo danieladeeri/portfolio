@@ -45,7 +45,7 @@ export default async function HomePage() {
         <Cta />
       </Reveal>
       <Reveal>
-        <ArticlesBlock rows={toRows(articles.slice(0, 3))} heading="Articles" />
+        <ArticlesBlock rows={toRows(articles.slice(0, 5))} heading="Articles" />
       </Reveal>
       <Newsletter />
     </>
