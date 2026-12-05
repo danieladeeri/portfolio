@@ -1,0 +1,61 @@
+import type { Metadata } from 'next'
+
+import { JsonLd } from '@/components/json-ld'
+import { ProjectCard } from '@/components/project-card'
+import { getProjects } from '@/lib/cms'
+import { absoluteUrl, breadcrumbLd, graph, pageMetadata } from '@/lib/seo'
+import { copy } from '@/lib/site'
+
+export const metadata: Metadata = pageMetadata({
+  title: "Projects - Daniel Adeeri's Portfolio",
+  description:
+    'Selected product design, web, brand and motion projects by Daniel Adeeri: case studies covering the problem, the process and the shipped result.',
+  path: '/projects',
+})
+
+export default async function ProjectsPage() {
+  const projects = await getProjects()
+
+  return (
+    <>
+      <section className="column pt-[60px] md:pt-[110px]" aria-labelledby="projects-title">
+        <div className="text-center">
+          <h1 id="projects-title" className="t-50">
+            My work
+          </h1>
+          <p className="t-17 mx-auto mt-[18px] max-w-[280px] text-muted md:mt-6">{copy.workIntro}</p>
+        </div>
+        <ul className="mt-10 flex flex-col gap-2.5 md:mt-[50px]">
+          {projects.map((project, index) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} priority={index === 0} />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <JsonLd
+        data={graph(
+          breadcrumbLd([
+            { name: 'Home', path: '/' },
+            { name: 'Projects', path: '/projects' },
+          ]),
+          {
+            '@type': 'CollectionPage',
+            '@id': `${absoluteUrl('/projects')}#collection`,
+            url: absoluteUrl('/projects'),
+            name: 'Projects',
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: projects.map((project, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                url: absoluteUrl(`/projects/${project.slug}`),
+                name: project.title,
+              })),
+            },
+          },
+        )}
+      />
+    </>
+  )
+}
