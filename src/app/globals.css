@@ -94,12 +94,6 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Set by GlideLinks while a link to a section of this page is followed.
-     Never on all the time: opening a page or going Back must not animate. */
-  html[data-glide] {
-    scroll-behavior: smooth;
-  }
-
   body {
     background: var(--color-page);
     color: var(--color-ink);
@@ -130,9 +124,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html[data-glide] {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
@@ -141,6 +132,19 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* ---------- smooth scrolling (see SmoothScroll) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+/* embeds don't swallow the wheel while the page glides past them */
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 /* ---------- layout ---------- */
