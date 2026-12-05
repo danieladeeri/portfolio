@@ -23,7 +23,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         <h2 id="proof-title" className="t-50">
           There&apos;s proof of work
         </h2>
-        <div className="mt-9 flex items-center rounded-full bg-white p-1 shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <div className="mt-9 flex items-center rounded-full bg-card p-1 shadow-[inset_0_0_0_1px_var(--color-line)]">
           {['/img/proof-1.jpg', '/img/proof-2.jpg', '/img/proof-3.jpg'].map((src, index) => (
             <Image
               key={src}
@@ -31,10 +31,10 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
               alt=""
               width={34}
               height={34}
-              className={`rounded-full ring-2 ring-white ${index ? '-ml-[9px]' : ''}`}
+              className={`rounded-full ring-2 ring-card ${index ? '-ml-[9px]' : ''}`}
             />
           ))}
-          <span className="-ml-[9px] grid size-[34px] place-items-center rounded-full bg-cyan text-dark ring-2 ring-white">
+          <span className="-ml-[9px] grid size-[34px] place-items-center rounded-full bg-cyan text-[#262626] ring-2 ring-card">
             <Icon name="heart" size={16} />
           </span>
         </div>
@@ -47,11 +47,11 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
       <div id="phone" className="relative mx-auto mt-[50px] aspect-[360/750] md:mt-[60px] w-full max-w-[360px]">
         {/* neighbouring cards peeking in from both sides */}
         <span
-          className="absolute right-[calc(100%+33px)] top-0 hidden h-full w-[550px] rounded-card bg-gradient-to-l from-surface to-white md:block"
+          className="absolute right-[calc(100%+33px)] top-0 hidden h-full w-[550px] rounded-card bg-gradient-to-l from-surface to-page md:block"
           aria-hidden
         />
         <span
-          className="absolute left-[calc(100%+33px)] top-0 hidden h-full w-[550px] rounded-card bg-gradient-to-r from-surface to-white md:block"
+          className="absolute left-[calc(100%+33px)] top-0 hidden h-full w-[550px] rounded-card bg-gradient-to-r from-surface to-page md:block"
           aria-hidden
         />
         <Image

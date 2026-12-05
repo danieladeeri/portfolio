@@ -19,7 +19,7 @@ export function SocialLinks({ variant }: { variant: 'bare' | 'circles' }) {
                 : 'grid size-[34px] place-items-center rounded-full bg-surface transition-transform hover:scale-110 [&>img]:opacity-40 hover:[&>img]:opacity-100'
             }
           >
-            <Image src={social.icon} alt="" width={variant === 'bare' ? 21 : 18} height={variant === 'bare' ? 21 : 18} unoptimized />
+            <Image src={social.icon} alt="" width={variant === 'bare' ? 21 : 18} height={variant === 'bare' ? 21 : 18} unoptimized className="dark:invert" />
           </a>
         </li>
       ))}

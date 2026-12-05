@@ -5,7 +5,7 @@ import { ArrowButton } from '@/components/buttons'
 export function Cta() {
   return (
     <section id="banner" className="column mt-[71px] md:mt-[110px]" aria-labelledby="cta-title">
-      <div className="relative isolate flex flex-col items-center justify-center overflow-hidden rounded-inner bg-ink px-[30px] py-16 text-center text-white md:py-20">
+      <div className="relative isolate flex flex-col items-center justify-center overflow-hidden rounded-inner bg-dark px-[30px] py-16 text-center text-white md:py-20">
         <Image
           src="/img/cta-bg.jpg"
           alt=""

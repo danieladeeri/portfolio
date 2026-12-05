@@ -13,7 +13,7 @@ export default function NotFound() {
     <section className="column pt-[72px] md:pt-[145px]" data-nav-tuck aria-labelledby="not-found-title">
       <div className="badge px-[6px] pb-[9px] pt-[41px] md:px-[9px]">
         <Lanyard />
-        <div className="rounded-inner bg-white px-[30px] pb-[40px] pt-[50px] shadow-card md:px-[50px] md:pb-[50px] md:pt-[60px]">
+        <div className="rounded-inner bg-card px-[30px] pb-[40px] pt-[50px] shadow-card md:px-[50px] md:pb-[50px] md:pt-[60px]">
           <p className="font-display text-[110px] font-semibold leading-none tracking-[-0.05em] md:text-[150px]" aria-hidden>
             404
           </p>

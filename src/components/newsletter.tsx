@@ -38,7 +38,7 @@ export function Newsletter() {
           </form>
         )}
         <p className="t-13 mt-[22px] min-h-4 text-muted" aria-live="polite">
-          {state.status === 'error' ? <span className="text-[#b42318]">{state.message}</span> : 'Unsubscribe at any time.'}
+          {state.status === 'error' ? <span className="text-error">{state.message}</span> : 'Unsubscribe at any time.'}
         </p>
       </div>
     </section>

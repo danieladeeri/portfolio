@@ -7,7 +7,7 @@ function Stat({ value, first, second, wrap }: { value: string; first: string; se
     <div className="flex shrink-0 items-center gap-0.5">
       <p className="t-stat relative pr-[15px] md:pr-[18px]">
         {value}
-        <Icon name="plusSharp" size={22} className="absolute -top-2.5 right-0 size-[17px] text-dark md:-top-3.5 md:size-[22px]" />
+        <Icon name="plusSharp" size={22} className="absolute -top-2.5 right-0 size-[17px] text-ink md:-top-3.5 md:size-[22px]" />
         <span className="sr-only">+</span>
       </p>
       <p className={`text-[11px] leading-[1.3] md:text-[14px] ${wrap ? 'max-w-[104px] md:max-w-[150px]' : 'whitespace-nowrap'}`}>

@@ -22,7 +22,7 @@ export function ProjectCard({ project, priority }: { project: ProjectSummary; pr
           {project.logo?.url ? (
             <CmsImage media={project.logo} alt="" sizes="36px" className="size-9 object-contain" />
           ) : (
-            <span className="t-22 text-ink" aria-hidden>
+            <span className="t-22 text-[#171717]" aria-hidden>
               {project.title.charAt(0)}
             </span>
           )}

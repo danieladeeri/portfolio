@@ -12,7 +12,7 @@ function LogoGroup({ hidden }: { hidden?: boolean }) {
             alt={hidden ? '' : client.name}
             width={client.width}
             height={client.height}
-            className="opacity-70 grayscale"
+            className="opacity-70 grayscale dark:invert"
           />
         </li>
       ))}

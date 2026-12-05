@@ -12,7 +12,7 @@ export function Hero() {
     <section id="hero" className="column pt-[58px] md:pt-[123px]" data-nav-tuck aria-labelledby="hero-title">
       <div className="badge px-[6px] pb-[22px] pt-[28px] md:px-[9px]">
         <Lanyard />
-        <div className="flex flex-col gap-[26px] rounded-inner bg-white px-[30px] pb-[34px] pt-[26px] shadow-card md:gap-[35px] md:px-[50px] md:pb-[50px] md:pt-[30px]">
+        <div className="flex flex-col gap-[26px] rounded-inner bg-card px-[30px] pb-[34px] pt-[26px] shadow-card md:gap-[35px] md:px-[50px] md:pb-[50px] md:pt-[30px]">
           <div className="flex gap-2.5" aria-hidden>
             <span className="h-1 flex-1 rounded-full bg-line" />
             <span className="h-1 flex-1 rounded-full bg-line" />

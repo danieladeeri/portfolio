@@ -22,13 +22,13 @@ export function Education({ items }: { items: EducationItem[] }) {
           <span className="absolute left-2 right-0 top-[6px] h-px bg-line" />
           {recent.map((year) => (
             <span key={year} className="relative flex flex-col gap-2">
-              <span className="size-3.5 rounded-full bg-dark" />
+              <span className="size-3.5 rounded-full bg-solid" />
               <span className="t-38">{year}</span>
             </span>
           ))}
           {earlier.map((year) => (
-            <span key={year} className="relative flex flex-col gap-2 pr-8 text-[#cacaca] last:pr-0">
-              <span className="mt-0.5 size-2.5 rounded-full bg-[#cacaca]" />
+            <span key={year} className="relative flex flex-col gap-2 pr-8 text-dim last:pr-0">
+              <span className="mt-0.5 size-2.5 rounded-full bg-dim" />
               <span className="t-18 pb-[9px]">{year}</span>
             </span>
           ))}

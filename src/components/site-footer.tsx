@@ -28,7 +28,7 @@ export async function SiteFooter() {
       </div>
 
       <section id="contact" className="badge mt-10 px-[6px] pb-[17px] pt-[6px] md:px-[9px] md:pb-[26px] md:pt-[9px]" aria-labelledby="contact-title">
-        <div className="flex flex-col gap-7 rounded-tile bg-white px-[30px] pb-[31px] pt-[39px] text-center shadow-card md:gap-12 md:p-[60px]">
+        <div className="flex flex-col gap-7 rounded-tile bg-card px-[30px] pb-[31px] pt-[39px] text-center shadow-card md:gap-12 md:p-[60px]">
           <div>
             <h2 id="contact-title" className="t-50">
               Contact me

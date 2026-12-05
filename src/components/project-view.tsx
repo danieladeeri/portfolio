@@ -11,8 +11,8 @@ import type { Project } from '@/lib/types'
 
 function Fact({ icon, label, children }: { icon: IconName; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-[61px] items-center gap-3 rounded-[41px] bg-white py-[3px] pl-1.5 pr-7 md:min-h-[74px] md:gap-4 md:py-[9px] md:pl-2 md:pr-[30px]">
-      <span className="grid size-[54px] shrink-0 place-items-center rounded-full bg-surface text-black/30 md:size-14">
+    <div className="flex min-h-[61px] items-center gap-3 rounded-[41px] bg-card py-[3px] pl-1.5 pr-7 md:min-h-[74px] md:gap-4 md:py-[9px] md:pl-2 md:pr-[30px]">
+      <span className="grid size-[54px] shrink-0 place-items-center rounded-full bg-surface text-ink/30 md:size-14">
         <Icon name={icon} size={22} />
       </span>
       <dt className="t-14 shrink-0 text-muted">{label}</dt>
@@ -41,7 +41,7 @@ export function ProjectView({ project }: { project: Project }) {
       <header className="column pt-[69px] md:pt-[92px]">
         <div className="badge px-[6px] pb-[9px] pt-[28px] md:px-[9px] md:pt-[41px]">
           <Lanyard />
-          <div className="overflow-hidden rounded-[30px] bg-white shadow-card md:rounded-inner md:px-[21px] md:py-[46px]">
+          <div className="overflow-hidden rounded-[30px] bg-card shadow-card md:rounded-inner md:px-[21px] md:py-[46px]">
             <div className="relative aspect-[358/245] overflow-hidden bg-surface md:aspect-[483/270] md:rounded-[14px]">
               <CmsImage
                 media={project.cover}

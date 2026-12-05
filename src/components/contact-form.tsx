@@ -40,7 +40,7 @@ export function ContactForm() {
       <button type="submit" className="btn btn-dark t-17 w-full justify-center" disabled={pending}>
         {pending ? 'Sending…' : 'Send message'}
       </button>
-      <p role="alert" aria-live="polite" className="t-14 text-center text-[#b42318] empty:hidden">
+      <p role="alert" aria-live="polite" className="t-14 text-center text-error empty:hidden">
         {state.status === 'error' ? state.message : ''}
       </p>
     </form>

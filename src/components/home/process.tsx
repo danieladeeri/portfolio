@@ -39,14 +39,14 @@ export function Process() {
             return (
               <li
                 key={step.title}
-                className="grid grid-cols-[1fr_auto_1fr] items-start gap-x-5 rounded-tile bg-white px-4 py-[34px] md:gap-x-6 md:px-[30px] md:py-11"
+                className="grid grid-cols-[1fr_auto_1fr] items-start gap-x-5 rounded-tile bg-card px-4 py-[34px] md:gap-x-6 md:px-[30px] md:py-11"
               >
                 <div className="text-right">{titleFirst ? title : description}</div>
                 <div className="flex flex-col items-center gap-[18px] pt-0.5" aria-hidden>
-                  <span className="grid size-[22px] place-items-center rounded-full bg-dark">
-                    <span className="size-2 rounded-full bg-white" />
+                  <span className="grid size-[22px] place-items-center rounded-full bg-solid">
+                    <span className="size-2 rounded-full bg-on-solid" />
                   </span>
-                  <span className="text-[20px] leading-none text-dark">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="text-[20px] leading-none text-ink">{String(index + 1).padStart(2, '0')}</span>
                 </div>
                 <div>{titleFirst ? description : title}</div>
               </li>

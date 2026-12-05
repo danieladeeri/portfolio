@@ -8,6 +8,7 @@ import { Nav } from '@/components/nav'
 import { SiteFooter } from '@/components/site-footer'
 import { graph, personLd, websiteLd } from '@/lib/seo'
 import { SITE_URL, site } from '@/lib/site'
+import { THEME_COLORS, themeScript } from '@/lib/theme'
 
 import './globals.css'
 
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: THEME_COLORS.dark,
   width: 'device-width',
   initialScale: 1,
 }
@@ -66,8 +67,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${pixel.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
-        {/* lets scroll-reveal styles apply only when scripts run */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Runs before the first paint: lets scroll-reveal styles apply only when
+            scripts run, and puts back a visitor's light-theme choice (dark is the default). */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a

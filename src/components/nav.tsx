@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { navLinks } from '@/lib/site'
 
 import { Icon } from './icon'
+import { ThemeToggle } from './theme-toggle'
 
 /**
  * Floating pill navigation. On pages that open with the lanyard badge at the
@@ -41,6 +42,7 @@ export function Nav() {
             {link.label}
           </Link>
         ))}
+        <ThemeToggle />
         <Link href="/contact" className="nav-contact" aria-current={pathname === '/contact' ? 'page' : undefined}>
           Contact
         </Link>
