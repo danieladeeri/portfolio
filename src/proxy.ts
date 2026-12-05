@@ -58,8 +58,9 @@ export async function proxy(request: NextRequest) {
   }
   if (slug && (await isPublished(collection, slug))) return NextResponse.next()
 
-  // No route lives at this address, so Next.js renders the not-found page with a 404 status.
-  return NextResponse.rewrite(new URL('/404', request.url))
+  // Show the not-found page. The status is set here because some hosts serve
+  // that page as a plain file, which would otherwise answer "200 OK".
+  return NextResponse.rewrite(new URL('/404', request.url), { status: 404 })
 }
 
 export const config = { matcher: ['/projects/:slug', '/articles/:slug'] }
