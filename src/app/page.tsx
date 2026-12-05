@@ -4,6 +4,7 @@ import { Clients } from '@/components/home/clients'
 import { Cta } from '@/components/home/cta'
 import { Education } from '@/components/home/education'
 import { Experience } from '@/components/home/experience'
+import { GithubActivity } from '@/components/home/github-activity'
 import { Hero } from '@/components/home/hero'
 import { Process } from '@/components/home/process'
 import { Skills } from '@/components/home/skills-section'
@@ -11,19 +12,22 @@ import { Testimonials } from '@/components/home/testimonials'
 import { Work } from '@/components/home/work'
 import { Reveal } from '@/components/reveal'
 import { getArticles, getEducation, getProjects, getTestimonials } from '@/lib/cms'
+import { GITHUB_USER, getContributions } from '@/lib/github'
 import { toRows } from '@/lib/rows'
 
 export default async function HomePage() {
-  const [projects, articles, testimonials, education] = await Promise.all([
+  const [projects, articles, testimonials, education, contributions] = await Promise.all([
     getProjects(),
     getArticles(),
     getTestimonials(),
     getEducation(),
+    getContributions(),
   ])
 
   return (
     <>
       <Hero />
+      {contributions ? <GithubActivity days={contributions} user={GITHUB_USER} /> : null}
       <Clients />
       <Work projects={projects} />
       <Reveal>
