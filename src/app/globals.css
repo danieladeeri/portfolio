@@ -892,9 +892,6 @@ html.lenis body {
   .rv-faint {
     stroke: var(--rv-faint);
   }
-  .rv-soft-fill {
-    fill: var(--rv-stroke);
-  }
   .rv-back {
     fill: var(--color-surface);
     stroke: var(--rv-faint);
@@ -989,12 +986,38 @@ html.lenis body {
     stroke-width: 1.25;
     stroke-linejoin: round;
   }
-  /* the cursor wanders over the card, pausing as if editing each part.
-     Its resting place (also where it stays with reduced motion) is the
-     card's right edge. */
+  /* the revamp log: done, in progress (turning), still to do */
+  .rv-check {
+    fill: var(--rv-faint);
+    stroke: var(--rv-stroke);
+  }
+  .rv-check-mark {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .rv-spin {
+    fill: none;
+    stroke: var(--rv-accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 3.5 3.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rv-spin 4s linear infinite;
+  }
+  .rv-todo {
+    fill: none;
+    stroke: var(--rv-stroke);
+    stroke-width: 1.25;
+  }
+  /* the cursor wanders over the card and the log, pausing as if editing
+     each part. Its resting place (also where it stays with reduced motion)
+     is the card's right edge. */
   .rv-cursor {
-    transform: translate(476px, 222px);
-    animation: rv-wander 14s infinite;
+    transform: translate(476px, 254px);
+    animation: rv-wander 18s infinite;
     animation-timing-function: cubic-bezier(0.55, 0, 0.3, 1);
   }
   .rv-progress {
@@ -1014,23 +1037,32 @@ html.lenis body {
   }
   @keyframes rv-wander {
     0%,
-    10% {
-      transform: translate(476px, 222px); /* right edge handle */
+    8% {
+      transform: translate(476px, 254px); /* right edge handle */
     }
-    24%,
-    36% {
-      transform: translate(318px, 176px); /* the cover image */
+    19%,
+    28% {
+      transform: translate(318px, 216px); /* the cover image */
     }
-    50%,
-    60% {
-      transform: translate(206px, 288px); /* the project title */
+    39%,
+    48% {
+      transform: translate(206px, 328px); /* the project title */
     }
-    74%,
-    84% {
-      transform: translate(392px, 104px); /* the top edge */
+    60%,
+    72% {
+      transform: translate(300px, 546px); /* the step in progress */
+    }
+    84%,
+    91% {
+      transform: translate(392px, 144px); /* the top edge */
     }
     100% {
-      transform: translate(476px, 222px);
+      transform: translate(476px, 254px);
+    }
+  }
+  @keyframes rv-spin {
+    to {
+      transform: rotate(360deg);
     }
   }
   @keyframes rv-progress {
