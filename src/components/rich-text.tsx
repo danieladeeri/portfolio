@@ -52,36 +52,40 @@ function LinkNode({ node, children }: { node: LexicalNode; children: ReactNode }
   )
 }
 
-function Upload({ media }: { media: Media }) {
+type Mark = { 'data-reveal': '' } | undefined
+
+function Upload({ media, mark }: { media: Media; mark: Mark }) {
   if (media.mimeType?.startsWith('video/')) {
     return (
-      <figure>
+      <figure {...mark}>
         <AutoVideo src={media.url} label={media.alt || undefined} controls />
       </figure>
     )
   }
   return (
-    <figure>
+    <figure {...mark}>
       <CmsImage media={media} sizes="(min-width: 40rem) 550px, 100vw" className="h-auto w-full" />
     </figure>
   )
 }
 
-type Options = { headingIds: boolean; used: Set<string> }
+type Options = { headingIds: boolean; used: Set<string>; reveal: boolean }
 
 function renderNodes(nodes: LexicalNode[] | undefined, options: Options): ReactNode {
   return (nodes ?? []).map((node, index) => <Fragment key={index}>{renderNode(node, options)}</Fragment>)
 }
 
-function renderNode(node: LexicalNode, options: Options): ReactNode {
+/** `top` is set for the blocks directly under the root: those are what fade in on scroll. */
+function renderNode(node: LexicalNode, options: Options, top = false): ReactNode {
   const children = () => renderNodes(node.children, options)
+  const mark: Mark = top && options.reveal ? { 'data-reveal': '' } : undefined
   switch (node.type) {
     case 'text':
       return <Text node={node} />
     case 'linebreak':
       return <br />
     case 'paragraph':
-      return node.children?.length ? <p>{children()}</p> : null
+      return node.children?.length ? <p {...mark}>{children()}</p> : null
     case 'heading': {
       const Tag = (['h2', 'h3', 'h4'].includes(node.tag ?? '') ? node.tag : 'h3') as 'h2' | 'h3' | 'h4'
       let id: string | undefined
@@ -91,28 +95,32 @@ function renderNode(node: LexicalNode, options: Options): ReactNode {
         for (let n = 2; options.used.has(id); n++) id = `${base}-${n}`
         options.used.add(id)
       }
-      return <Tag id={id}>{children()}</Tag>
+      return (
+        <Tag id={id} {...mark}>
+          {children()}
+        </Tag>
+      )
     }
     case 'list': {
       const Tag = node.listType === 'number' ? 'ol' : 'ul'
-      return <Tag>{children()}</Tag>
+      return <Tag {...mark}>{children()}</Tag>
     }
     case 'listitem':
       return <li>{children()}</li>
     case 'quote':
-      return <blockquote>{children()}</blockquote>
+      return <blockquote {...mark}>{children()}</blockquote>
     case 'horizontalrule':
-      return <hr />
+      return <hr {...mark} />
     case 'link':
     case 'autolink':
       return <LinkNode node={node}>{children()}</LinkNode>
     case 'upload':
-      return node.value && typeof node.value === 'object' ? <Upload media={node.value} /> : null
+      return node.value && typeof node.value === 'object' ? <Upload media={node.value} mark={mark} /> : null
     case 'block': {
       const fields = (node.fields ?? {}) as { blockType?: string; url?: string; aspectRatio?: string }
       if (fields.blockType === 'embed' && fields.url) {
         return (
-          <figure>
+          <figure {...mark}>
             <Embed url={fields.url} aspectRatio={fields.aspectRatio} title="Embedded video" />
           </figure>
         )
@@ -121,7 +129,7 @@ function renderNode(node: LexicalNode, options: Options): ReactNode {
     }
     case 'table':
       return (
-        <div className="table-scroll">
+        <div className="table-scroll" {...mark}>
           <table>
             <tbody>{children()}</tbody>
           </table>
@@ -140,14 +148,24 @@ function renderNode(node: LexicalNode, options: Options): ReactNode {
   }
 }
 
-type Props = { value: RichTextValue; variant: 'article' | 'project'; className?: string; headingIds?: boolean }
+type Props = {
+  value: RichTextValue
+  variant: 'article' | 'project'
+  className?: string
+  headingIds?: boolean
+  /** each paragraph, heading, list and image fades in on scroll (needs a RevealOnScroll around it) */
+  reveal?: boolean
+}
 
 /** Renders rich text written in the CMS editor. Projects and articles each get one fixed look. */
-export function RichText({ value, variant, className = '', headingIds = false }: Props) {
+export function RichText({ value, variant, className = '', headingIds = false, reveal = false }: Props) {
   if (!value?.root?.children?.length) return null
+  const options: Options = { headingIds, used: new Set(), reveal }
   return (
     <div className={`prose ${variant === 'article' ? 'prose-article' : 'prose-project'} ${className}`}>
-      {renderNodes(value.root.children, { headingIds, used: new Set() })}
+      {value.root.children.map((node, index) => (
+        <Fragment key={index}>{renderNode(node, options, true)}</Fragment>
+      ))}
     </div>
   )
 }

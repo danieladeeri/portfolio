@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { BackLink } from '@/components/buttons'
 import { CmsImage } from '@/components/cms-image'
 import { Embed } from '@/components/embed'
+import { RevealOnScroll } from '@/components/reveal-on-scroll'
 import { RichText } from '@/components/rich-text'
 import { longDate, shortDate } from '@/lib/format'
 import { site } from '@/lib/site'
@@ -11,10 +12,12 @@ import type { Article } from '@/lib/types'
 /**
  * The one template every article uses, top to bottom:
  * back link → title → author and date → excerpt → cover (image or video) → body.
+ *
+ * The cover and each block of the body are marked `data-reveal` and fade in on scroll.
  */
 export function ArticleView({ article }: { article: Article }) {
   return (
-    <article className="column pt-[60px] md:pt-[110px]">
+    <RevealOnScroll as="article" className="column pt-[60px] md:pt-[110px]">
       <div className="text-inset-read">
         <BackLink href="/articles">Back to articles</BackLink>
 
@@ -33,11 +36,11 @@ export function ArticleView({ article }: { article: Article }) {
       </div>
 
       {article.coverVideoUrl ? (
-        <div className="mx-2.5 mt-10 overflow-hidden rounded-[30px] md:mx-0 md:mt-[80px]">
+        <div className="mx-2.5 mt-10 overflow-hidden rounded-[30px] md:mx-0 md:mt-[80px]" data-reveal="">
           <Embed url={article.coverVideoUrl} title={article.title} />
         </div>
       ) : article.cover?.url ? (
-        <figure className="mx-2.5 mt-10 overflow-hidden rounded-[30px] bg-surface md:mx-0 md:mt-[80px]">
+        <figure className="mx-2.5 mt-10 overflow-hidden rounded-[30px] bg-surface md:mx-0 md:mt-[80px]" data-reveal="">
           <CmsImage
             media={article.cover}
             alt={article.cover.alt || article.title}
@@ -48,7 +51,7 @@ export function ArticleView({ article }: { article: Article }) {
         </figure>
       ) : null}
 
-      <RichText value={article.body} variant="article" headingIds className="text-inset-read mt-10 md:mt-[80px]" />
-    </article>
+      <RichText value={article.body} variant="article" headingIds reveal className="text-inset-read mt-10 md:mt-[80px]" />
+    </RevealOnScroll>
   )
 }

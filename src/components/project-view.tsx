@@ -4,6 +4,7 @@ import { Icon } from '@/components/icon'
 import type { IconName } from '@/components/icon-paths'
 import { Lanyard } from '@/components/lanyard'
 import { Gallery, ProjectBlock } from '@/components/project-blocks'
+import { RevealOnScroll } from '@/components/reveal-on-scroll'
 import { RichText } from '@/components/rich-text'
 import { shortDate, slugify } from '@/lib/format'
 import type { Project } from '@/lib/types'
@@ -24,6 +25,8 @@ function Fact({ icon, label, children }: { icon: IconName; label: string; childr
  * The one template every case study uses, top to bottom:
  * badge (cover + facts) → title → summary → links → showcase → overview →
  * table of contents → sections. Anything a project leaves empty is skipped.
+ *
+ * Everything below the badge is marked `data-reveal` and fades in on scroll.
  */
 export function ProjectView({ project }: { project: Project }) {
   const sections = (project.sections ?? [])
@@ -34,7 +37,7 @@ export function ProjectView({ project }: { project: Project }) {
   const showcase = project.showcase ?? []
 
   return (
-    <article>
+    <RevealOnScroll as="article">
       <header className="column pt-[69px] md:pt-[92px]">
         <div className="badge px-[6px] pb-[9px] pt-[28px] md:px-[9px] md:pt-[41px]">
           <Lanyard />
@@ -79,7 +82,7 @@ export function ProjectView({ project }: { project: Project }) {
       </header>
 
       <div className="column mt-[51px] md:mt-[80px]">
-        <div className="text-inset-read">
+        <div className="text-inset-read" data-reveal="">
           <h1 className="t-50">{project.title}</h1>
           <RichText value={project.summary} variant="project" className="mt-[18px] md:mt-[30px]" />
 
@@ -107,14 +110,14 @@ export function ProjectView({ project }: { project: Project }) {
         ) : null}
 
         {overview.map((item) => (
-          <section key={item.id ?? item.heading} className="text-inset-read mt-5 md:mt-[44px]">
+          <section key={item.id ?? item.heading} className="text-inset-read mt-5 md:mt-[44px]" data-reveal="">
             <h2 className="t-26 text-ink">{item.heading}</h2>
             <RichText value={item.body} variant="project" className="mt-3" />
           </section>
         ))}
 
         {sections.length > 1 ? (
-          <nav className="text-inset-read mt-5 md:mt-[44px]" aria-labelledby="project-activities">
+          <nav className="text-inset-read mt-5 md:mt-[44px]" aria-labelledby="project-activities" data-reveal="">
             <h2 id="project-activities" className="t-26">
               Project Activities
             </h2>
@@ -133,7 +136,7 @@ export function ProjectView({ project }: { project: Project }) {
 
         {sections.map((section) => (
           <section key={section.anchor} id={section.anchor} className="mt-[50px] md:mt-[90px]" aria-labelledby={`${section.anchor}-title`}>
-            <h2 id={`${section.anchor}-title`} className="t-26 text-inset-read">
+            <h2 id={`${section.anchor}-title`} className="t-26 text-inset-read" data-reveal="">
               {section.title}
             </h2>
             <div className="mt-4 flex flex-col gap-[30px]">
@@ -146,6 +149,6 @@ export function ProjectView({ project }: { project: Project }) {
           </section>
         ))}
       </div>
-    </article>
+    </RevealOnScroll>
   )
 }

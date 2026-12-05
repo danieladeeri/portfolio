@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 import { safeAspect } from '@/lib/format'
 import type { GalleryImage, SectionBlock } from '@/lib/types'
 
@@ -24,6 +26,15 @@ const layoutSizes = (items: GalleryImage[]): ('full' | 'half')[] => {
   return sizes
 }
 
+/** Marks the right-hand image of each pair: it fades in just after the left one. */
+const rightHandOnes = (sizes: ('full' | 'half')[]): boolean[] => {
+  let column = 0
+  return sizes.map((size) => {
+    column = size === 'half' ? column + 1 : 0
+    return size === 'half' && column % 2 === 0
+  })
+}
+
 /**
  * Images in a case study. Every project uses this one component, so widths,
  * spacing and corner radius are identical everywhere. A lone "half" image at
@@ -34,11 +45,18 @@ export function Gallery({ images, eager }: { images: GalleryImage[]; eager?: boo
   if (!items.length) return null
 
   const sizes = layoutSizes(items)
+  const second = rightHandOnes(sizes)
 
   return (
     <div className="breakout gallery">
       {items.map((item, index) => (
-        <figure key={item.id ?? index} className="gallery-item" data-size={sizes[index]}>
+        <figure
+          key={item.id ?? index}
+          className="gallery-item"
+          data-size={sizes[index]}
+          data-reveal=""
+          style={second[index] ? ({ '--reveal-delay': '90ms' } as CSSProperties) : undefined}
+        >
           <CmsImage
             media={item.image}
             sizes={sizes[index] === 'full' ? '(min-width: 78rem) 1180px, 100vw' : '(min-width: 78rem) 585px, (min-width: 40rem) 50vw, 100vw'}
@@ -54,13 +72,13 @@ export function Gallery({ images, eager }: { images: GalleryImage[]; eager?: boo
 export function ProjectBlock({ block, context }: { block: SectionBlock; context: string }) {
   switch (block.blockType) {
     case 'richText':
-      return <RichText value={block.content} variant="project" />
+      return <RichText value={block.content} variant="project" reveal />
     case 'gallery':
       return <Gallery images={block.images ?? []} />
     case 'video':
       return block.video?.url ? (
         <div className="breakout">
-          <div className="gallery-item" style={{ aspectRatio: safeAspect(block.aspectRatio) }}>
+          <div className="gallery-item" data-reveal="" style={{ aspectRatio: safeAspect(block.aspectRatio) }}>
             <AutoVideo
               src={block.video.url}
               label={block.video.alt || `${context} video`}
@@ -72,7 +90,7 @@ export function ProjectBlock({ block, context }: { block: SectionBlock; context:
       ) : null
     case 'embed':
       return (
-        <div className="breakout">
+        <div className="breakout" data-reveal="">
           <Embed url={block.url} aspectRatio={block.aspectRatio} title={`${context} video`} />
         </div>
       )
