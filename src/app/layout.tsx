@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
 import { Geist_Pixel, Manrope } from 'next/font/google'
 
+import { GlideLinks } from '@/components/glide-links'
 import { JsonLd } from '@/components/json-ld'
 import { Nav } from '@/components/nav'
 import { SiteFooter } from '@/components/site-footer'
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </Suspense>
         <main id="main">{children}</main>
         <SiteFooter />
+        <GlideLinks />
         <JsonLd data={graph(personLd(), websiteLd())} />
       </body>
     </html>
