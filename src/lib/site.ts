@@ -7,8 +7,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://danieladee
 export const site = {
   name: 'Daniel Adeeri',
   fullName: 'Daniel Adeeri, PMP®',
-  role: 'Design, Engineering, Product & AI',
-  shortRole: 'Design, Product & AI',
+  role: 'Design Engineering & Products',
   title: 'Daniel Adeeri, PMP® | Design, Product, & AI',
   description:
     'I design and build products, brands and digital experiences from 0 to 1. I do my best work in Product, web, brand, motion design, team & product leadership, AI training and evaluation.',
@@ -123,7 +122,7 @@ export const processSteps = [
 export const copy = {
   heroHeadline: 'I design and build products, brands & digital experiences that deliver real results.',
   heroBody:
-    "I've led product and development teams to ship from 0 to 1 and scale existing systems. I collaborate with AI labs to train and evaluate AI models, outputs, and systems for design and other real-world use cases, drawing on my human expertise. I also write and talk about emerging tech.",
+    "I've led product and development teams to ship from 0 to 1 and scale existing systems. I collaborate with AI labs to train and evaluate AI models, outputs, and systems for design and other real-world use cases. I also write and talk about emerging tech.",
   workIntro: 'Check out some of my favorite & most recent projects.',
   articlesIntro:
     'Where I share my ideas, updates, insights, and perspective on technology, design, AI, creativity, and growth.',

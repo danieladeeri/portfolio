@@ -21,7 +21,7 @@ export async function SiteFooter() {
       <div className="flex flex-col items-center text-center">
         <Image src="/img/avatar.jpg" alt={site.name} width={70} height={70} className="size-[66px] rounded-full md:size-[70px]" />
         <p className="t-22 mt-4">{site.fullName}</p>
-        <p className="t-14 mt-1 text-muted">{site.shortRole}</p>
+        <p className="t-14 mt-1 text-muted">{site.role}</p>
         <div className="mt-4 md:mt-5">
           <SocialLinks variant="circles" />
         </div>
