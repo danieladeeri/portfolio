@@ -8,7 +8,7 @@ export const site = {
   name: 'Daniel Adeeri',
   fullName: 'Daniel Adeeri, PMP®',
   role: 'Design Engineering & Products',
-  title: 'Daniel Adeeri, PMP® | Design, Product, & AI',
+  title: 'Daniel Adeeri, PMP® | Design Engineering & Products',
   description:
     'I design and build products, brands and digital experiences from 0 to 1. I do my best work in Product, web, brand, motion design, team & product leadership, AI training and evaluation.',
   email: 'hello@danieladeeri.com',
