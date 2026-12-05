@@ -178,13 +178,13 @@ function RevampIllustration() {
         Revamp in progress
       </text>
 
-      {/* progress, bottom right */}
-      <rect x="352" y={H - 52} width="184" height="30" rx="15" className="rv-chip" />
-      <text x="368" y={H - 32.5} className="rv-sans rv-muted-fill">
+      {/* progress, centred along the bottom */}
+      <rect x={(W - 184) / 2} y={H - 52} width="184" height="30" rx="15" className="rv-chip" />
+      <text x={(W - 184) / 2 + 16} y={H - 32.5} className="rv-sans rv-muted-fill">
         Rebuilding
       </text>
-      <rect x="446" y={H - 40} width="74" height="6" rx="3" className="rv-track" />
-      <rect x="446" y={H - 40} width="74" height="6" rx="3" className="rv-accent-fill rv-progress" />
+      <rect x={(W - 184) / 2 + 94} y={H - 40} width="74" height="6" rx="3" className="rv-track" />
+      <rect x={(W - 184) / 2 + 94} y={H - 40} width="74" height="6" rx="3" className="rv-accent-fill rv-progress" />
 
       {/* someone at work on it: drawn with the pointer's tip at 0,0; the
           stylesheet moves it around the card and the log (rv-wander) */}
