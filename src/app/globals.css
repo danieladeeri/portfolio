@@ -93,13 +93,6 @@
     scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
-  /* On pages that open with the lanyard badge (home, 404), pulling down at
-     the top doesn't stretch the page, so the strap always runs off the top
-     edge instead of showing where it ends. */
-  html:has([data-nav-tuck]),
-  html:has([data-nav-tuck]) body {
-    overscroll-behavior-y: none;
-  }
 
   body {
     background: var(--color-page);
