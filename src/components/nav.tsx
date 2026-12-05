@@ -12,10 +12,15 @@ import { ThemeToggle } from './theme-toggle'
 /**
  * Floating pill navigation. On pages that open with the lanyard badge at the
  * very top (home, 404) it stays tucked away and flips in once you scroll.
+ *
+ * The page is sent from the server before it knows which page it is on, so
+ * `hidden` starts unknown (null) and the stylesheet keeps the nav tucked away
+ * on badge pages until the browser takes over. Starting from a guess instead
+ * left the server's "shown" in place on the home page after load.
  */
 export function Nav() {
   const pathname = usePathname()
-  const [hidden, setHidden] = useState(pathname === '/')
+  const [hidden, setHidden] = useState<boolean | null>(null)
 
   useEffect(() => {
     const tucksAway = () => {
@@ -33,7 +38,7 @@ export function Nav() {
 
   return (
     <header className="nav-wrap">
-      <nav className="nav-pill t-15" aria-label="Main" data-hidden={hidden} inert={hidden}>
+      <nav className="nav-pill t-15" aria-label="Main" data-hidden={hidden ?? undefined} inert={hidden ?? undefined}>
         <Link href="/" aria-label="Home" className="nav-link grid place-items-center" aria-current={pathname === '/' ? 'page' : undefined}>
           <Icon name="home" size={20} />
         </Link>

@@ -93,6 +93,13 @@
     scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
+  /* On pages that open with the lanyard badge (home, 404), pulling down at
+     the top doesn't stretch the page, so the strap always runs off the top
+     edge instead of showing where it ends. */
+  html:has([data-nav-tuck]),
+  html:has([data-nav-tuck]) body {
+    overscroll-behavior-y: none;
+  }
 
   body {
     background: var(--color-page);
@@ -298,7 +305,8 @@ html.lenis body {
       transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.3s ease;
   }
-  .nav-pill[data-hidden="true"] {
+  .nav-pill[data-hidden="true"],
+  :root:has([data-nav-tuck]) .nav-pill:not([data-hidden]) {
     transform: translateY(-72px) rotateX(90deg);
     opacity: 0;
     pointer-events: none;
