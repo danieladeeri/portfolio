@@ -1,6 +1,6 @@
 import { SkillsAccordion } from './skills'
 
-export function Skills({ heading = 'Skill Set', tight = false }: { heading?: string; tight?: boolean }) {
+export function Skills({ heading = 'Skill Set' }: { heading?: string }) {
   return (
     <section id="services" className="column mt-[95px] md:mt-[100px]" aria-labelledby="services-title">
       <div className="text-center">
@@ -14,8 +14,8 @@ export function Skills({ heading = 'Skill Set', tight = false }: { heading?: str
           </a>
         </p>
       </div>
-      {/* on the phone home page the list sits directly under the intro */}
-      <div className={`text-inset ${tight ? 'max-md:-mt-[50px]' : 'max-md:-mt-[10px]'}`}>
+      {/* on phones the list sits a little closer to the intro than on desktop */}
+      <div className="text-inset max-md:-mt-[18px]">
         <SkillsAccordion />
       </div>
     </section>

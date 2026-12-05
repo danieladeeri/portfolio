@@ -27,7 +27,7 @@ export default async function HomePage() {
       <Clients />
       <Work projects={projects} />
       <Reveal>
-        <Skills tight />
+        <Skills />
       </Reveal>
       <Reveal>
         <Process />
