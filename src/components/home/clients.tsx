@@ -24,7 +24,7 @@ function LogoGroup({ hidden }: { hidden?: boolean }) {
 export function Clients() {
   return (
     <section className="column mt-[48px] md:mt-[100px]" aria-label="Clients I have worked with">
-      <p className="t-13 text-inset text-muted">Worked with:</p>
+      <p className="t-13 text-center text-muted">Worked with:</p>
       <div className="marquee mt-[26px]">
         <div className="marquee-track">
           <LogoGroup />
