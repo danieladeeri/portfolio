@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="column pt-[112px] md:pt-[145px]" data-nav-tuck aria-labelledby="not-found-title">
+    <section className="column pt-[90px] md:pt-[100px]" data-nav-tuck aria-labelledby="not-found-title">
       <div className="badge px-[6px] pb-[9px] pt-[41px] md:px-[9px]">
         <Lanyard />
         <div className="rounded-inner bg-card px-[30px] pb-[40px] pt-[50px] shadow-card md:px-[50px] md:pb-[50px] md:pt-[60px]">

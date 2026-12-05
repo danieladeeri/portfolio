@@ -38,7 +38,7 @@ export function ProjectView({ project }: { project: Project }) {
 
   return (
     <RevealOnScroll as="article">
-      <header className="column pt-[112px] md:pt-[92px]">
+      <header className="column pt-[90px] md:pt-[100px]">
         <div className="badge px-[6px] pb-[9px] pt-[28px] md:px-[9px] md:pt-[41px]">
           <Lanyard />
           <div className="overflow-hidden rounded-[30px] bg-card shadow-card md:rounded-inner md:px-[21px] md:py-[46px]">
