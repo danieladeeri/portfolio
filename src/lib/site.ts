@@ -37,7 +37,6 @@ export const clients = [
   { name: 'GTCO', src: '/img/clients/gtco.png', width: 27, height: 27 },
   { name: 'Access', src: '/img/clients/access.png', width: 76, height: 19 },
   { name: 'bem', src: '/img/clients/bem.png', width: 77, height: 20 },
-  { name: 'Client', src: '/img/clients/client-6.png', width: 118, height: 25 },
 ] as const
 
 export type SkillIcon =
