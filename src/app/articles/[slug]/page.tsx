@@ -19,6 +19,8 @@ export const instant = false
 // Every published article is built ahead of time; new ones are built on first visit.
 export async function generateStaticParams() {
   const articles = await getArticles()
+  // The build needs at least one entry; with nothing published this placeholder just renders "not found".
+  if (!articles.length) return [{ slug: '__none__' }]
   return articles.map((article) => ({ slug: article.slug }))
 }
 

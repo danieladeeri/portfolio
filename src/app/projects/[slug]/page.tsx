@@ -19,6 +19,8 @@ export const instant = false
 // Every published project is built ahead of time; new ones are built on first visit.
 export async function generateStaticParams() {
   const projects = await getProjects()
+  // The build needs at least one entry; with nothing published this placeholder just renders "not found".
+  if (!projects.length) return [{ slug: '__none__' }]
   return projects.map((project) => ({ slug: project.slug }))
 }
 

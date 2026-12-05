@@ -871,6 +871,176 @@ html.lenis body {
     transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* ---------- work revamp illustration (WorkRevamp) ---------- */
+  .rv-frame {
+    --rv-stroke: color-mix(in srgb, var(--color-ink) 26%, transparent);
+    --rv-faint: color-mix(in srgb, var(--color-ink) 11%, transparent);
+    /* the highlight colour: a neutral grey, not a hue */
+    --rv-accent: color-mix(in srgb, var(--color-ink) 58%, transparent);
+    overflow: hidden;
+    border-radius: var(--radius-inner);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+  .rv-dot {
+    fill: color-mix(in srgb, var(--color-ink) 16%, transparent);
+  }
+  .rv-stroke {
+    stroke: var(--rv-stroke);
+  }
+  .rv-faint {
+    stroke: var(--rv-faint);
+  }
+  .rv-soft-fill {
+    fill: var(--rv-stroke);
+  }
+  .rv-back {
+    fill: var(--color-surface);
+    stroke: var(--rv-faint);
+    stroke-dasharray: 3 5;
+  }
+  .rv-card {
+    fill: var(--color-card);
+    stroke: var(--rv-faint);
+  }
+  .rv-cover {
+    fill: var(--color-surface);
+    stroke: var(--rv-faint);
+  }
+  .rv-bar {
+    fill: var(--color-surface);
+    stroke: var(--rv-faint);
+  }
+  .rv-logo {
+    fill: var(--rv-faint);
+    stroke: var(--rv-stroke);
+  }
+  .rv-text {
+    fill: var(--rv-stroke);
+  }
+  .rv-text-soft {
+    fill: var(--rv-faint);
+  }
+  .rv-select {
+    fill: none;
+    stroke: var(--rv-accent);
+    stroke-width: 1.25;
+    stroke-dasharray: 6 5;
+    animation: rv-march 1.1s linear infinite;
+  }
+  .rv-handle {
+    fill: var(--color-card);
+    stroke: var(--rv-accent);
+    stroke-width: 1.25;
+  }
+  .rv-wire {
+    fill: none;
+    stroke: var(--rv-stroke);
+    stroke-width: 1;
+  }
+  .rv-flow {
+    fill: none;
+    stroke: var(--rv-accent);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-dasharray: 3 22;
+    animation: rv-flow 1.6s linear infinite;
+  }
+  .rv-chip {
+    fill: var(--color-card);
+    stroke: var(--rv-faint);
+  }
+  .rv-track {
+    fill: var(--rv-faint);
+  }
+  .rv-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .rv-sans {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    letter-spacing: -0.03em;
+  }
+  .rv-label {
+    fill: var(--color-muted);
+    font-size: 11px;
+  }
+  .rv-ink-fill {
+    fill: var(--color-ink);
+  }
+  .rv-muted-fill {
+    fill: var(--color-muted);
+  }
+  .rv-accent-fill {
+    fill: var(--rv-accent);
+  }
+  .rv-tag {
+    fill: var(--color-solid);
+  }
+  .rv-on-tag {
+    fill: var(--color-on-solid);
+  }
+  .rv-cursor-arrow {
+    fill: var(--color-ink);
+    stroke: var(--color-surface);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  /* the cursor wanders over the card, pausing as if editing each part.
+     Its resting place (also where it stays with reduced motion) is the
+     card's right edge. */
+  .rv-cursor {
+    transform: translate(476px, 222px);
+    animation: rv-wander 14s infinite;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.3, 1);
+  }
+  .rv-progress {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: rv-progress 3.4s ease-in-out infinite alternate;
+  }
+  @keyframes rv-march {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+  @keyframes rv-flow {
+    to {
+      stroke-dashoffset: -50;
+    }
+  }
+  @keyframes rv-wander {
+    0%,
+    10% {
+      transform: translate(476px, 222px); /* right edge handle */
+    }
+    24%,
+    36% {
+      transform: translate(318px, 176px); /* the cover image */
+    }
+    50%,
+    60% {
+      transform: translate(206px, 288px); /* the project title */
+    }
+    74%,
+    84% {
+      transform: translate(392px, 104px); /* the top edge */
+    }
+    100% {
+      transform: translate(476px, 222px);
+    }
+  }
+  @keyframes rv-progress {
+    from {
+      transform: scaleX(0.25);
+    }
+    to {
+      transform: scaleX(0.9);
+    }
+  }
+
   /* ---------- client logo marquee ---------- */
   .marquee {
     overflow: hidden;

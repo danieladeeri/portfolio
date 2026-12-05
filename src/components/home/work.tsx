@@ -1,8 +1,30 @@
 import { ProjectCard } from '@/components/project-card'
+import { WorkRevamp } from '@/components/work-revamp'
 import type { ProjectSummary } from '@/lib/types'
 
-/** Selected projects. The cards stick and stack over each other as you scroll. */
+/**
+ * Selected projects. The cards stick and stack over each other as you scroll.
+ * With nothing published it says the work is being revamped instead.
+ */
 export function Work({ projects }: { projects: ProjectSummary[] }) {
+  if (!projects.length) {
+    return (
+      <section id="work" className="column mt-[76px] md:mt-[113px]" aria-labelledby="work-title">
+        <div className="text-center">
+          <h2 id="work-title" className="t-50">
+            My work
+          </h2>
+          <p className="t-17 mx-auto mt-6 max-w-[380px] text-balance text-muted">
+            My portfolio is currently being revamped. New case studies are on the way.
+          </p>
+        </div>
+        <div className="mt-[50px]">
+          <WorkRevamp />
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="work" className="column mt-[76px] md:mt-[113px]" aria-labelledby="work-title">
       <div className="text-center">

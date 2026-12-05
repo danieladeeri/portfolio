@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { JsonLd } from '@/components/json-ld'
 import { ProjectCard } from '@/components/project-card'
+import { WorkRevamp } from '@/components/work-revamp'
 import { getProjects } from '@/lib/cms'
 import { absoluteUrl, breadcrumbLd, graph, pageMetadata } from '@/lib/seo'
 import { copy } from '@/lib/site'
@@ -23,15 +24,27 @@ export default async function ProjectsPage() {
           <h1 id="projects-title" className="t-50">
             My work
           </h1>
-          <p className="t-17 mx-auto mt-[18px] max-w-[280px] text-muted md:mt-6">{copy.workIntro}</p>
+          {projects.length ? (
+            <p className="t-17 mx-auto mt-[18px] max-w-[280px] text-muted md:mt-6">{copy.workIntro}</p>
+          ) : (
+            <p className="t-17 mx-auto mt-[18px] max-w-[380px] text-balance text-muted md:mt-6">
+              My portfolio is currently being revamped. New case studies are on the way.
+            </p>
+          )}
         </div>
-        <ul className="mt-10 flex flex-col gap-2.5 md:mt-[50px]">
-          {projects.map((project, index) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} priority={index === 0} />
-            </li>
-          ))}
-        </ul>
+        {projects.length ? (
+          <ul className="mt-10 flex flex-col gap-2.5 md:mt-[50px]">
+            {projects.map((project, index) => (
+              <li key={project.slug}>
+                <ProjectCard project={project} priority={index === 0} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-10 md:mt-[50px]">
+            <WorkRevamp />
+          </div>
+        )}
       </section>
       <JsonLd
         data={graph(
