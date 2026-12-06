@@ -32,12 +32,7 @@ export function Work({ projects }: { projects: ProjectSummary[] }) {
         <h2 id="work-title" className="t-50">
           My work
         </h2>
-        <p className="t-17 mt-6 text-muted">
-          A few selected works. More projects on{' '}
-          <a href="https://contra.com/danieladeeri" target="_blank" rel="noopener noreferrer" className="text-blue hover:underline">
-            Contra
-          </a>
-        </p>
+        <p className="t-17 mt-6 text-muted">A few selected works.</p>
       </div>
       <ul className="project-stack mt-[50px]">
         {projects.map((project, index) => (

@@ -23,7 +23,7 @@ export function WorkRevamp({ afterProjects = false }: { afterProjects?: boolean 
       <div className="mt-8 flex flex-col items-center text-center md:mt-10">
         <p className="t-17 max-w-[360px] text-balance text-muted">
           {afterProjects
-            ? 'In the meantime, you can view more of my work on Contra.'
+            ? 'You can view more of my work on Contra.'
             : 'In the meantime, you can view some of my work on Contra.'}
         </p>
         <div className="mt-6">
