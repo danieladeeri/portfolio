@@ -9,7 +9,7 @@ import { copy, site } from '@/lib/site'
 /** The badge on a lanyard that opens the home page. */
 export function Hero() {
   return (
-    <section id="hero" className="column pt-[90px] md:pt-[100px]" data-nav-tuck aria-labelledby="hero-title">
+    <section id="hero" className="column pt-[90px] md:pt-[100px]" aria-labelledby="hero-title">
       <div className="badge px-[6px] pb-[22px] pt-[28px] md:px-[9px]">
         <Lanyard />
         <div className="flex flex-col gap-[26px] rounded-inner bg-card px-[30px] pb-[34px] pt-[32px] shadow-card md:gap-[35px] md:px-[50px] md:pb-[50px] md:pt-[46px]">

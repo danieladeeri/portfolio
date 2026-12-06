@@ -9,29 +9,37 @@ import { navLinks } from '@/lib/site'
 import { Icon } from './icon'
 import { ThemeToggle } from './theme-toggle'
 
+/** How far down the page you scroll before the nav flips in, in pixels. */
+const REVEAL_AT = 90
+
 /**
- * Floating pill navigation. On pages that open with the lanyard badge at the
- * very top (home, 404) it stays tucked away and flips in once you scroll.
+ * Floating pill navigation. On every page it stays tucked away at the very
+ * top and flips in once you scroll. A page too short to scroll that far shows
+ * it straight away, so the nav is never out of reach.
  *
- * The page is sent from the server before it knows which page it is on, so
  * `hidden` starts unknown (null) and the stylesheet keeps the nav tucked away
- * on badge pages until the browser takes over. Starting from a guess instead
- * left the server's "shown" in place on the home page after load.
+ * until the browser takes over, so it never shows for a moment on load.
  */
 export function Nav() {
   const pathname = usePathname()
   const [hidden, setHidden] = useState<boolean | null>(null)
 
   useEffect(() => {
-    const tucksAway = () => {
-      if (pathname === '/') return true
-      const marker = document.querySelector<HTMLElement>('[data-nav-tuck]')
-      return Boolean(marker && marker.offsetParent !== null)
+    const update = () => {
+      const canScroll = document.documentElement.scrollHeight - window.innerHeight > REVEAL_AT
+      setHidden(canScroll && window.scrollY < REVEAL_AT)
     }
-    const update = () => setHidden(tucksAway() && window.scrollY < 90)
     update()
+    // the page can grow after load (images, fonts), which changes whether it scrolls
+    const resize = new ResizeObserver(update)
+    resize.observe(document.body)
     window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    window.addEventListener('resize', update)
+    return () => {
+      resize.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [pathname])
 
   const isCurrent = (href: string) => href !== '/#services' && pathname.startsWith(href)
