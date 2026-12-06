@@ -3,8 +3,9 @@ import { WorkRevamp } from '@/components/work-revamp'
 import type { ProjectSummary } from '@/lib/types'
 
 /**
- * Selected projects. The cards stick and stack over each other as you scroll.
- * With nothing published it says the work is being revamped instead.
+ * Selected projects. The cards stick and stack over each other as you scroll,
+ * followed by the revamp illustration saying more case studies are coming.
+ * With nothing published, the illustration stands in for the cards.
  */
 export function Work({ projects }: { projects: ProjectSummary[] }) {
   if (!projects.length) {
@@ -45,6 +46,9 @@ export function Work({ projects }: { projects: ProjectSummary[] }) {
           </li>
         ))}
       </ul>
+      <div className="mt-[76px] md:mt-[100px]">
+        <WorkRevamp afterProjects />
+      </div>
     </section>
   )
 }

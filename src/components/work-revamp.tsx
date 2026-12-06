@@ -3,21 +3,28 @@ import { ArrowButton } from '@/components/buttons'
 const CONTRA = 'https://contra.com/danieladeeri'
 
 /**
- * Stands in for the project cards while no project is published: a line
- * illustration of the cards being rebuilt, and a way to see work on Contra.
- * Shown automatically whenever the CMS has no published projects; publishing
- * one brings the cards back. Colours come from the theme (see "work revamp"
- * in globals.css), so it follows dark and light.
+ * A line illustration of project cards being rebuilt, and a way to see more
+ * work on Contra. With no project published it stands in for the cards; with
+ * some published (`afterProjects`) it follows them, saying more are on the way.
+ * Colours come from the theme (see "work revamp" in globals.css), so it
+ * follows dark and light.
  */
-export function WorkRevamp() {
+export function WorkRevamp({ afterProjects = false }: { afterProjects?: boolean }) {
   return (
     <div>
+      {afterProjects ? (
+        <p className="t-17 mx-auto mb-8 max-w-[380px] text-balance text-center text-muted md:mb-10">
+          More case studies are on the way.
+        </p>
+      ) : null}
       <div className="rv-frame">
         <RevampIllustration />
       </div>
       <div className="mt-8 flex flex-col items-center text-center md:mt-10">
         <p className="t-17 max-w-[360px] text-balance text-muted">
-          In the meantime, you can view some of my work on Contra.
+          {afterProjects
+            ? 'In the meantime, you can view more of my work on Contra.'
+            : 'In the meantime, you can view some of my work on Contra.'}
         </p>
         <div className="mt-6">
           <ArrowButton href={CONTRA}>View my work on Contra</ArrowButton>

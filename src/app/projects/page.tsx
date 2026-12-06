@@ -33,13 +33,18 @@ export default async function ProjectsPage() {
           )}
         </div>
         {projects.length ? (
-          <ul className="mt-10 flex flex-col gap-2.5 md:mt-[50px]">
-            {projects.map((project, index) => (
-              <li key={project.slug}>
-                <ProjectCard project={project} priority={index === 0} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="mt-10 flex flex-col gap-2.5 md:mt-[50px]">
+              {projects.map((project, index) => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} priority={index === 0} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-[76px] md:mt-[100px]">
+              <WorkRevamp afterProjects />
+            </div>
+          </>
         ) : (
           <div className="mt-10 md:mt-[50px]">
             <WorkRevamp />
