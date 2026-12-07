@@ -131,3 +131,23 @@ export const copy = {
     'Discover insights, updates, and my perspective on technology, design, AI, creativity, and growth straight to your inbox.',
   contactIntro: 'Fill out the form with your enquiries, or reach out directly. I’ll respond within 6 hours.',
 } as const
+
+/** Life outside work, for the "Off the clock" section of the home page. */
+export const creatorLinks = [
+  { name: 'Instagram', handle: '@danieladeeri', href: 'https://www.instagram.com/danieladeeri', icon: 'instagram' },
+  { name: 'TikTok', handle: '@danieladeeri', href: 'https://www.tiktok.com/@danieladeeri', icon: 'tiktok' },
+] as const
+
+/** New countries visited since December 2025, in the order they were added; `flag` is the file in /img/flags. */
+export const countries = [
+  { name: 'Singapore', flag: 'sg' },
+  { name: 'Malaysia', flag: 'my' },
+  { name: 'Dubai, UAE', flag: 'ae' },
+  { name: 'Thailand', flag: 'th' },
+  { name: 'Indonesia', flag: 'id' },
+  { name: 'Vietnam', flag: 'vn' },
+  { name: 'Ghana', flag: 'gh' },
+  { name: 'Rwanda', flag: 'rw' },
+  { name: 'Qatar', flag: 'qa' },
+  { name: 'Kenya', flag: 'ke' },
+] as const

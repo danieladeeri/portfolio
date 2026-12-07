@@ -6,6 +6,7 @@ import { Education } from '@/components/home/education'
 import { Experience } from '@/components/home/experience'
 import { GithubActivity } from '@/components/home/github-activity'
 import { Hero } from '@/components/home/hero'
+import { OffTheClock } from '@/components/home/off-the-clock'
 import { Process } from '@/components/home/process'
 import { Skills } from '@/components/home/skills-section'
 import { Testimonials } from '@/components/home/testimonials'
@@ -41,6 +42,9 @@ export default async function HomePage() {
       </Reveal>
       <Reveal>
         <Experience />
+      </Reveal>
+      <Reveal>
+        <OffTheClock />
       </Reveal>
       <Reveal>
         <Testimonials items={testimonials} />
