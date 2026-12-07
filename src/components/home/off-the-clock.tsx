@@ -4,17 +4,24 @@ import { Icon } from '@/components/icon'
 import type { IconName } from '@/components/icon-paths'
 import { countries, creatorLinks } from '@/lib/site'
 
-function Tile({ icon, title, text, dark }: { icon: IconName; title: string; text: string; dark?: boolean }) {
+/** A small card: icon on top, title and two short lines of text below. */
+function Tile({ icon, title, lines, dark }: { icon: IconName; title: string; lines: [string, string]; dark?: boolean }) {
   return (
     <div
-      className={`flex min-h-[200px] flex-col justify-between rounded-inner p-6 md:min-h-[250px] md:p-10 ${
+      className={`flex flex-col justify-between gap-7 rounded-inner p-6 md:gap-9 md:px-10 md:py-8 ${
         dark ? 'border border-transparent bg-dark text-white' : 'border border-line'
       }`}
     >
-      <Icon name={icon} size={30} />
+      <Icon name={icon} size={28} />
       <div>
         <h3 className="t-22">{title}</h3>
-        <p className={`t-14 mt-2 text-balance ${dark ? 'text-white/60' : 'text-muted'}`}>{text}</p>
+        <p className={`t-14 mt-2 ${dark ? 'text-white/60' : 'text-muted'}`}>
+          {lines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </p>
       </div>
     </div>
   )
@@ -32,14 +39,14 @@ export function OffTheClock() {
       </div>
 
       <div className="mt-[30px] grid grid-cols-2 gap-1">
-        <Tile icon="swim" title="Swimming" text="My favourite thing to do." />
-        <Tile icon="airplane" title="Digital nomad" text="I work remotely while I travel." dark />
+        <Tile icon="swim" title="Swimming" lines={['My favourite', 'thing to do.']} />
+        <Tile icon="airplane" title="Digital nomad" lines={['I work remotely', 'while I travel.']} dark />
       </div>
 
       <div className="mt-1 rounded-inner border border-line px-6 py-9 md:px-10 md:py-11">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3 md:gap-4">
           <p className="t-stat">{countries.length}</p>
-          <p className="text-[11px] leading-[1.3] md:text-[14px]">
+          <p className="text-[15px] leading-[1.3] md:text-[19px]">
             <span className="block text-muted">New countries visited</span>
             <span className="block">since December 2025</span>
           </p>
