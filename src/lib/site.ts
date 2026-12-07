@@ -91,13 +91,13 @@ export const skills: { title: string; description: string; icon: SkillIcon }[] =
     icon: 'handshake',
     title: 'Team & Design Management',
     description:
-      'Leading designers and the design process from brief to hand-off, and keeping product decisions tied to business goals.',
+      'Leading designers and engineers from brief to launch, keeping design and build in step and product decisions tied to business goals.',
   },
   {
     icon: 'pen',
     title: 'Prompt Engineering & AI Training',
     description:
-      'Writing structured prompts, and evaluating and training AI models with leading AI labs so they give accurate, reliable, high-quality answers.',
+      'Writing structured prompts, and evaluating and training AI models with leading AI labs so they produce accurate, reliable, high-quality outputs.',
   },
   {
     icon: 'kanban',
