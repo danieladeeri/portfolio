@@ -8,7 +8,7 @@ export function Skills({ heading = 'Skill Set' }: { heading?: string }) {
           {heading}
         </h2>
         <p className="t-17 mt-[17px] text-muted md:mt-2.5">
-          Generalist & Top 1% on{' '}
+          Top 1% on{' '}
           <a href="https://contra.com/danieladeeri" target="_blank" rel="noopener noreferrer" className="text-blue hover:underline">
             Contra
           </a>

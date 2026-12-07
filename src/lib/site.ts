@@ -54,54 +54,56 @@ export const skills: { title: string; description: string; icon: SkillIcon }[] =
   {
     icon: 'devices',
     title: 'Mobile & Web App Design + Build',
-    description: 'Designing & building digital products that are usable and solve problems.',
+    description:
+      'From user flows and interface design to a working product in code. I design and build mobile and web apps that are easy to use and solve real problems.',
   },
   {
     icon: 'layout',
     title: 'Web & Landing Page Design + Build',
     description:
-      'Designing & building websites that meet their goals and prioritizes functionality, usability and an overall seamless experience.',
+      'Websites and landing pages designed around one clear goal, whether that is sign-ups, sales or trust, with a layout and story that guide visitors to it.',
   },
   {
     icon: 'braces',
     title: 'Website Development',
     description:
-      'Building functional, code or no code websites that are easy to manage and optimized for performance across devices.',
+      'Building websites in code or no-code that load fast, work on every device and are easy for your team to update without a developer.',
   },
   {
     icon: 'identity',
     title: 'Brand Identity & Strategy',
-    description: 'Designing brands that stand out and resonate with their audience.',
+    description:
+      'Defining what a brand stands for and how it looks: strategy, personality, logo, typography and guidelines that help it stand out and connect with its audience.',
   },
   {
     icon: 'bezier',
     title: 'Graphic Design',
     description:
-      'With a strong passion for visual communication, I deliver high-quality and captivating marketing, Ads, packaging, and branded product designs that work.',
+      'Marketing graphics, ads, social posts, packaging and branded products that stay on brand and get the message across at a glance.',
   },
   {
     icon: 'spiral',
     title: 'Motion Design & Video Editing',
     description:
-      'From Brand storytelling, Marketing Ads, Animated Illustrations, Explainers & Launch Videos, Animated Logos, UGC videos, to UI/Web Animations.',
+      'Launch and explainer videos, ads, brand stories, animated logos and illustrations, UGC edits, and UI and web animations that bring products and brands to life.',
   },
   {
     icon: 'handshake',
     title: 'Team & Design Management',
     description:
-      'Strategic coordination and control of teams, the design and product development process, decisions to meet business objectives and requirements.',
+      'Leading designers and the design process from brief to hand-off, and keeping product decisions tied to business goals.',
   },
   {
     icon: 'pen',
     title: 'Prompt Engineering & AI Training',
     description:
-      'Crafting structured and effective AI prompts. Evaluating & training AI models and systems to produce high-quality outputs and deliver reliable results in collaboration with leading AI labs.',
+      'Writing structured prompts, and evaluating and training AI models with leading AI labs so they give accurate, reliable, high-quality answers.',
   },
   {
     icon: 'kanban',
     title: 'Project Management',
     description:
-      'From ideation to delivery, I streamline workflows, processes, coordinate teams, and ensure timely execution.',
+      'Taking projects from idea to delivery: planning the work, coordinating the team and keeping everything on scope and on time.',
   },
 ]
 
