@@ -123,7 +123,7 @@ export const processSteps = [
 export const copy = {
   heroHeadline: 'I design and build products, brands & digital experiences that deliver real results.',
   heroBody:
-    "I've led product and development teams to ship from 0 to 1 and scale existing systems. I collaborate with AI labs to train and evaluate AI models, outputs, and systems for design and other real-world use cases. I also write and talk about emerging tech.",
+    "I've led product work and development teams. I collaborate with AI labs to train and evaluate AI models, outputs, and systems for design and other real-world use cases. I also write and talk about emerging tech.",
   workIntro: 'Check out some of my favorite & most recent projects.',
   articlesIntro:
     'Where I share my ideas, updates, insights, and perspective on technology, design, AI, creativity, and growth.',
