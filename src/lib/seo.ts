@@ -17,7 +17,7 @@ type PageMeta = {
   noIndex?: boolean
 }
 
-const DEFAULT_OG = { url: '/og.jpg', width: 1200, height: 630, alt: site.title }
+const DEFAULT_OG = { url: '/og-v2.jpg', width: 1200, height: 630, alt: site.title }
 
 /**
  * CMS uploads can be many megabytes, which link previews often refuse to load.
