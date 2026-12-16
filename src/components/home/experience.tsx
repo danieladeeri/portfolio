@@ -18,7 +18,7 @@ function Stat({ value, first, second, wrap }: { value: string; first: string; se
   )
 }
 
-/** Experience at a glance: years, a portrait, and the satisfaction rate. */
+/** Experience at a glance: years, a portrait, and the work satisfaction rate. */
 export function Experience() {
   return (
     <section id="tiles" className="column mt-[48px] md:mt-[65px]" aria-labelledby="experience-title">
@@ -49,10 +49,7 @@ export function Experience() {
               <span className="font-display text-[19px] font-semibold leading-none md:text-[23px]">%</span>
             </p>
             <p className="t-14 mt-3">
-              <span className="block text-white/60">
-                <span className="md:hidden">Client satisfaction rate</span>
-                <span className="max-md:hidden">Satisfaction rate</span>
-              </span>
+              <span className="block text-white/60">Work satisfaction</span>
               <span className="block">built on trust and results.</span>
             </p>
           </div>
