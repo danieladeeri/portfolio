@@ -55,6 +55,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
   formatDetection: { telephone: false },
+  // proves ownership to Bing Webmaster Tools; it has to stay for the site to remain verified
+  verification: { other: { 'msvalidate.01': 'B1C7D6981B46614B84DAB67E1CE7FAAD' } },
 }
 
 export const viewport: Viewport = {
