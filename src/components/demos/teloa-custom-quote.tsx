@@ -33,7 +33,7 @@ type Status = Extract<StatusKey, 'quote_pending' | 'quote_sent' | 'awaiting_paym
 
 /** The other custom requests in the workspace (the replica's sample). */
 const OTHERS = [
-  { title: 'Brand refresh for Fika', brief: 'New logo, colours and type', status: 'quote_sent' as StatusKey, submitted: 'Nov 21', due: 'Dec 22', worker: 'Unassigned' },
+  { title: 'Brand refresh for Nomadyn', brief: 'New logo, colours and type', status: 'quote_sent' as StatusKey, submitted: 'Nov 21', due: 'Dec 22', worker: 'Unassigned' },
   { title: 'Product explainer video', brief: 'A 60-second launch video', status: 'completed' as StatusKey, submitted: 'Nov 12', due: 'Nov 20', worker: 'Tunde A.' },
 ]
 

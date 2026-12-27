@@ -51,7 +51,7 @@ const PAGE_GAP = 21.6 // space-y-6
 const PAGE_STEP = PAGE.h + 7.2 + 15 + PAGE_GAP // page, "Page N" line, gap
 const PDF_CONTENT = 21.6 * 2 + PAGE_STEP * 4 - PAGE_GAP
 const VIDEO = { w: BOX_W, h: (BOX_W * 9) / 16 }
-const VIDEO_LENGTH = 24
+const VIDEO_LENGTH = 15
 
 const pct = (x: number, y: number) => ({ x: (x / CW) * 100, y: (y / CH) * 100 })
 const onImage = (px: number, py: number) => pct(IMG_X + (px / 100) * IMG.w, IMG_Y + (py / 100) * IMG.h)
@@ -76,9 +76,9 @@ const SHARED_NOTE = (file: string) => `Admin shared an attachment with comments 
 
 type FileKey = 'image' | 'pdf' | 'video'
 const FILES: Record<FileKey, { name: string; size: string }> = {
-  image: { name: 'savrr-homepage.png', size: '2.4 MB' },
-  pdf: { name: 'savrr-overview-deck.pdf', size: '1.1 MB' },
-  video: { name: 'savrr-promo.mp4', size: '8.6 MB' },
+  image: { name: 'nomadyn-launch-ad.png', size: '2.4 MB' },
+  pdf: { name: 'nomadyn-ads.pdf', size: '1.1 MB' },
+  video: { name: 'nomadyn-film.mp4', size: '8.6 MB' },
 }
 const ORDER: FileKey[] = ['image', 'pdf', 'video']
 
@@ -86,18 +86,18 @@ type Reply = { author: string; time: string; text: string }
 type Comment = { id: string; author: string; time: string; text: string; at?: [number, number]; page?: number; video?: boolean; resolved?: boolean; reply?: Reply }
 
 const IMAGE_COMMENTS: Comment[] = [
-  { id: 'logo', author: CLIENT, time: 'Yesterday', text: 'Logo size looks right now, thanks.', at: [14.8, 6], resolved: true },
-  { id: 'photo', author: CLIENT, time: '10:40 AM', text: 'Can the photo sit a little lower?', at: [48, 13] },
+  { id: 'logo', author: CLIENT, time: 'Yesterday', text: 'Logo size looks right now, thanks.', at: [41.4, 8.2], resolved: true },
+  { id: 'photo', author: CLIENT, time: '10:40 AM', text: 'Can the bag sit a little lower?', at: [38, 56] },
 ]
 const HEADLINE: Comment = {
   id: 'headline',
   author: CLIENT,
   time: '10:44 AM',
   text: 'Bigger headline?',
-  at: [30, 48.5],
+  at: [24.4, 18.4],
   reply: { author: TEAM, time: '10:51 AM', text: 'Yes. We will make it bigger in the next version.' },
 }
-const INTRO: Comment = { id: 'intro', author: CLIENT, time: '10:46 AM', text: 'Can this intro be shorter?', at: [12, 69], page: 2 }
+const SEA: Comment = { id: 'sea', author: CLIENT, time: '10:46 AM', text: 'Can the sea be a little brighter?', at: [59, 45], page: 2 }
 const LONGER_SCENE: Comment = { id: 'longer', author: CLIENT, time: '10:47 AM', text: 'Can this scene stay a little longer?', video: true }
 
 /** Where the video starts if a visitor jumps straight to a step. */
@@ -110,12 +110,12 @@ function view(phase: Phase) {
   const surface: Surface = reached(phase, 'workerThread') ? 'worker' : reached(phase, 'admin') ? 'admin' : 'client'
   const file: FileKey = ['pdf', 'page2', 'pdfPin', 'pdfSent'].includes(phase) ? 'pdf' : ['video', 'videoTyping', 'videoSent'].includes(phase) ? 'video' : 'image'
   const comments =
-    file === 'image' ? (reached(phase, 'sent') ? [...IMAGE_COMMENTS, HEADLINE] : IMAGE_COMMENTS) : file === 'pdf' ? (phase === 'pdfSent' ? [INTRO] : []) : phase === 'videoSent' ? [LONGER_SCENE] : []
+    file === 'image' ? (reached(phase, 'sent') ? [...IMAGE_COMMENTS, HEADLINE] : IMAGE_COMMENTS) : file === 'pdf' ? (phase === 'pdfSent' ? [SEA] : []) : phase === 'videoSent' ? [LONGER_SCENE] : []
   const draft: Draft | null =
-    phase === 'pin' || phase === 'typing' ? { id: HEADLINE.id, n: 3, at: HEADLINE.at!, text: HEADLINE.text } : phase === 'pdfPin' ? { id: INTRO.id, n: 1, at: INTRO.at!, text: INTRO.text } : null
+    phase === 'pin' || phase === 'typing' ? { id: HEADLINE.id, n: 3, at: HEADLINE.at!, text: HEADLINE.text } : phase === 'pdfPin' ? { id: SEA.id, n: 1, at: SEA.at!, text: SEA.text } : null
   // The box takes focus with the pin (autoFocus); the words come a beat later.
   const typing = phase === 'pin' ? '' : (draft?.text ?? (phase === 'videoTyping' ? LONGER_SCENE.text : ''))
-  const fresh = phase === 'sent' ? HEADLINE.id : phase === 'pdfSent' ? INTRO.id : phase === 'videoSent' ? LONGER_SCENE.id : null
+  const fresh = phase === 'sent' ? HEADLINE.id : phase === 'pdfSent' ? SEA.id : phase === 'videoSent' ? LONGER_SCENE.id : null
   return { surface, file, comments, draft, typing, fresh, page: phase === 'pdf' ? 1 : 2, shared: reached(phase, 'shared') }
 }
 
@@ -188,11 +188,11 @@ function PlayGlyph({ size, playing = false }: { size: number; playing?: boolean 
   )
 }
 
-// ---------- the work being commented on: Savrr's homepage, overview deck and promo video ----------
+// ---------- the work being commented on: ads for Nomadyn, a travel bag: a still, a PDF and a film ----------
 
-/** Savrr's homepage, the design the client reviews (3:2). */
-function HomepageShot() {
-  return <img src="/demos/teloa/savrr-homepage.webp" alt="" draggable={false} style={{ width: IMG.w, height: IMG.h, maxWidth: 'none' }} />
+/** The launch ad the client reviews (3:2). */
+function LaunchAd() {
+  return <img src="/demos/teloa/nomadyn-ad.webp" alt="" draggable={false} style={{ width: IMG.w, height: IMG.h, maxWidth: 'none' }} />
 }
 
 /** Draws the design at a smaller size, covering a w×h box. */
@@ -201,18 +201,18 @@ function Cover({ w, h }: { w: number; h: number }) {
   return (
     <div className="relative overflow-hidden" style={{ width: w, height: h }}>
       <div className="absolute" style={{ left: (w - IMG.w * k) / 2, top: (h - IMG.h * k) / 2, transform: `scale(${k})`, transformOrigin: '0 0' }}>
-        <HomepageShot />
+        <LaunchAd />
       </div>
     </div>
   )
 }
 
-/** One slide of Savrr's overview deck. */
+/** One page of the ads PDF. */
 function PdfPage({ n }: { n: number }) {
-  return <img src={`/demos/teloa/savrr-deck-${n}.webp`} alt="" draggable={false} style={{ width: PAGE.w, height: PAGE.h, maxWidth: 'none' }} />
+  return <img src={`/demos/teloa/nomadyn-ads-${n}.webp`} alt="" draggable={false} style={{ width: PAGE.w, height: PAGE.h, maxWidth: 'none' }} />
 }
 
-/** Savrr's promo video, kept on the demo's clock so a comment carries the second on screen. */
+/** The film of the three ads, kept on the demo's clock so a comment carries the second on screen. */
 function VideoScene({ t, playing }: { t: number; playing: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
@@ -225,7 +225,7 @@ function VideoScene({ t, playing }: { t: number; playing: boolean }) {
     if (playing) video.play().catch(() => {})
     else video.pause()
   }, [playing])
-  return <video ref={ref} src="/demos/teloa/savrr-promo.mp4" muted playsInline preload="auto" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+  return <video ref={ref} src="/demos/teloa/nomadyn-film.mp4" muted playsInline preload="auto" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
 }
 
 function VideoPlayer({ clock, from, children }: { clock: Clock; from: number; children?: ReactNode }) {
@@ -463,7 +463,7 @@ function Gallery({ role, phase, clock, go }: GalleryProps) {
             <motion.div key={file} className="m-auto flex items-center justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }}>
               {file === 'image' ? (
                 <div onClick={canComment && phase === 'image' ? go('pin') : undefined} className={`relative ${canComment && phase === 'image' ? 'cursor-crosshair' : ''}`} style={{ width: IMG.w, height: IMG.h }}>
-                  <HomepageShot />
+                  <LaunchAd />
                   <span className="pointer-events-none absolute inset-0 border border-[#F5F3F0]/5" />
                   {pins.map((p) => (
                     <Pin key={p.id} at={p.at} n={p.n} resolved={p.resolved} draft={p.draft} pop={!p.draft && fresh === p.id} />
@@ -648,7 +648,7 @@ function WorkerTask({ live, onOpen }: { live: boolean; onOpen?: () => void }) {
       <div className="flex items-end justify-between gap-3">
         <div className="grid min-w-0 gap-1.5">
           <p className="text-[11px] font-medium tracking-[0.06em] text-[#F5F3F0]/50 uppercase">Plan request · {CLIENT}</p>
-          <h1 className="truncate text-2xl/[31px] font-medium tracking-[-0.05em]">Savrr homepage</h1>
+          <h1 className="truncate text-2xl/[31px] font-medium tracking-[-0.05em]">Nomadyn launch ads</h1>
         </div>
         <div className="flex items-center gap-2">
           <span className="flex h-8 items-center border border-[#373737] px-1.5">
@@ -678,21 +678,21 @@ function WorkerTask({ live, onOpen }: { live: boolean; onOpen?: () => void }) {
           </header>
           <div className="grid gap-2 border-b border-[#1F1F1F] px-5 py-4">
             <p className="text-[10px] font-medium tracking-[0.04em] text-[#F5F3F0]/50 uppercase">Note from Teloa Admin</p>
-            <p className="text-xs leading-relaxed text-[#F5F3F0]/85">Hero first, then the feature sections. Keep to Savrr’s purple.</p>
+            <p className="text-xs leading-relaxed text-[#F5F3F0]/85">Start with the calling ad. Keep the logo small and the bag large.</p>
           </div>
           <div className="grid gap-3 border-b border-[#1F1F1F] px-5 py-4">
-            <p className="text-[13px]/[18px] font-medium">Savrr homepage</p>
-            <p className="text-xs/5 text-[#F5F3F0]/75">A homepage for Savrr, the social savings app: a hero, the main features and how it works. It should feel young and warm.</p>
+            <p className="text-[13px]/[18px] font-medium">Nomadyn launch ads</p>
+            <p className="text-xs/5 text-[#F5F3F0]/75">Launch ads for Nomadyn, our travel bag, as stills and a short film. One idea per ad, and the bag is always the hero.</p>
           </div>
           <div className="grid gap-2 border-b border-[#1F1F1F] px-5 py-4">
             <p className="text-[10px] font-medium tracking-[0.04em] text-[#F5F3F0]/50 uppercase">Brand</p>
-            <p className="text-xs text-[#F5F3F0]/85">Savrr</p>
+            <p className="text-xs text-[#F5F3F0]/85">Nomadyn</p>
           </div>
           <div className="grid gap-2 px-5 py-4">
             <p className="text-[10px] font-medium tracking-[0.04em] text-[#F5F3F0]/50 uppercase">References</p>
             <p className="flex items-center gap-1.5 text-[11px] text-[#F5F3F0]/75">
               <Icon name="link" size={10.8} className="opacity-60" />
-              <span className="underline underline-offset-2">savrrapp.com</span>
+              <span className="underline underline-offset-2">kally.xyz/nomadyn</span>
             </p>
           </div>
         </section>
@@ -752,7 +752,7 @@ function Screen({ state, api, onSurface }: { state: State; api: DemoApi; onSurfa
             <AppShell
               surface="worker"
               page="tasks"
-              trail="Savrr homepage"
+              trail="Nomadyn launch ads"
               overlay={
                 <AnimatePresence initial={false}>
                   {phase === 'worker' ? (
@@ -790,9 +790,9 @@ const STEPS: DemoStep<State>[] = [
   {
     label: 'A click on the headline drops pin 3. The spot is saved in percent, so the pin stays put at any zoom.',
     state: { phase: 'pin' },
-    cursor: onImage(30, 48.5),
+    cursor: onImage(24.4, 18.4),
     click: true,
-    zoom: { scale: 1.8, at: onImage(42, 50) },
+    zoom: { scale: 1.8, at: onImage(40, 32) },
     hold: 1600,
   },
   {
@@ -829,9 +829,9 @@ const STEPS: DemoStep<State>[] = [
   {
     label: 'A click on page 2 drops a pin there, so the comment keeps its page as well as its spot.',
     state: { phase: 'pdfPin' },
-    cursor: onPage2(12, 69),
+    cursor: onPage2(59, 45),
     click: true,
-    zoom: { scale: 1.5, at: { x: 38, y: 48 } }, phone: { x: 27, y: 50 },
+    zoom: { scale: 1.5, at: { x: 42, y: 45 } }, phone: { x: 42, y: 45 },
     hold: 2500,
   },
   {

@@ -102,7 +102,7 @@ export const REQUESTS: TeloaRequest[] = [
   req('Investor deck refresh', 'plan', 'Presentation Design', 24, 'Refresh the seed deck', 'in_progress'),
   req('Mobile onboarding screens', 'plan', 'Mobile App Designs', 24, 'Five onboarding screens', 'in_review'),
   req('Holiday ad set', 'plan', 'Digital Ads & Social Media', 23, 'Six ads for the winter sale', 'queued'),
-  req('Brand refresh for Fika', 'custom', 'Branding', 21, 'New logo, colours and type', 'quote_sent'),
+  req('Brand refresh for Nomadyn', 'custom', 'Branding', 21, 'New logo, colours and type', 'quote_sent'),
   req('Pricing page update', 'plan', 'Website Designs', 19, 'New plan table and FAQ', 'completed'),
   req('Newsletter template', 'plan', 'Email Templates', 18, 'Monthly product email', 'completed'),
   req('Event poster series', 'plan', 'Print Design', 15, 'Three posters for the meetup', 'completed'),
