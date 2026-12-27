@@ -1,0 +1,41 @@
+<svg width="116" height="83" viewBox="0 0 116 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2600_1486)">
+<g clip-path="url(#clip1_2600_1486)">
+<path d="M6 70.8V83" stroke="#F5F3F0" stroke-opacity="0.01"/>
+<path d="M18 63.1V83" stroke="#F5F3F0" stroke-opacity="0.012"/>
+<path d="M30 55.4V83" stroke="#F5F3F0" stroke-opacity="0.021"/>
+<path d="M42 47.7V83" stroke="#F5F3F0" stroke-opacity="0.029"/>
+<path d="M54 39.9V83" stroke="#F5F3F0" stroke-opacity="0.037"/>
+<path d="M66 32.2V83" stroke="#F5F3F0" stroke-opacity="0.046"/>
+<path d="M78 24.5V83" stroke="#F5F3F0" stroke-opacity="0.054"/>
+<path d="M90 16.7V83" stroke="#F5F3F0" stroke-opacity="0.062"/>
+<path d="M102 9V83" stroke="#F5F3F0" stroke-opacity="0.07"/>
+<path d="M114 1.29999V83" stroke="#F5F3F0" stroke-opacity="0.079"/>
+<path d="M96.8999 6H116" stroke="#F5F3F0" stroke-opacity="0.01"/>
+<path d="M81.7998 18H116" stroke="#F5F3F0" stroke-opacity="0.017"/>
+<path d="M66.7002 30H116" stroke="#F5F3F0" stroke-opacity="0.029"/>
+<path d="M51.6001 42H116" stroke="#F5F3F0" stroke-opacity="0.04"/>
+<path d="M36.5 54H116" stroke="#F5F3F0" stroke-opacity="0.052"/>
+<path d="M21.3999 66H116" stroke="#F5F3F0" stroke-opacity="0.064"/>
+<path d="M6.2998 78H116" stroke="#F5F3F0" stroke-opacity="0.075"/>
+</g>
+<path d="M126.5 28.5H36.5V98.5H126.5V28.5Z" fill="#141414" stroke="#F5F3F0" stroke-opacity="0.3"/>
+<path d="M36.5 40.5H126" stroke="#F5F3F0" stroke-opacity="0.15"/>
+<path d="M46.5 50.5H80.5V74.5H46.5V50.5Z" stroke="#F5F3F0" stroke-opacity="0.2"/>
+<path d="M88 54H112" stroke="#F5F3F0" stroke-opacity="0.2"/>
+<path d="M88 61H104" stroke="#F5F3F0" stroke-opacity="0.15"/>
+<path d="M71 70C71 71.0609 71.4214 72.0783 72.1716 72.8284C72.9217 73.5786 73.9391 74 75 74C76.0609 74 77.0783 73.5786 77.8284 72.8284C78.5786 72.0783 79 71.0609 79 70C79 68.9391 78.5786 67.9217 77.8284 67.1716C77.0783 66.4214 76.0609 66 75 66C73.9391 66 72.9217 66.4214 72.1716 67.1716C71.4214 67.9217 71 68.9391 71 70Z" fill="#F5F3F0" fill-opacity="0.5"/>
+<path d="M12.5 10.5H58.5V30.5H40L33 37V30.5H12.5V10.5Z" fill="#141414" stroke="#F5F3F0" stroke-opacity="0.45"/>
+<path d="M19 18H50" stroke="#F5F3F0" stroke-opacity="0.35"/>
+<path d="M19 24H40" stroke="#F5F3F0" stroke-opacity="0.22"/>
+<path d="M33 37L33.76 37.58M71 66L70.24 65.42M36.04 39.32L37.56 40.48M39.84 42.22L41.36 43.38M43.64 45.12L45.16 46.28M47.44 48.02L48.96 49.18M51.24 50.92L52.76 52.08M55.04 53.82L56.56 54.98M58.84 56.72L60.36 57.88M62.64 59.62L64.16 60.78M66.44 62.52L67.96 63.68" stroke="#F5F3F0" stroke-opacity="0.18"/>
+</g>
+<defs>
+<clipPath id="clip0_2600_1486">
+<rect width="116" height="83" fill="white"/>
+</clipPath>
+<clipPath id="clip1_2600_1486">
+<rect width="116" height="83" fill="white"/>
+</clipPath>
+</defs>
+</svg>

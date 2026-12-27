@@ -1,0 +1,40 @@
+<svg width="116" height="83" viewBox="0 0 116 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2600_1408)">
+<g clip-path="url(#clip1_2600_1408)">
+<path d="M6 70.8V83" stroke="#F5F3F0" stroke-opacity="0.01"/>
+<path d="M18 63.1V83" stroke="#F5F3F0" stroke-opacity="0.012"/>
+<path d="M30 55.4V83" stroke="#F5F3F0" stroke-opacity="0.021"/>
+<path d="M42 47.7V83" stroke="#F5F3F0" stroke-opacity="0.029"/>
+<path d="M54 39.9V83" stroke="#F5F3F0" stroke-opacity="0.037"/>
+<path d="M66 32.2V83" stroke="#F5F3F0" stroke-opacity="0.046"/>
+<path d="M78 24.5V83" stroke="#F5F3F0" stroke-opacity="0.054"/>
+<path d="M90 16.7V83" stroke="#F5F3F0" stroke-opacity="0.062"/>
+<path d="M102 9V83" stroke="#F5F3F0" stroke-opacity="0.07"/>
+<path d="M114 1.29999V83" stroke="#F5F3F0" stroke-opacity="0.079"/>
+<path d="M96.8999 6H116" stroke="#F5F3F0" stroke-opacity="0.01"/>
+<path d="M81.8 18H116" stroke="#F5F3F0" stroke-opacity="0.017"/>
+<path d="M66.7 30H116" stroke="#F5F3F0" stroke-opacity="0.029"/>
+<path d="M51.6001 42H116" stroke="#F5F3F0" stroke-opacity="0.04"/>
+<path d="M36.5 54H116" stroke="#F5F3F0" stroke-opacity="0.052"/>
+<path d="M21.3999 66H116" stroke="#F5F3F0" stroke-opacity="0.064"/>
+<path d="M6.30005 78H116" stroke="#F5F3F0" stroke-opacity="0.075"/>
+</g>
+<path d="M116 52C115.661 52 115.323 52.0028 114.985 52.0083M54 114C54 113.661 54.0028 113.323 54.0083 112.985M54.2072 108.933C54.2626 108.258 54.3289 107.585 54.4061 106.914M55.0013 102.901C55.1225 102.235 55.2545 101.571 55.3972 100.911M56.3831 96.9754C56.5689 96.3248 56.7652 95.6776 56.9721 95.0339M58.3389 91.214C58.5875 90.585 58.8463 89.9601 59.1153 89.3396M60.8499 85.672C61.1588 85.0706 61.4776 84.4741 61.8062 83.8827M63.8919 80.4027C64.2581 79.8348 64.6339 79.2724 65.019 78.7158M67.4359 75.4572C67.8558 74.928 68.2849 74.4052 68.723 73.8889M71.4476 70.8829C71.6827 70.64 71.92 70.3988 72.1594 70.1594C72.3988 69.92 72.64 69.6827 72.8829 69.4476M75.8889 66.723C76.4052 66.2849 76.928 65.8558 77.4572 65.4359M80.7158 63.019C81.2724 62.6338 81.8348 62.2581 82.4028 61.8919M85.8827 59.8062C86.4741 59.4776 87.0706 59.1588 87.672 58.8499M91.3396 57.1153C91.9601 56.8463 92.585 56.5875 93.214 56.3389M97.0339 54.9721C97.6776 54.7652 98.3248 54.5689 98.9754 54.3831M102.911 53.3972C103.571 53.2545 104.235 53.1225 104.901 53.0013M108.914 52.4061C109.585 52.3289 110.258 52.2626 110.933 52.2072" stroke="#F5F3F0" stroke-opacity="0.14"/>
+<path d="M42 16H84L96 28V90H42V16Z" fill="#141414" stroke="#F5F3F0" stroke-opacity="0.4"/>
+<path d="M84 16V28H96" stroke="#F5F3F0" stroke-opacity="0.3"/>
+<path d="M50 34H80" stroke="#F5F3F0" stroke-opacity="0.3"/>
+<path d="M50 42H86" stroke="#F5F3F0" stroke-opacity="0.2"/>
+<path d="M50 50H72" stroke="#F5F3F0" stroke-opacity="0.2"/>
+<path d="M50 62H50.95M88 62H87.05M52.85 62H54.75M56.65 62H58.55M60.45 62H62.35M64.25 62H66.15M68.05 62H69.95M71.85 62H73.75M75.65 62H77.55M79.45 62H81.35M83.25 62H85.15" stroke="#F5F3F0" stroke-opacity="0.18"/>
+<path d="M50 71H62" stroke="#F5F3F0" stroke-opacity="0.3"/>
+<path d="M76 71H88" stroke="#F5F3F0" stroke-opacity="0.5"/>
+</g>
+<defs>
+<clipPath id="clip0_2600_1408">
+<rect width="116" height="83" fill="white"/>
+</clipPath>
+<clipPath id="clip1_2600_1408">
+<rect width="116" height="83" fill="white"/>
+</clipPath>
+</defs>
+</svg>

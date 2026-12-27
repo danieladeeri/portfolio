@@ -1,0 +1,38 @@
+<svg width="116" height="83" viewBox="0 0 116 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2600_1461)">
+<g clip-path="url(#clip1_2600_1461)">
+<path d="M6 70.8V83" stroke="#F5F3F0" stroke-opacity="0.01"/>
+<path d="M18 63.1V83" stroke="#F5F3F0" stroke-opacity="0.012"/>
+<path d="M30 55.4V83" stroke="#F5F3F0" stroke-opacity="0.021"/>
+<path d="M42 47.7V83" stroke="#F5F3F0" stroke-opacity="0.029"/>
+<path d="M54 39.9V83" stroke="#F5F3F0" stroke-opacity="0.037"/>
+<path d="M66 32.2V83" stroke="#F5F3F0" stroke-opacity="0.046"/>
+<path d="M78 24.5V83" stroke="#F5F3F0" stroke-opacity="0.054"/>
+<path d="M90 16.7V83" stroke="#F5F3F0" stroke-opacity="0.062"/>
+<path d="M102 9V83" stroke="#F5F3F0" stroke-opacity="0.07"/>
+<path d="M114 1.29999V83" stroke="#F5F3F0" stroke-opacity="0.079"/>
+<path d="M96.8999 6H116" stroke="#F5F3F0" stroke-opacity="0.01"/>
+<path d="M81.7998 18H116" stroke="#F5F3F0" stroke-opacity="0.017"/>
+<path d="M66.7002 30H116" stroke="#F5F3F0" stroke-opacity="0.029"/>
+<path d="M51.6001 42H116" stroke="#F5F3F0" stroke-opacity="0.04"/>
+<path d="M36.5 54H116" stroke="#F5F3F0" stroke-opacity="0.052"/>
+<path d="M21.3999 66H116" stroke="#F5F3F0" stroke-opacity="0.064"/>
+<path d="M6.2998 78H116" stroke="#F5F3F0" stroke-opacity="0.075"/>
+</g>
+<path d="M58.5 24.5H18.5V34.5H58.5V24.5Z" fill="#F5F3F0" fill-opacity="0.05" stroke="#F5F3F0" stroke-opacity="0.4"/>
+<path d="M58.5 29.5H63.5V47.5H66" stroke="#F5F3F0" stroke-opacity="0.2"/>
+<path d="M66.5 43.75V42.5H67.9286M66.5 46.25V48.75M66.5 51.25V52.5H67.9286M70.7857 52.5H73.6429M76.5 52.5H79.3571M82.2143 52.5H85.0714M87.9286 52.5H90.7857M93.6429 52.5H96.5M99.3571 52.5H102.214M105.071 52.5H106.5V51.25M106.5 48.75V46.25M106.5 43.75V42.5H105.071M102.214 42.5H99.3571M96.5 42.5H93.6429M90.7857 42.5H87.9286M85.0714 42.5H82.2143M79.3571 42.5H76.5M73.6429 42.5H70.7857" stroke="#F5F3F0" stroke-opacity="0.28"/>
+<path d="M106.5 47.5H110.5V65.5H112" stroke="#F5F3F0" stroke-opacity="0.14"/>
+<path d="M84.5 61.75V60.5H85.9286M84.5 64.25V66.75M84.5 69.25V70.5H85.9286M88.7857 70.5H91.6429M94.5 70.5H97.3571M100.214 70.5H103.071M105.929 70.5H108.786M111.643 70.5H114.5M117.357 70.5H120.214M123.071 70.5H124.5V69.25M124.5 66.75V64.25M124.5 61.75V60.5H123.071M120.214 60.5H117.357M114.5 60.5H111.643M108.786 60.5H105.929M103.071 60.5H100.214M97.3571 60.5H94.5M91.6429 60.5H88.7857" stroke="#F5F3F0" stroke-opacity="0.18"/>
+<path d="M62.5 12V83" stroke="#F5F3F0" stroke-opacity="0.45"/>
+<path d="M59 9H66L62.5 13L59 9Z" fill="#F5F3F0" fill-opacity="0.45"/>
+</g>
+<defs>
+<clipPath id="clip0_2600_1461">
+<rect width="116" height="83" fill="white"/>
+</clipPath>
+<clipPath id="clip1_2600_1461">
+<rect width="116" height="83" fill="white"/>
+</clipPath>
+</defs>
+</svg>

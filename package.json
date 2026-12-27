@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "lenis": "1.3.30",
+    "metal-fx": "2.0.11",
     "motion": "^15.0.1",
     "next": "16.5.0",
     "react": "19.3.1",

@@ -5,6 +5,7 @@ import type { GalleryImage, SectionBlock } from '@/lib/types'
 
 import { AutoVideo } from './auto-video'
 import { CmsImage } from './cms-image'
+import { Demo } from './demos'
 import { Embed } from './embed'
 import { RichText } from './rich-text'
 
@@ -94,6 +95,8 @@ export function ProjectBlock({ block, context }: { block: SectionBlock; context:
           <Embed url={block.url} aspectRatio={block.aspectRatio} title={`${context} video`} />
         </div>
       )
+    case 'interactive':
+      return <Demo name={block.demo} caption={block.caption} />
     default:
       return null
   }

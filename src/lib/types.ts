@@ -33,6 +33,7 @@ export type SectionBlock =
   | { id?: string; blockType: 'gallery'; images: GalleryImage[] }
   | { id?: string; blockType: 'video'; video: Media | null; aspectRatio?: string | null; controls?: boolean | null }
   | { id?: string; blockType: 'embed'; url: string; aspectRatio?: string | null }
+  | { id?: string; blockType: 'interactive'; demo: string; caption?: string | null }
 
 export type SeoMeta = { title?: string | null; description?: string | null; image?: Media | null }
 
