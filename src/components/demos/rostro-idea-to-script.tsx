@@ -102,26 +102,26 @@ function countWords(text: string): number {
 const WORDS = countWords([SCRIPT.hook, ...SCRIPT.segments.map((s) => s.line)].join('\n\n'))
 
 /** Script setup's length presets and the words each one asks for (150 a minute). */
-const LENGTHS = [15, 30, 60, 90, 180, 300, 600] as const
-const lengthLabel = (s: number) => (s <= 90 ? `${s} s` : `${s / 60} min`)
-const wordsFor = (s: number) => Math.round((s * 150) / 60)
-const TONES = ['Casual', 'Educational', 'Funny', 'Bold'] as const
+export const LENGTHS = [15, 30, 60, 90, 180, 300, 600] as const
+export const lengthLabel = (s: number) => (s <= 90 ? `${s} s` : `${s / 60} min`)
+export const wordsFor = (s: number) => Math.round((s * 150) / 60)
+export const TONES = ['Casual', 'Educational', 'Funny', 'Bold'] as const
 const STEPS = ['Reading the trend', 'Writing the hook', 'Building the body', 'Adding the caption and hashtags'] as const
 /** The demo ticks the steps faster than the app's 2.5 s, so the loop keeps moving. */
 const STEP_MS = 800
 
 // ---------- small pieces ----------
 
-const row: CSSProperties = { display: 'flex', alignItems: 'center' }
+export const row: CSSProperties = { display: 'flex', alignItems: 'center' }
 
 function Divider() {
   return <div style={{ height: 1, backgroundColor: C.border }} />
 }
 
 /** Figma "Hook bank card" on Home: 72 tall, an accent-soft circle with the lime hook. */
-function HookBankCard() {
+export function HookBankCard({ onClick }: { onClick?: () => void }) {
   return (
-    <div style={{ ...row, gap: 12, padding: 14, borderRadius: 24, backgroundColor: C.surface }}>
+    <div data-target="hook-bank" onClick={onClick} style={{ cursor: onClick ? 'pointer' : undefined, ...row, gap: 12, padding: 14, borderRadius: 24, backgroundColor: C.surface }}>
       <div style={{ width: 44, height: 44, borderRadius: 999, backgroundColor: C.limeSoft, display: 'flex', alignItems: 'center', justifyContent: 'center', color: C.lime }}>
         <Icon name="hook" />
       </div>
@@ -137,7 +137,7 @@ function HookBankCard() {
 }
 
 /** Rostro AI on Home: "Ask Rostro AI" beside the 56 orb, with its thin light edge. */
-function AskRostroAi() {
+export function AskRostroAi() {
   const edge = {
     '--rui-stops': '#5B8CFF 0deg, #8B7BFF 108deg, #0B0B0B 198deg, #C28CF5 288deg, #9FD3FF 340deg, #5B8CFF 360deg',
     '--rui-dur': '6s',
@@ -157,7 +157,7 @@ function AskRostroAi() {
 }
 
 /** One of Script setup's stacked dark panels: a chevron and label, actions on the right, content below. */
-function Panel({ label, trailing, actions, accessory, children }: { label: string; trailing?: ReactNode; actions?: ReactNode; accessory?: ReactNode; children: ReactNode }) {
+export function Panel({ label, trailing, actions, accessory, children }: { label: string; trailing?: ReactNode; actions?: ReactNode; accessory?: ReactNode; children: ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 16, borderRadius: 24, backgroundColor: C.surface }}>
       <div style={{ ...row, gap: 16, height: 16 }}>
@@ -190,7 +190,7 @@ function Thumb({ w = 34, h = 60 }: { w?: number; h?: number }) {
 }
 
 /** The pinned area at a screen's foot: a solid ground, 20 above the button. */
-function Pinned({ children, top = 20 }: { children: ReactNode; top?: number }) {
+export function Pinned({ children, top = 20 }: { children: ReactNode; top?: number }) {
   return <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 4, display: 'flex', flexDirection: 'column', gap: 8, padding: `${top}px 16px ${8 + 34}px`, backgroundColor: C.bg }}>{children}</div>
 }
 
@@ -551,7 +551,7 @@ function Editor({ scroll, api }: { scroll: number; api: DemoApi }) {
 /** Where each screen sits in the stack: a deeper one pushes in from the right, a shallower one is revealed as the top one leaves. */
 const DEPTH: Record<ScreenName, number> = { home: 0, detail: 1, setup: 2, generating: 2, editor: 3 }
 const PARALLAX = -W * 0.3
-const layer = {
+export const layer = {
   initial: (d: number) => (d > 0 ? { x: W, opacity: 1, zIndex: 2 } : d < 0 ? { x: PARALLAX, opacity: 0.55, zIndex: 1 } : { x: 0, opacity: 0, zIndex: 2 }),
   shown: (d: number) => ({ x: 0, opacity: 1, zIndex: d < 0 ? 1 : 2 }),
   exit: (d: number) => (d > 0 ? { x: PARALLAX, opacity: 0.55, zIndex: 1 } : d < 0 ? { x: W, opacity: 1, zIndex: 2 } : { x: 0, opacity: 0, zIndex: 1 }),
@@ -588,7 +588,7 @@ function Phone({ state, api }: { state: State; api: DemoApi }) {
 
 const STEPS_LIST: DemoStep<State>[] = [
   {
-    label: 'Home opens on today’s trending food ideas for the US, refreshed every day.',
+    label: 'Trending ideas are one way in: Home lists today’s for each niche the creator picked.',
     state: { screen: 'home' },
     cursor: { x: 62, y: 44 },
     hold: 2600,

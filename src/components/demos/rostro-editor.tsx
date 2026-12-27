@@ -67,7 +67,7 @@ function clipsOf(edit: Edit): Clip[] {
   })
 }
 
-/** What Whisper heard in Take 3, in the file's own time (drafts keep captions in source time). */
+/** The words heard in Take 3, in the file's own time (drafts keep captions in source time). */
 const LINES: readonly [number, number, string][] = [
   [0, 2, 'One pan, ten minutes'],
   [2, 4, 'and breakfast is done.'],
@@ -159,7 +159,7 @@ const STEPS: DemoStep<State>[] = [
   { label: 'Tapping 2× snaps the knob to the mark: the clip will last 0:03 instead of 0:06.', state: { edit: 1, sheet: 'speed', speed: 2 }, cursor: T.slider2x, click: true, zoom: { scale: 1.7, at: { x: 50, y: 77 } }, hold: 1800 },
   { label: 'The clip now takes half the room on the timeline and everything after it moves up: 0:48 becomes 0:45.', state: { edit: 2 }, cursor: T.done, click: true, zoom: { scale: 1.5, at: { x: 50, y: 70 } }, hold: 2300 },
   { label: 'Auto-captions: pick where the words come from, the spoken language and a style. Bold is the default.', state: { edit: 2, sheet: 'captions' }, cursor: T.captions, click: true, zoom: WIDE, hold: 1600 },
-  { label: 'Captions are made on the phone with Whisper: one model download, then they work offline.', state: { edit: 2, sheet: 'captions', captions: 'working' }, cursor: T.generate, click: true, hold: 3600 },
+  { label: 'Captions are made on the phone: one download, then they work offline, free and unlimited.', state: { edit: 2, sheet: 'captions', captions: 'working' }, cursor: T.generate, click: true, hold: 3600 },
   { label: 'Captions added. The preview draws them exactly as the export burns them in, and each line gets a tile.', state: { edit: 2, captions: 'added' }, zoom: { scale: 1.9, at: { x: 50, y: 34 } }, hold: 2500 },
   { label: 'Music swaps in the sound tools: songs, sound effects, sound from another video, your own audio, a voice-over.', state: { edit: 2, captions: 'on', bar: 'sound' }, cursor: T.music, click: true, zoom: WIDE, hold: 1500 },
   { label: "Add sound lists 95 CC0 songs from Rostro's own storage, chosen so a creator's post never gets a claim.", state: { edit: 2, captions: 'on', bar: 'sound', sheet: 'sounds' }, cursor: T.sounds, click: true, hold: 1500 },

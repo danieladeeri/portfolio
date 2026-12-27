@@ -291,7 +291,6 @@ html.lenis body {
       var(--shadow-nav),
       inset 0 0 0 1px rgb(255 255 255 / 0.06);
     backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
     color: #fff;
     transform-origin: 50% 0;
     transition:
@@ -551,9 +550,8 @@ html.lenis body {
     min-height: 70px;
     padding: 8px;
     border-radius: 50px;
-    background: rgb(0 0 0 / 0.15);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
+    background: rgb(0 0 0 / 0.42);
+    backdrop-filter: blur(16px);
     color: #fff;
   }
   .project-card-logo {
@@ -1519,6 +1517,11 @@ html.lenis body {
     position: relative;
     overflow: hidden;
     background: #fff;
+  }
+  /* same black as the bezel, so a rounded-down pixel at the edge never shows white */
+  .demo-device[data-frame="phone"] .demo-screen,
+  .demo-device[data-frame="tablet"] .demo-screen {
+    background: #0b0b0b;
   }
   .demo-device[data-frame="none"] .demo-screen {
     background: transparent;

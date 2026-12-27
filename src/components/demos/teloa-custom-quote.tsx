@@ -964,7 +964,10 @@ function PayPage({ s, api }: { s: State; api: DemoApi }) {
                       <StripeField label="Expiration date" value={expiry} placeholder="MM / YY" focused={focus === 'expiry'} />
                       <StripeField label="Security code" value={cvc} placeholder="CVC" focused={focus === 'cvc'} right={<CvcIcon />} />
                     </div>
-                    <StripeField label="Country" value="Nigeria" right={<Icon name="chevronDown" size={14} className="text-[#A9A7A4]" />} />
+                    <div className="grid grid-cols-2 gap-3">
+                      <StripeField label="Country" value="United States" right={<Icon name="chevronDown" size={14} className="text-[#A9A7A4]" />} />
+                      <StripeField label="ZIP code" value="10001" />
+                    </div>
                   </motion.div>
                 ) : (
                   <motion.div key="loading" className="absolute inset-0 grid content-start gap-4" animate={reduce ? undefined : { opacity: [1, 0.5, 1] }} exit={{ opacity: 0, transition: { duration: 0.15 } }} transition={{ duration: 1.2, repeat: Infinity }}>

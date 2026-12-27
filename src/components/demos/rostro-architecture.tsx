@@ -10,8 +10,7 @@ import { DemoStage, type DemoApi, type DemoStep, type Point } from './stage'
 /*
  * How a script gets made: one tap on "Generate script" followed through Rostro's
  * stack in the order the server runs it, then what never leaves the phone, the daily
- * trends job and a RevenueCat renewal. Names, costs, limits and schedules match the
- * app. The two social data suppliers stay unnamed, as on Rostro's own pages.
+ * trends job and a RevenueCat renewal. Costs and limits match the app.
  */
 
 /* ---------------- canvas geometry (px on the 1200×720 canvas) ---------------- */
@@ -79,9 +78,9 @@ type State = {
   /** Generating view's four lines ticked off. */
   ticks: number
   rows: readonly Row[]
-  gemma: { on: number; done: number } | null
-  /** When the two supplier boxes light up (s), or null. */
-  suppliers: number | null
+  writer: { on: number; done: number } | null
+  /** When the platform tiles light up (s), or null. */
+  social: number | null
   lit: readonly Lit[]
   packets: readonly Pkt[]
   ledger: readonly ('spend' | 'reset')[]
@@ -111,8 +110,8 @@ const START: State = {
   phoneAt: 0,
   ticks: 0,
   rows: rows(0),
-  gemma: null,
-  suppliers: null,
+  writer: null,
+  social: null,
   lit: [],
   packets: [],
   ledger: [],
@@ -147,26 +146,26 @@ const S_RESEARCH = after(S_CHECKS, {
   id: 'research',
   ticks: 2,
   rows: rows(2, { on: 0, done: 1.85 }),
-  suppliers: 0.95,
+  social: 0.95,
   lit: ['supa', 'edge', 'gs', 'B', 'social'],
   packets: [
-    { key: 'out', label: 'spoken words + web', pts: TO_SOCIAL, dur: 0.8, delay: 0.15 },
-    { key: 'back', label: 'facts', pts: rev(TO_SOCIAL), dur: 0.8, delay: 1.05 },
+    { key: 'out', label: 'the post', pts: TO_SOCIAL, dur: 0.8, delay: 0.15 },
+    { key: 'back', label: 'what it says', pts: rev(TO_SOCIAL), dur: 0.8, delay: 1.05 },
   ],
 })
 const S_MODEL = after(S_RESEARCH, {
   id: 'model',
   ticks: 3,
   rows: rows(3, { on: 0, done: 1.95 }),
-  suppliers: null,
-  gemma: { on: 0.95, done: 1.15 },
+  social: null,
+  writer: { on: 0.95, done: 1.15 },
   lit: ['supa', 'edge', 'gs', 'C', 'or'],
   packets: [
-    { key: 'out', label: 'prompt', pts: TO_OR, dur: 0.8, delay: 0.15 },
-    { key: 'back', label: 'script JSON', pts: rev(TO_OR), dur: 0.8, delay: 1.15 },
+    { key: 'out', label: 'brief', pts: TO_OR, dur: 0.8, delay: 0.15 },
+    { key: 'back', label: 'script', pts: rev(TO_OR), dur: 0.8, delay: 1.15 },
   ],
 })
-const S_LENGTH = after(S_MODEL, { id: 'length', gemma: null, rows: rows(4, { on: 0.2, done: 1.3 }), lit: ['supa', 'edge', 'gs'] })
+const S_LENGTH = after(S_MODEL, { id: 'length', writer: null, rows: rows(4, { on: 0.2, done: 1.3 }), lit: ['supa', 'edge', 'gs'] })
 const S_SAVE = after(S_LENGTH, {
   id: 'save',
   ticks: 4,
@@ -195,12 +194,12 @@ const S_CRON = after(S_DEVICE, {
   flow: 'daily-trends',
   clock: '06:00 UTC',
   device: false,
-  suppliers: 1.2,
+  social: 1.2,
   lit: ['supa', 'pg_cron', 'daily', 'D', 'social', 'pg'],
   packets: [
     { key: 'cron', label: 'pg_cron', pts: [[803, 78], [778, 120]], dur: 0.45 },
-    { key: 'search', label: '6 searches', pts: [[822, 120], [884, 117], [1030, 117]], dur: 0.7, delay: 0.5 },
-    { key: 'set', label: 'trend set', pts: [[1030, 117], [884, 117], [822, 120], [784, 140], [784, 382]], dur: 1.2, delay: 1.5 },
+    { key: 'search', label: 'refresh', pts: [[822, 120], [884, 117], [1030, 117]], dur: 0.7, delay: 0.5 },
+    { key: 'set', label: 'new ideas', pts: [[1030, 117], [884, 117], [822, 120], [784, 140], [784, 382]], dur: 1.2, delay: 1.5 },
   ],
   flash: { table: 'trend_sets', at: 2.7 },
 })
@@ -208,7 +207,7 @@ const S_BILLING = after(S_CRON, {
   id: 'billing',
   flow: 'revenuecat-webhook',
   clock: null,
-  suppliers: null,
+  social: null,
   lit: ['rc', 'E', 'supa', 'webhook', 'pg'],
   renewal: 0.55,
   packets: [
@@ -249,16 +248,16 @@ const AT_BUTTON = pct(BUTTON[0], BUTTON[1])
 const LOOK = (x: number, y: number) => ({ scale: 1, at: pct(x, y) })
 
 const STEPS: DemoStep<State>[] = [
-  { label: 'The app talks to Supabase; only the server holds the AI and data keys, so every credit is metered there.', state: START, cursor: AT_BUTTON, zoom: LOOK(444, 300), hold: 3000 },
+  { label: 'The app talks to Supabase; only the server holds the keys, so every credit is metered there.', state: START, cursor: AT_BUTTON, zoom: LOOK(444, 300), hold: 3000 },
   { label: 'Tapping Generate script sends the idea, 60 s and Casual to generate-script, with a new request id.', state: S_TAP, cursor: AT_BUTTON, click: true, zoom: LOOK(410, 300), hold: 2000 },
   { label: 'It checks the token, the input (with Zod) and the balance first: under 2 credits, no AI call is made.', state: S_CHECKS, cursor: null, zoom: { scale: 1.6, at: { x: 54.5, y: 34 } }, phone: pct(654, 280), hold: 2400 },
-  { label: 'It reads the trend video’s spoken words, and searches the web when the script needs facts.', state: S_RESEARCH, cursor: null, zoom: { scale: 1.45, at: { x: 65, y: 35 } }, phone: pct(900, 200), hold: 2400 },
-  { label: 'The prompt goes through OpenRouter to Gemma 4 31B; a bad answer gets one retry on DeepSeek V4.1 Flash.', state: S_MODEL, cursor: null, zoom: { scale: 1.45, at: { x: 65, y: 42 } }, phone: pct(900, 393), hold: 2600 },
+  { label: 'It reads the post behind the idea, from TikTok, Instagram or YouTube, so the script starts from what worked.', state: S_RESEARCH, cursor: null, zoom: { scale: 1.45, at: { x: 65, y: 35 } }, phone: pct(900, 200), hold: 2400 },
+  { label: 'The brief goes to the AI writer. Every answer is checked, and a bad one is retried on a backup model.', state: S_MODEL, cursor: null, zoom: { scale: 1.45, at: { x: 65, y: 42 } }, phone: pct(900, 393), hold: 2600 },
   { label: '148 spoken words against a 150 target sits inside 80–125%, so no length fix; the language check passes.', state: S_LENGTH, cursor: null, zoom: { scale: 2, at: pct(654, rowY(4)) }, hold: 2800 },
   { label: 'save_generated_script spends 2 credits and saves the script in one transaction; a failure charges nothing.', state: S_SAVE, cursor: null, zoom: { scale: 1.9, at: pct(640, 430) }, hold: 2800 },
   { label: 'The script and the new balance, 60, come back. A resent request id gets the same script, never a new charge.', state: S_BACK, cursor: null, zoom: { scale: 1.8, at: pct(310, 300) }, hold: 2800 },
-  { label: 'Videos, takes, captions and edits never reach the server: the editor, Whisper and speech run on the phone.', state: S_DEVICE, cursor: null, zoom: { scale: 1.45, at: pct(224, 282) }, hold: 3200 },
-  { label: 'From 06:00 UTC, pg_cron runs daily-trends for niches viewed this week, so the first visit doesn’t wait.', state: S_CRON, cursor: null, zoom: { scale: 1, at: { x: 50, y: 50 } }, hold: 3400 },
+  { label: 'Videos, takes, captions and edits never reach the server: the editor, captions and speech run on the phone.', state: S_DEVICE, cursor: null, zoom: { scale: 1.45, at: pct(224, 282) }, hold: 3200 },
+  { label: 'A scheduled job refreshes trending ideas every morning, so the first visit of the day doesn’t wait.', state: S_CRON, cursor: null, zoom: { scale: 1, at: { x: 50, y: 50 } }, hold: 3400 },
   { label: 'A renewal reaches RevenueCat, whose webhook resets monthly credits to 100. The app never writes a balance.', state: S_BILLING, cursor: null, zoom: { scale: 1.4, at: pct(940, 500) }, hold: 3400 },
   { label: 'The app sends PostHog labels and counts only, like script_generated with its length; never the script.', state: S_ANALYTICS, cursor: null, zoom: { scale: 1.4, at: { x: 36, y: 64 } }, phone: pct(224, 560), hold: 2800 },
   { label: 'The website is its own static Next.js export on DigitalOcean App Platform, with no link to the app’s data.', state: S_WEB, cursor: null, zoom: { scale: 1.4, at: { x: 36, y: 64 } }, phone: pct(600, 600), hold: 3400 },
@@ -537,7 +536,7 @@ function MiniPhone({ state, api }: { state: State; api: DemoApi }) {
 
 const ON_PHONE: { icon: IconName; name: string; sub: string }[] = [
   { icon: 'split', name: 'Editor engine', sub: 'Swift on AVFoundation, Kotlin on Media3' },
-  { icon: 'captions', name: 'Captions', sub: 'Whisper, offline on the phone' },
+  { icon: 'captions', name: 'Captions', sub: 'Made offline on the phone' },
   { icon: 'mic', name: 'Follow my voice', sub: 'The phone’s own speech recognition' },
   { icon: 'camera', name: 'Takes and drafts', sub: 'Files and SQLite on the phone' },
 ]
@@ -626,8 +625,8 @@ function PhoneCard({ state, api }: { state: State; api: DemoApi }) {
 const STAGES: { name: string; code?: boolean; detail: string }[] = [
   { name: 'Token and input', detail: 'Zod ✓' },
   { name: 'Balance', detail: '62 ≥ 2 ✓' },
-  { name: 'Spoken words, research', detail: 'if needed ✓' },
-  { name: 'Model call', detail: 'Gemma 4 31B ✓' },
+  { name: 'The post behind it', detail: 'if needed ✓' },
+  { name: 'AI writer', detail: 'script written ✓' },
   { name: 'Length and language', detail: '148/150 · English ✓' },
   { name: 'save_generated_script', code: true, detail: '−2 · saved ✓' },
 ]
@@ -802,38 +801,30 @@ function useAt(state: State, at: number | null) {
   return at !== null && n > 0
 }
 
+const PLATFORMS = [
+  ['tiktok', 'TikTok'],
+  ['instagram', 'Instagram'],
+  ['youtube', 'YouTube'],
+] as const
+
 function SocialCard({ state, api }: { state: State; api: DemoApi }) {
-  const on = useAt(state, state.suppliers)
-  const box = (x: number, name: string) => (
-    <div style={{ position: 'absolute', left: x, top: 42, width: 120, height: 38, borderRadius: 10, display: 'flex', alignItems: 'center', gap: 8, padding: '0 10px', boxSizing: 'border-box', background: on ? 'var(--lime-wash)' : 'var(--color-surface)', boxShadow: on ? 'inset 0 0 0 1.5px var(--lime-ink)' : `inset 0 0 0 1px ${line}`, transition: 'background .35s, box-shadow .35s' }}>
-      <span style={{ width: 7, height: 7, borderRadius: 9, background: on ? 'var(--lime-ink)' : faint }} />
-      <span style={{ fontSize: 12, fontWeight: 600, color: ink }}>{name}</span>
-    </div>
-  )
+  const on = useAt(state, state.social)
   return (
-    <Card r={SOCIAL} lit={has(state, 'social')} dim={state.device} label="Social data APIs" onClick={() => api.go(step('research'))}>
-      <Head title="Social data APIs">
-        <Chip style={{ marginLeft: 'auto' }}>2 suppliers</Chip>
-      </Head>
-      {box(16, 'Supplier A')}
-      <span style={{ position: 'absolute', left: 139, top: 52, fontSize: 13, color: muted }}>⇄</span>
-      {box(156, 'Supplier B')}
-      <div style={{ position: 'absolute', left: 16, top: 92, display: 'flex', gap: 12, fontSize: 11, color: ink }}>
-        {(['tiktok', 'instagram', 'youtube'] as const).map((p) => (
-          <span key={p} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            <Icon name={p} size={14} />
-            {p === 'tiktok' ? 'TikTok' : p === 'instagram' ? 'Instagram' : 'YouTube'}
-          </span>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', left: 16, right: 16, top: 122, fontSize: 11, color: ink }}>Trend searches, spoken words, web search</div>
-      <div style={{ position: 'absolute', left: 16, right: 16, top: 146, fontSize: 11, lineHeight: '15px', color: muted }}>If one fails or finds nothing, the other is tried.</div>
+    <Card r={SOCIAL} lit={has(state, 'social')} dim={state.device} label="TikTok, Instagram and YouTube" onClick={() => api.go(step('research'))}>
+      <Head title="Where ideas come from" />
+      {PLATFORMS.map(([icon, name], i) => (
+        <div key={icon} style={{ position: 'absolute', left: 16 + i * 88, top: 46, width: 84, height: 84, borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 9, boxSizing: 'border-box', background: on ? 'var(--lime-wash)' : 'var(--color-surface)', boxShadow: on ? 'inset 0 0 0 1.5px var(--lime-ink)' : `inset 0 0 0 1px ${line}`, transition: 'background .35s, box-shadow .35s', transitionDelay: `${i * 90}ms` }}>
+          <Icon name={icon} size={24} />
+          <span style={{ fontSize: 11.5, fontWeight: 600, color: ink }}>{name}</span>
+        </div>
+      ))}
+      <div style={{ position: 'absolute', left: 16, right: 16, top: 146, fontSize: 11, lineHeight: '15px', color: muted }}>Trending posts for each niche, and any post a creator pastes a link to.</div>
     </Card>
   )
 }
 
 function ModelRow({ top, name, job, state, main }: { top: number; name: string; job: string; state: State; main?: boolean }) {
-  const g = main ? state.gemma : null
+  const g = main ? state.writer : null
   const n = useMarks(state.id, g ? [g.on, g.done] : [])
   const working = !!g && n === 1
   const done = !!g && n === 2
@@ -851,11 +842,11 @@ function ModelRow({ top, name, job, state, main }: { top: number; name: string; 
         ) : done ? (
           <>
             <Check size={14} />
-            valid JSON
+            checked
           </>
         ) : g ? (
           <span style={{ color: muted }}>waiting</span>
-        ) : main === false && state.gemma ? (
+        ) : main === false && state.writer ? (
           <span style={{ color: muted }}>not needed</span>
         ) : null}
       </div>
@@ -863,16 +854,15 @@ function ModelRow({ top, name, job, state, main }: { top: number; name: string; 
   )
 }
 
-function OpenRouterCard({ state, api }: { state: State; api: DemoApi }) {
+function WriterCard({ state, api }: { state: State; api: DemoApi }) {
   return (
-    <Card r={OR} lit={has(state, 'or')} dim={state.device} label="OpenRouter models" onClick={() => api.go(step('model'))}>
-      <Head title="OpenRouter">
-        <Chip style={{ marginLeft: 'auto' }}>no data retention</Chip>
+    <Card r={OR} lit={has(state, 'or')} dim={state.device} label="AI writer" onClick={() => api.go(step('model'))}>
+      <Head title="AI writer">
+        <Chip style={{ marginLeft: 'auto' }}>data collection off</Chip>
       </Head>
-      <ModelRow top={44} name="Gemma 4 31B" job="scripts" state={state} main />
-      <ModelRow top={96} name="DeepSeek V4.1 Flash" job="chat, and backup for scripts" state={state} main={false} />
-      <div style={{ position: 'absolute', left: 16, right: 16, top: 152, fontSize: 11, lineHeight: '15px', color: muted }}>Each is the other’s fallback. Open-weight models only.</div>
-      <div style={{ position: 'absolute', left: 16, top: 192, fontFamily: mono, fontSize: 10.5, color: ink }}>data_collection: &quot;deny&quot;</div>
+      <ModelRow top={44} name="Main model" job="writes the script" state={state} main />
+      <ModelRow top={96} name="Backup model" job="steps in if an answer fails" state={state} main={false} />
+      <div style={{ position: 'absolute', left: 16, right: 16, top: 152, fontSize: 11, lineHeight: '15px', color: muted }}>Picked after testing several models in several languages. Swapping one needs no app update.</div>
     </Card>
   )
 }
@@ -1088,7 +1078,7 @@ function Scene({ state, api }: { state: State; api: DemoApi }) {
       <PhoneCard state={state} api={api} />
       <SupabaseCard state={state} api={api} />
       <SocialCard state={state} api={api} />
-      <OpenRouterCard state={state} api={api} />
+      <WriterCard state={state} api={api} />
       <PostHogCard state={state} api={api} />
       <WebsiteCard state={state} api={api} />
       <RevenueCatCard state={state} api={api} />

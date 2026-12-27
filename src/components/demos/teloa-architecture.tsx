@@ -67,7 +67,7 @@ const R = {
   spaces: { x: 574, y: 584, w: 290, h: 112 },
   stripe: { x: 892, y: 104, w: 284, h: 85 },
   mailgun: { x: 892, y: 197, w: 284, h: 60 },
-  openrouter: { x: 892, y: 265, w: 284, h: 85 },
+  ai: { x: 892, y: 265, w: 284, h: 85 },
   posthog: { x: 892, y: 358, w: 284, h: 78 },
   calcom: { x: 892, y: 444, w: 284, h: 60 },
   log: { x: 892, y: 512, w: 284, h: 184 },
@@ -76,7 +76,7 @@ const R = {
 
 type NodeId =
   | 'gh' | 'client' | 'admin' | 'worker' | 'visitor' | 'staging' | 'live' | 'website' | 'reverb' | 'laravel'
-  | 'queue' | 'redis' | 'postgres' | 'spaces' | 'stripe' | 'mailgun' | 'openrouter' | 'posthog' | 'calcom'
+  | 'queue' | 'redis' | 'postgres' | 'spaces' | 'stripe' | 'mailgun' | 'ai' | 'posthog' | 'calcom'
 
 /** Every connection, as an SVG path. Packets travel them start → end. */
 const P = {
@@ -95,7 +95,7 @@ const P = {
   redisQueue: 'M 755 426 V 390',
   queueMailgun: 'M 834 318 C 866 318 862 227 892 227',
   stripeLaravel: 'M 892 146 H 882 Q 872 146 872 156 V 232 Q 872 242 862 242 H 573 Q 563 242 563 252 V 280',
-  laravelOpenrouter: 'M 648 408 H 858 C 880 408 870 307 892 307',
+  laravelAi: 'M 648 408 H 858 C 880 408 870 307 892 307',
   stagingSpaces: 'M 848 196 H 850 Q 856 196 856 204 V 584',
 } as const
 type EdgeId = keyof typeof P
@@ -103,7 +103,7 @@ type EdgeId = keyof typeof P
 /** Drawn faintly all the time, so the map reads as one system. */
 const REST_EDGES: EdgeId[] = [
   'ghStaging', 'ghLive', 'clientLaravel', 'adminLaravel', 'workerLaravel', 'visitorWebsite', 'websiteLaravel', 'laravelReverb',
-  'reverbAdmin', 'laravelPostgres', 'laravelSpaces', 'laravelRedis', 'redisQueue', 'queueMailgun', 'stripeLaravel', 'laravelOpenrouter',
+  'reverbAdmin', 'laravelPostgres', 'laravelSpaces', 'laravelRedis', 'redisQueue', 'queueMailgun', 'stripeLaravel', 'laravelAi',
 ]
 
 /* ---------------- the script ---------------- */
@@ -139,13 +139,13 @@ const BEATS: Record<Pass, Beat[]> = {
       log: [['routes', 'users.php → app.teloa.xyz'], ['routes', 'admin.php → admin.teloa.xyz'], ['routes', 'worker.php → worker.teloa.xyz']],
     },
     {
-      lit: { stripe: 0, mailgun: 900, openrouter: 1400, posthog: 1700, calcom: 2000 },
+      lit: { stripe: 0, mailgun: 900, ai: 1400, posthog: 1700, calcom: 2000 },
       pk: [
         { e: 'stripeLaravel', at: 100, dur: 800 },
         { e: 'queueMailgun', at: 400, dur: 500 },
-        { e: 'laravelOpenrouter', at: 800, dur: 600 },
+        { e: 'laravelAi', at: 800, dur: 600 },
       ],
-      log: [['stripe', 'plans, invoices, pause, resume'], ['mail', 'Mailgun'], ['ai', 'DeepSeek V4.1 Flash · OpenRouter'], ['posthog', 'site + client app only'], ['cal', 'Book a call → Cal.com']],
+      log: [['stripe', 'plans, invoices, pause, resume'], ['mail', 'Mailgun'], ['ai', 'answers Ask Teloa, keeps no data'], ['posthog', 'site + client app only'], ['cal', 'Book a call → Cal.com']],
     },
   ],
   deploy: [
@@ -263,7 +263,7 @@ const STEPS: DemoStep<State>[] = [
     hold: 2600,
   },
   {
-    label: 'Stripe bills, Mailgun emails, OpenRouter serves Ask Teloa, PostHog counts visits and Cal.com books calls.',
+    label: 'Stripe bills, Mailgun emails, an AI model answers Ask Teloa, PostHog counts visits and Cal.com books calls.',
     state: st('parts', 2),
     cursor: pct(1000, 345),
     zoom: { scale: 1.35, at: { x: 63, y: 40 } }, phone: { x: 77, y: 50 },
@@ -1129,11 +1129,11 @@ function Mailgun({ c }: { c: Ctx }) {
   )
 }
 
-function OpenRouter({ c }: { c: Ctx }) {
+function AiModel({ c }: { c: Ctx }) {
   return (
-    <Box c={c} id="openrouter" r={R.openrouter} i={13}>
-      <Title right="Ask Teloa">OpenRouter</Title>
-      <Sub>DeepSeek V4.1 Flash answers clients</Sub>
+    <Box c={c} id="ai" r={R.ai} i={13}>
+      <Title right="Ask Teloa">AI model</Title>
+      <Sub>Answers clients, keeps no data</Sub>
       <div style={{ position: 'absolute', left: 12, bottom: 10 }}>
         <Chip lit={on(c, 'parts', 2)} delay={c.reduce ? 0 : 1500}>
           only providers that keep no data
@@ -1366,7 +1366,7 @@ function Screen({ state, api }: { state: State; api: DemoApi }) {
       <Spaces c={c} />
       <Stripe c={c} />
       <Mailgun c={c} />
-      <OpenRouter c={c} />
+      <AiModel c={c} />
       <PostHog c={c} />
       <CalCom c={c} />
       <Log c={c} />

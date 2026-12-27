@@ -1,11 +1,10 @@
 'use client'
 
-/* eslint-disable @next/next/no-img-element -- the gallery's own small empty-state drawing inside the scaled demo canvas */
+/* eslint-disable @next/next/no-img-element -- pictures inside the scaled demo canvas, already sized for it */
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 
-import { geist, serif } from './fonts'
 import { DemoStage, type DemoApi, type DemoStep } from './stage'
 import { AppShell, Caret, Chip, DayDivider, FileCard, Icon, Num, StatusTag, TeloaRoot, useTyped, WORKSPACE, type Surface } from './teloa-ui'
 
@@ -45,7 +44,7 @@ const IMG = { w: 864, h: 576 }
 const IMG_X = PAD + (BOX_W - IMG.w) / 2
 const IMG_Y = HEAD_H + PAD + (BOX_H - IMG.h) / 2
 const PDF_W = Math.min(BOX_W, 806.4) // max-w-4xl
-const PAGE = { w: 612, h: 792 } // a Letter page at scale 1
+const PAGE = { w: 763.2, h: 429.3 } // a 16:9 slide, as wide as the viewer
 const PAGE_X = PAD + (BOX_W - PAGE.w) / 2
 const PDF_Y = HEAD_H + PAD + (BOX_H - MEDIA_H) / 2
 const PAGE_GAP = 21.6 // space-y-6
@@ -77,9 +76,9 @@ const SHARED_NOTE = (file: string) => `Admin shared an attachment with comments 
 
 type FileKey = 'image' | 'pdf' | 'video'
 const FILES: Record<FileKey, { name: string; size: string }> = {
-  image: { name: 'spring-launch-direction.png', size: '2.4 MB' },
-  pdf: { name: 'spring-launch-copy.pdf', size: '1.1 MB' },
-  video: { name: 'spring-launch-teaser.mp4', size: '8.6 MB' },
+  image: { name: 'savrr-homepage.png', size: '2.4 MB' },
+  pdf: { name: 'savrr-overview-deck.pdf', size: '1.1 MB' },
+  video: { name: 'savrr-promo.mp4', size: '8.6 MB' },
 }
 const ORDER: FileKey[] = ['image', 'pdf', 'video']
 
@@ -87,19 +86,19 @@ type Reply = { author: string; time: string; text: string }
 type Comment = { id: string; author: string; time: string; text: string; at?: [number, number]; page?: number; video?: boolean; resolved?: boolean; reply?: Reply }
 
 const IMAGE_COMMENTS: Comment[] = [
-  { id: 'logo', author: CLIENT, time: 'Yesterday', text: 'Logo size looks right now, thanks.', at: [16, 5.6], resolved: true },
-  { id: 'photo', author: CLIENT, time: '10:40 AM', text: 'Can the photo sit a little lower?', at: [67, 52] },
+  { id: 'logo', author: CLIENT, time: 'Yesterday', text: 'Logo size looks right now, thanks.', at: [14.8, 6], resolved: true },
+  { id: 'photo', author: CLIENT, time: '10:40 AM', text: 'Can the photo sit a little lower?', at: [48, 13] },
 ]
 const HEADLINE: Comment = {
   id: 'headline',
   author: CLIENT,
   time: '10:44 AM',
   text: 'Bigger headline?',
-  at: [23, 31],
+  at: [30, 48.5],
   reply: { author: TEAM, time: '10:51 AM', text: 'Yes. We will make it bigger in the next version.' },
 }
-const INTRO: Comment = { id: 'intro', author: CLIENT, time: '10:46 AM', text: 'Can this intro be shorter?', at: [34, 24], page: 2 }
-const LOGO_SOONER: Comment = { id: 'sooner', author: CLIENT, time: '10:47 AM', text: 'Can the logo come in sooner?', video: true }
+const INTRO: Comment = { id: 'intro', author: CLIENT, time: '10:46 AM', text: 'Can this intro be shorter?', at: [12, 69], page: 2 }
+const LONGER_SCENE: Comment = { id: 'longer', author: CLIENT, time: '10:47 AM', text: 'Can this scene stay a little longer?', video: true }
 
 /** Where the video starts if a visitor jumps straight to a step. */
 const VIDEO_FROM: Partial<Record<Phase, number>> = { video: 0, videoTyping: 3, videoSent: 6 }
@@ -111,12 +110,12 @@ function view(phase: Phase) {
   const surface: Surface = reached(phase, 'workerThread') ? 'worker' : reached(phase, 'admin') ? 'admin' : 'client'
   const file: FileKey = ['pdf', 'page2', 'pdfPin', 'pdfSent'].includes(phase) ? 'pdf' : ['video', 'videoTyping', 'videoSent'].includes(phase) ? 'video' : 'image'
   const comments =
-    file === 'image' ? (reached(phase, 'sent') ? [...IMAGE_COMMENTS, HEADLINE] : IMAGE_COMMENTS) : file === 'pdf' ? (phase === 'pdfSent' ? [INTRO] : []) : phase === 'videoSent' ? [LOGO_SOONER] : []
+    file === 'image' ? (reached(phase, 'sent') ? [...IMAGE_COMMENTS, HEADLINE] : IMAGE_COMMENTS) : file === 'pdf' ? (phase === 'pdfSent' ? [INTRO] : []) : phase === 'videoSent' ? [LONGER_SCENE] : []
   const draft: Draft | null =
     phase === 'pin' || phase === 'typing' ? { id: HEADLINE.id, n: 3, at: HEADLINE.at!, text: HEADLINE.text } : phase === 'pdfPin' ? { id: INTRO.id, n: 1, at: INTRO.at!, text: INTRO.text } : null
   // The box takes focus with the pin (autoFocus); the words come a beat later.
-  const typing = phase === 'pin' ? '' : (draft?.text ?? (phase === 'videoTyping' ? LOGO_SOONER.text : ''))
-  const fresh = phase === 'sent' ? HEADLINE.id : phase === 'pdfSent' ? INTRO.id : phase === 'videoSent' ? LOGO_SOONER.id : null
+  const typing = phase === 'pin' ? '' : (draft?.text ?? (phase === 'videoTyping' ? LONGER_SCENE.text : ''))
+  const fresh = phase === 'sent' ? HEADLINE.id : phase === 'pdfSent' ? INTRO.id : phase === 'videoSent' ? LONGER_SCENE.id : null
   return { surface, file, comments, draft, typing, fresh, page: phase === 'pdf' ? 1 : 2, shared: reached(phase, 'shared') }
 }
 
@@ -189,155 +188,44 @@ function PlayGlyph({ size, playing = false }: { size: number; playing?: boolean 
   )
 }
 
-// ---------- the work being commented on ----------
+// ---------- the work being commented on: Savrr's homepage, overview deck and promo video ----------
 
-const INK = '#1F3B2D'
-const bar = (w: number, top: number, left: number, opacity = 0.2, h = 6) => (
-  <span className="absolute rounded-[3px]" style={{ width: w, height: h, top, left, background: INK, opacity }} />
-)
-
-/** The landing page direction Teloa shared, drawn as the PNG it would be (3:2). */
-function LandingMock() {
-  return (
-    <div className={`${geist.className} relative overflow-hidden`} style={{ width: IMG.w, height: IMG.h, background: '#F3EEE4', letterSpacing: '-0.01em', lineHeight: 1.2 }}>
-      <span className="absolute flex items-center gap-2" style={{ left: 40, top: 22 }}>
-        <span style={{ width: 18, height: 18, borderRadius: 6, background: INK }} />
-        <span style={{ fontSize: 19, fontWeight: 600, color: INK }}>kally</span>
-      </span>
-      {[44, 52, 40, 48].map((w, i) => (
-        <span key={i}>{bar(w, 29, 330 + i * 76, 0.22)}</span>
-      ))}
-      <span className="absolute inline-flex items-center" style={{ right: 40, top: 16, height: 30, padding: '0 16px', borderRadius: 15, background: INK, color: '#F3EEE4', fontSize: 12, fontWeight: 500 }}>
-        Sign up
-      </span>
-
-      {/* the hero sits on a dark band */}
-      <span className="absolute" style={{ left: 24, right: 24, top: 70, height: 340, borderRadius: 24, background: INK }} />
-      <span className="absolute" style={{ left: 56, top: 128, fontSize: 11, letterSpacing: '0.14em', fontWeight: 600, color: '#F6C453' }}>NEW FOR SPRING</span>
-      <span className={`${serif.className} absolute whitespace-nowrap`} style={{ left: 54, top: 150, fontSize: 54, lineHeight: 1, color: '#F3EEE4', letterSpacing: '-0.01em' }}>
-        Hello, spring.
-      </span>
-      {[300, 248].map((w, i) => (
-        <span key={w} className="absolute rounded-[3px]" style={{ left: 56, top: 224 + i * 16, width: w, height: 6, background: '#F3EEE4', opacity: 0.28 }} />
-      ))}
-      <span className="absolute flex gap-3" style={{ left: 56, top: 272 }}>
-        <span className="inline-flex items-center" style={{ height: 38, padding: '0 18px', borderRadius: 19, background: '#F3EEE4', color: INK, fontSize: 12, fontWeight: 500 }}>
-          Shop the range
-        </span>
-        <span className="inline-flex items-center" style={{ height: 38, padding: '0 18px', borderRadius: 19, border: '1px solid rgba(243,238,228,0.35)', color: '#F3EEE4', fontSize: 12, fontWeight: 500 }}>
-          Learn more
-        </span>
-      </span>
-
-      <div className="absolute overflow-hidden" style={{ left: 476, top: 92, width: 332, height: 300, borderRadius: 22, background: 'linear-gradient(160deg, #D9EAD0 0%, #A6CB9A 100%)' }}>
-        <span className="absolute rounded-full" style={{ left: 214, top: 38, width: 78, height: 78, background: '#F6C453' }} />
-        <span className="absolute" style={{ left: 20, top: 74, width: 128, height: 44, borderRadius: '50%', background: '#7DB273', transform: 'rotate(-24deg)' }} />
-        <span className="absolute" style={{ left: 66, top: 126, width: 72, height: 22, borderRadius: 8, background: '#C96A43' }} />
-        <span className="absolute" style={{ left: 56, top: 142, width: 92, height: 136, borderRadius: 24, background: '#EE8A5E' }} />
-        <span className="absolute rounded-full" style={{ left: 150, top: 186, width: 98, height: 98, background: '#FBF7F0' }} />
-        <span className="absolute" style={{ left: 254, top: 132, width: 46, height: 150, borderRadius: 23, background: '#2F5A44' }} />
-      </div>
-
-      {[56, 316, 576].map((left, i) => (
-        <div key={left} className="absolute" style={{ left, top: 428, width: 232, height: 112, borderRadius: 16, background: '#FBF8F2', border: '1px solid rgba(31,59,45,0.08)' }}>
-          <span className="absolute" style={{ left: 18, top: 18, width: 30, height: 30, borderRadius: 9, background: ['#EE8A5E', '#7DB273', '#F6C453'][i] }} />
-          {bar(118, 62, 18, 0.7, 8)}
-          {bar(176, 80, 18, 0.18, 5)}
-          {bar(138, 92, 18, 0.18, 5)}
-        </div>
-      ))}
-    </div>
-  )
+/** Savrr's homepage, the design the client reviews (3:2). */
+function HomepageShot() {
+  return <img src="/demos/teloa/savrr-homepage.webp" alt="" draggable={false} style={{ width: IMG.w, height: IMG.h, maxWidth: 'none' }} />
 }
 
-/** Draws the mock at a smaller size, covering a w×h box. */
+/** Draws the design at a smaller size, covering a w×h box. */
 function Cover({ w, h }: { w: number; h: number }) {
   const k = Math.max(w / IMG.w, h / IMG.h)
   return (
     <div className="relative overflow-hidden" style={{ width: w, height: h }}>
       <div className="absolute" style={{ left: (w - IMG.w * k) / 2, top: (h - IMG.h * k) / 2, transform: `scale(${k})`, transformOrigin: '0 0' }}>
-        <LandingMock />
+        <HomepageShot />
       </div>
     </div>
   )
 }
 
-/** One page of the copy deck (a Letter page, as react-pdf draws it at 100%). */
+/** One slide of Savrr's overview deck. */
 function PdfPage({ n }: { n: number }) {
-  const lines = (top: number, widths: number[], gap = 18) => widths.map((w, i) => <span key={i} className="absolute h-[6px] rounded-[1px] bg-black/[0.13]" style={{ left: 72, top: top + i * gap, width: w }} />)
-  const head = (top: number, eyebrow: string, title: string) => (
-    <>
-      <span className="absolute text-[9px] font-medium tracking-[0.12em] text-black/40 uppercase" style={{ left: 72, top }}>{eyebrow}</span>
-      <span className="absolute text-[18px] font-semibold text-black/85" style={{ left: 72, top: top + 18 }}>{title}</span>
-    </>
-  )
-  return (
-    <div className={`${geist.className} relative bg-white`} style={{ width: PAGE.w, height: PAGE.h, letterSpacing: '-0.01em', lineHeight: 1.2 }}>
-      {n === 1 ? (
-        <>
-          <span className="absolute text-[9px] font-medium tracking-[0.12em] text-black/40 uppercase" style={{ left: 72, top: 72 }}>Kally · spring launch</span>
-          <span className="absolute text-[26px] font-semibold text-black/90" style={{ left: 72, top: 92 }}>Spring launch page</span>
-          <span className="absolute text-[12px] text-black/50" style={{ left: 72, top: 130 }}>Page copy, first draft</span>
-          <span className="absolute h-px bg-black/10" style={{ left: 72, right: 72, top: 168 }} />
-          {head(196, 'Section 1', 'Hero')}
-          {lines(250, [430, 452, 300])}
-          {head(332, '', 'Buttons')}
-          {lines(386, [180, 150])}
-          {lines(450, [468, 440, 462, 410, 452, 260])}
-        </>
-      ) : n === 2 ? (
-        <>
-          {head(72, 'Section 2', 'Intro')}
-          {lines(130, [468, 452, 470, 430, 300])}
-          {head(250, 'Section 3', 'Features')}
-          {[0, 1, 2].map((i) => (
-            <span key={i}>
-              <span className="absolute size-[10px] bg-black/20" style={{ left: 72, top: 306 + i * 70 }} />
-              <span className="absolute h-[7px] rounded-[1px] bg-black/40" style={{ left: 92, top: 307 + i * 70, width: [150, 128, 168][i] }} />
-              <span className="absolute h-[6px] rounded-[1px] bg-black/[0.13]" style={{ left: 92, top: 326 + i * 70, width: [380, 400, 352][i] }} />
-            </span>
-          ))}
-          {lines(540, [468, 446, 460, 220])}
-        </>
-      ) : (
-        <>
-          {head(72, `Section ${n + 1}`, n === 3 ? 'Sign-up' : 'Notes')}
-          {lines(130, [468, 452, 470, 430, 300, 460, 448, 210])}
-          {lines(320, [440, 462, 410, 300])}
-        </>
-      )}
-      <span className="absolute text-[9px] text-black/35" style={{ right: 72, bottom: 36 }}>{n} / 4</span>
-    </div>
-  )
+  return <img src={`/demos/teloa/savrr-deck-${n}.webp`} alt="" draggable={false} style={{ width: PAGE.w, height: PAGE.h, maxWidth: 'none' }} />
 }
 
-/** The teaser: the direction coming to life, timed by the clock. */
-function VideoScene({ t }: { t: number }) {
-  const on = (from: number) => t >= from
-  const ease = 'transform 800ms cubic-bezier(0.22,1,0.36,1), opacity 600ms ease'
-  const sunY = 300 - Math.min(1, t / 3) * 190
-  return (
-    <div className={`${geist.className} absolute inset-0 overflow-hidden`} style={{ background: INK }}>
-      <span className="absolute rounded-full" style={{ left: 600, top: sunY, width: 96, height: 96, background: '#F6C453', transition: 'top 120ms linear' }} />
-      <span className={`${serif.className} absolute whitespace-nowrap`} style={{ left: 76, top: 150, fontSize: 66, lineHeight: 1, color: '#F3EEE4', opacity: on(1.2) ? 1 : 0, transform: on(1.2) ? 'none' : 'translateY(18px)', transition: ease }}>
-        Hello, spring.
-      </span>
-      {[0, 1].map((i) => (
-        <span key={i} className="absolute rounded-[3px] bg-[#F3EEE4]" style={{ left: 80, top: 240 + i * 18, width: [320, 260][i], height: 7, opacity: on(2 + i * 0.3) ? 0.3 : 0, transition: ease }} />
-      ))}
-      {[
-        { left: 560, top: 268, w: 96, h: 150, r: 26, c: '#EE8A5E', at: 3.4 },
-        { left: 664, top: 316, w: 104, h: 104, r: 52, c: '#FBF7F0', at: 3.8 },
-        { left: 778, top: 252, w: 50, h: 166, r: 25, c: '#A6CB9A', at: 4.2 },
-      ].map((s) => (
-        <span key={s.left} className="absolute" style={{ left: s.left, top: s.top, width: s.w, height: s.h, borderRadius: s.r, background: s.c, opacity: on(s.at) ? 1 : 0, transform: on(s.at) ? 'none' : 'translateY(60px)', transition: ease }} />
-      ))}
-      <span className="absolute flex items-center gap-2" style={{ left: 80, top: 360, opacity: on(9) ? 1 : 0, transition: ease }}>
-        <span style={{ width: 22, height: 22, borderRadius: 7, background: '#F3EEE4' }} />
-        <span style={{ fontSize: 24, fontWeight: 600, color: '#F3EEE4' }}>kally</span>
-      </span>
-    </div>
-  )
+/** Savrr's promo video, kept on the demo's clock so a comment carries the second on screen. */
+function VideoScene({ t, playing }: { t: number; playing: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const video = ref.current
+    if (video && Math.abs(video.currentTime - t) > 0.4) video.currentTime = t
+  }, [t])
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (playing) video.play().catch(() => {})
+    else video.pause()
+  }, [playing])
+  return <video ref={ref} src="/demos/teloa/savrr-promo.mp4" muted playsInline preload="auto" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
 }
 
 function VideoPlayer({ clock, from, children }: { clock: Clock; from: number; children?: ReactNode }) {
@@ -352,7 +240,7 @@ function VideoPlayer({ clock, from, children }: { clock: Clock; from: number; ch
   const t = clock.running ? live : from
   return (
     <div className="relative" style={{ width: VIDEO.w, height: VIDEO.h }}>
-      <VideoScene t={t} />
+      <VideoScene t={t} playing={!reduce} />
       {/* the browser's own controls (the app uses <video controls>) */}
       <div className="absolute inset-x-0 bottom-0 flex h-12 items-center gap-3 px-4 text-white" style={{ background: 'linear-gradient(transparent, rgba(0,0,0,0.55))' }}>
         <PlayGlyph size={15} playing={!reduce} />
@@ -575,7 +463,7 @@ function Gallery({ role, phase, clock, go }: GalleryProps) {
             <motion.div key={file} className="m-auto flex items-center justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }}>
               {file === 'image' ? (
                 <div onClick={canComment && phase === 'image' ? go('pin') : undefined} className={`relative ${canComment && phase === 'image' ? 'cursor-crosshair' : ''}`} style={{ width: IMG.w, height: IMG.h }}>
-                  <LandingMock />
+                  <HomepageShot />
                   <span className="pointer-events-none absolute inset-0 border border-[#F5F3F0]/5" />
                   {pins.map((p) => (
                     <Pin key={p.id} at={p.at} n={p.n} resolved={p.resolved} draft={p.draft} pop={!p.draft && fresh === p.id} />
@@ -760,7 +648,7 @@ function WorkerTask({ live, onOpen }: { live: boolean; onOpen?: () => void }) {
       <div className="flex items-end justify-between gap-3">
         <div className="grid min-w-0 gap-1.5">
           <p className="text-[11px] font-medium tracking-[0.06em] text-[#F5F3F0]/50 uppercase">Plan request · {CLIENT}</p>
-          <h1 className="truncate text-2xl/[31px] font-medium tracking-[-0.05em]">Spring launch page</h1>
+          <h1 className="truncate text-2xl/[31px] font-medium tracking-[-0.05em]">Savrr homepage</h1>
         </div>
         <div className="flex items-center gap-2">
           <span className="flex h-8 items-center border border-[#373737] px-1.5">
@@ -790,21 +678,21 @@ function WorkerTask({ live, onOpen }: { live: boolean; onOpen?: () => void }) {
           </header>
           <div className="grid gap-2 border-b border-[#1F1F1F] px-5 py-4">
             <p className="text-[10px] font-medium tracking-[0.04em] text-[#F5F3F0]/50 uppercase">Note from Teloa Admin</p>
-            <p className="text-xs leading-relaxed text-[#F5F3F0]/85">Hero first, then the three features. Keep to Kally’s colours.</p>
+            <p className="text-xs leading-relaxed text-[#F5F3F0]/85">Hero first, then the feature sections. Keep to Savrr’s purple.</p>
           </div>
           <div className="grid gap-3 border-b border-[#1F1F1F] px-5 py-4">
-            <p className="text-[13px]/[18px] font-medium">Spring launch page</p>
-            <p className="text-xs/5 text-[#F5F3F0]/75">One page for the spring range: a hero, three features and a sign-up form. It should feel light and warm, like the season.</p>
+            <p className="text-[13px]/[18px] font-medium">Savrr homepage</p>
+            <p className="text-xs/5 text-[#F5F3F0]/75">A homepage for Savrr, the social savings app: a hero, the main features and how it works. It should feel young and warm.</p>
           </div>
           <div className="grid gap-2 border-b border-[#1F1F1F] px-5 py-4">
             <p className="text-[10px] font-medium tracking-[0.04em] text-[#F5F3F0]/50 uppercase">Brand</p>
-            <p className="text-xs text-[#F5F3F0]/85">Kally</p>
+            <p className="text-xs text-[#F5F3F0]/85">Savrr</p>
           </div>
           <div className="grid gap-2 px-5 py-4">
             <p className="text-[10px] font-medium tracking-[0.04em] text-[#F5F3F0]/50 uppercase">References</p>
             <p className="flex items-center gap-1.5 text-[11px] text-[#F5F3F0]/75">
               <Icon name="link" size={10.8} className="opacity-60" />
-              <span className="underline underline-offset-2">kally.xyz</span>
+              <span className="underline underline-offset-2">savrrapp.com</span>
             </p>
           </div>
         </section>
@@ -864,7 +752,7 @@ function Screen({ state, api, onSurface }: { state: State; api: DemoApi; onSurfa
             <AppShell
               surface="worker"
               page="tasks"
-              trail="Spring launch page"
+              trail="Savrr homepage"
               overlay={
                 <AnimatePresence initial={false}>
                   {phase === 'worker' ? (
@@ -902,9 +790,9 @@ const STEPS: DemoStep<State>[] = [
   {
     label: 'A click on the headline drops pin 3. The spot is saved in percent, so the pin stays put at any zoom.',
     state: { phase: 'pin' },
-    cursor: onImage(23, 31),
+    cursor: onImage(30, 48.5),
     click: true,
-    zoom: { scale: 1.8, at: onImage(28, 36) },
+    zoom: { scale: 1.8, at: onImage(42, 50) },
     hold: 1600,
   },
   {
@@ -941,9 +829,9 @@ const STEPS: DemoStep<State>[] = [
   {
     label: 'A click on page 2 drops a pin there, so the comment keeps its page as well as its spot.',
     state: { phase: 'pdfPin' },
-    cursor: onPage2(34, 24),
+    cursor: onPage2(12, 69),
     click: true,
-    zoom: { scale: 1.5, at: { x: 40, y: 40 } }, phone: { x: 37.5, y: 50 },
+    zoom: { scale: 1.5, at: { x: 38, y: 48 } }, phone: { x: 27, y: 50 },
     hold: 2500,
   },
   {
@@ -1008,7 +896,6 @@ const STEPS: DemoStep<State>[] = [
   },
 ]
 
-/** The same Spring launch page request (id 24) as the request-flow demo. */
 const URLS: Record<Surface, string> = {
   client: 'app.teloa.xyz/plan-requests?request=24',
   admin: 'admin.teloa.xyz/plan-requests?request=24',

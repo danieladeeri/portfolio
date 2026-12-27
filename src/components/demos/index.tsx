@@ -23,6 +23,7 @@ const load = (importer: () => Promise<{ default: ComponentType<DemoProps> }>) =>
  */
 export const demos: Record<string, ComponentType<DemoProps>> = {
   'rostro-idea-to-script': load(() => import('./rostro-idea-to-script')),
+  'rostro-ways-in': load(() => import('./rostro-ways-in')),
   'rostro-teleprompter': load(() => import('./rostro-teleprompter')),
   'rostro-editor': load(() => import('./rostro-editor')),
   'rostro-ai': load(() => import('./rostro-ai')),

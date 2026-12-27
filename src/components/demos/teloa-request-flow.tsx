@@ -500,7 +500,7 @@ function CreateBody({ p, play }: { p: number; play: boolean }) {
           <ReqField label="Request title *" hint="A short, clear name for this request.">
             <div className={box(typingTitle)}>
               <span className={`min-w-0 flex-1 truncate ${title ? 'text-[#F5F3F0]' : 'text-[#F5F3F0]/40'}`}>
-                {title || (typingTitle ? '' : 'e.g. Homepage redesign or “Q2 Instagram ads”')}
+                {title || (typingTitle ? '' : 'e.g. Pricing page or “Q2 Instagram ads”')}
                 {typingTitle ? <Caret /> : null}
               </span>
             </div>
