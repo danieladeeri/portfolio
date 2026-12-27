@@ -6,37 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { DemoStage, type DemoApi, type DemoStep } from './stage'
-import {
-  AppShell,
-  Button,
-  Calendar,
-  Caret,
-  Choice,
-  ClientDashboard,
-  DayDivider,
-  FileCard,
-  GRADIENT,
-  HOSTS,
-  Icon,
-  Modal,
-  Num,
-  Panel,
-  REQUESTS,
-  SlotMeter,
-  StatusTag,
-  Tabs,
-  Toast,
-  WORKER,
-  WORKSPACE,
-  stripes,
-  surfaceUrl,
-  useTyped,
-  type ActivityEntry,
-  type ShellPage,
-  type StatusKey,
-  type Surface,
-  type TeloaRequest,
-} from './teloa-ui'
+import { AppShell, Button, Calendar, Caret, Choice, ClientDashboard, DayDivider, DoneArt, FileCard, GRADIENT, HOSTS, Icon, Modal, Num, Panel, REQUESTS, SlotMeter, StatusTag, Tabs, Toast, WORKER, WORKSPACE, stripes, surfaceUrl, useTyped, type ActivityEntry, type ShellPage, type StatusKey, type Surface, type TeloaRequest } from './teloa-ui'
 
 /*
  * One plan request through Teloa's three apps: the client sends it, the admin
@@ -257,33 +227,6 @@ function LandingShot() {
       <rect x="0" y="102" width="160" height="18" fill="#1C1C1C" />
       <rect x="10" y="108" width="30" height="3" fill="#EFECE6" opacity=".7" />
       <rect x="124" y="106" width="26" height="7" fill="#DCEBC4" />
-    </svg>
-  )
-}
-
-/** The success window's drawing (kind "done"); its check draws itself. */
-function DoneArt() {
-  const reduce = useReducedMotion()
-  const grid = Array.from({ length: 18 }, (_, i) => `M${10.5 + i * 12} 0V140`).join('') + Array.from({ length: 11 }, (_, i) => `M0 ${10.5 + i * 12}H220`).join('')
-  return (
-    <svg viewBox="0 0 220 140" className="h-[112px] w-[176px]" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="trf-fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 70) scale(110 70)">
-          <stop stopColor="white" />
-          <stop offset="1" stopColor="white" stopOpacity="0" />
-        </radialGradient>
-        <mask id="trf-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="140">
-          <rect width="220" height="140" fill="url(#trf-fade)" />
-        </mask>
-      </defs>
-      <g mask="url(#trf-mask)">
-        <path d={grid} stroke="#F5F3F0" strokeOpacity="0.08" />
-      </g>
-      <rect x="74.5" y="22.5" width="72" height="90" fill="#141414" stroke="#F5F3F0" strokeOpacity="0.35" />
-      <path d="M74.5 36.5H146.5" stroke="#F5F3F0" strokeOpacity="0.2" />
-      <path d="M84 46.5H136M84 54.5H124" stroke="#F5F3F0" strokeOpacity="0.25" strokeDasharray="3 3" />
-      <motion.path d="M93 82.5L104 93.5L129 66.5" stroke="#F5F3F0" strokeOpacity="0.85" strokeWidth="2" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.25, ease: EASE }} />
-      <path d="M74.5 122.5H146.5M74.5 119V126M146.5 119V126" stroke="#F5F3F0" strokeOpacity="0.2" />
     </svg>
   )
 }

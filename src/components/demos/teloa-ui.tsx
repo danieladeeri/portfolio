@@ -192,6 +192,7 @@ const LUCIDE = {
   fileText: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8',
   lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 11V7a5 5 0 0 1 10 0v4',
   filter: 'M3 6h18M7 12h10M10 18h4',
+  search: 'M21 21l-4.340-4.340M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
   calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
   zoomIn: 'M21 21l-4.35-4.35M11 8v6M8 11h6M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
   zoomOut: 'M21 21l-4.35-4.35M8 11h6M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
@@ -282,14 +283,15 @@ export function Num({ value, className = '' }: { value: number | string; classNa
   )
 }
 
-/** One bar per plan slot, green (#4ADE80 at 45%) in use, grey open. `lg`: the dashboard meter; `sm`/`xs`: the worker's SlotBars. */
-export function SlotMeter({ used, limit = 2, size = 'lg' }: { used: number; limit?: number; size?: 'lg' | 'sm' | 'xs' }) {
+/** One bar per plan slot, green (#4ADE80 at 45%) in use, grey open. `lg`: the dashboard meter (`phone`: its thinner bars); `sm`/`xs`: the worker's SlotBars. */
+export function SlotMeter({ used, limit = 2, size = 'lg' }: { used: number; limit?: number; size?: 'lg' | 'phone' | 'sm' | 'xs' }) {
+  const wide = size === 'lg' || size === 'phone'
   return (
-    <span role="meter" aria-label="Active request slots in use" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(used, limit)} className={size === 'lg' ? 'flex w-full max-w-[180px] gap-1' : 'flex gap-[3px]'}>
+    <span role="meter" aria-label="Active request slots in use" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(used, limit)} className={wide ? 'flex w-full max-w-[180px] gap-1' : 'flex gap-[3px]'}>
       {Array.from({ length: limit }, (_, i) => (
         <motion.span
           key={i}
-          className={size === 'lg' ? 'h-[22px] max-w-[33px] flex-1' : `h-1.5 ${size === 'sm' ? 'w-3.5' : 'w-2.5'}`}
+          className={size === 'phone' ? 'h-2.5 max-w-[28px] flex-1' : size === 'lg' ? 'h-[22px] max-w-[33px] flex-1' : `h-1.5 ${size === 'sm' ? 'w-3.5' : 'w-2.5'}`}
           initial={false}
           animate={{ backgroundColor: i < used ? 'rgba(74,222,128,0.45)' : 'rgba(68,68,68,0.45)', boxShadow: i < used ? '0 0 10px rgba(74,222,128,0.18)' : '0 0 0px rgba(74,222,128,0)' }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
@@ -837,6 +839,34 @@ export function Sparkle({ size = 22, still = false }: { size?: number; still?: b
         </linearGradient>
       </defs>
       <path d="M8 0C8.6 4.4 11.6 7.4 16 8C11.6 8.6 8.6 11.6 8 16C7.4 11.6 4.4 8.6 0 8C4.4 7.4 7.4 4.4 8 0Z" fill={`url(#${id})`} />
+    </svg>
+  )
+}
+
+/** The success window's drawing (kind "done"); its check draws itself. */
+export function DoneArt() {
+  const reduce = useReducedMotion()
+  const id = `da${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const grid = Array.from({ length: 18 }, (_, i) => `M${10.5 + i * 12} 0V140`).join('') + Array.from({ length: 11 }, (_, i) => `M0 ${10.5 + i * 12}H220`).join('')
+  return (
+    <svg viewBox="0 0 220 140" className="h-[112px] w-[176px]" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}-fade`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 70) scale(110 70)">
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="140">
+          <rect width="220" height="140" fill={`url(#${id}-fade)`} />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-mask)`}>
+        <path d={grid} stroke="#F5F3F0" strokeOpacity="0.08" />
+      </g>
+      <rect x="74.5" y="22.5" width="72" height="90" fill="#141414" stroke="#F5F3F0" strokeOpacity="0.35" />
+      <path d="M74.5 36.5H146.5" stroke="#F5F3F0" strokeOpacity="0.2" />
+      <path d="M84 46.5H136M84 54.5H124" stroke="#F5F3F0" strokeOpacity="0.25" strokeDasharray="3 3" />
+      <motion.path d="M93 82.5L104 93.5L129 66.5" stroke="#F5F3F0" strokeOpacity="0.85" strokeWidth="2" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.25, ease: EASE_OUT }} />
+      <path d="M74.5 122.5H146.5M74.5 119V126M146.5 119V126" stroke="#F5F3F0" strokeOpacity="0.2" />
     </svg>
   )
 }

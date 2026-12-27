@@ -3,8 +3,10 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 
-import { geist, geistMono, hostGrotesk, serif } from './fonts'
+import { geist, geistMono, hostGrotesk } from './fonts'
 import { DemoStage, type DemoApi, type DemoStep, type Point } from './stage'
+import { SCREEN_H, SCREEN_W, TeloaPhone, type TeloaPhoneScreen } from './teloa-phone-screens'
+import { GRADIENT } from './teloa-ui'
 
 /*
  * From an event to a Slack message. One demo, two projects: the product on
@@ -38,7 +40,7 @@ const DEV_H = 501
 
 // Rostro: a phone drawing a 390×840 screen at 0.58. Teloa: a browser drawing 480×668 at 340/480.
 const PHONE = { x: 74, w: 240, inset: 7, scale: 0.58 }
-const BROWSER = { bar: 28, scale: LEFT_W / 480 }
+const BROWSER = { bar: 28, scale: LEFT_W / SCREEN_W }
 const phoneAt = (x: number, y: number): XY => ({ x: PHONE.x + PHONE.inset + x * PHONE.scale, y: DEV_Y + PHONE.inset + y * PHONE.scale })
 const browserAt = (x: number, y: number): XY => ({ x: LEFT_X + x * BROWSER.scale, y: DEV_Y + BROWSER.bar + y * BROWSER.scale })
 
@@ -393,11 +395,11 @@ const ROSTRO: Data = {
 }
 
 // Teloa targets, in the browser page's own 480×668 points
-const T_BOOK = browserAt(240, 328)
-const T_CONTINUE = browserAt(240, 543)
-const T_PROCEED = browserAt(390, 520)
-const T_ACCEPT = browserAt(322, 416)
-const T_PAY = browserAt(240, 582)
+const T_BOOK = browserAt(240, 305)
+const T_CONTINUE = browserAt(240, 571)
+const T_PROCEED = browserAt(240, 607)
+const T_ACCEPT = browserAt(396, 479)
+const T_PAY = browserAt(240, 576)
 const T_PAGE_MID = browserAt(380, 300)
 
 const TELOA_EVENTS: Record<string, Ev> = {
@@ -464,7 +466,7 @@ const TELOA: Data = {
         label: 'Finishing sign-up sends sign_up_completed from the client app. The admin and worker apps send nothing.',
         clock: '10:31',
         screen: 'register',
-        then: 'request',
+        then: 'dashboard',
         cursor: pct(T_CONTINUE),
         click: true,
         ...DEVICE_AND_ROW(350),
@@ -475,7 +477,8 @@ const TELOA: Data = {
         id: 't4',
         label: 'In PostHog the client is an account number, live-client-128: no names, emails, request titles or files.',
         clock: '10:31',
-        screen: 'request',
+        screen: 'dashboard',
+        then: 'request',
         cursor: pct({ x: 748, y: 204 }),
         zoom: { scale: 2, at: pct({ x: 600, y: 196 }) },
         expand: 'signup',
@@ -502,7 +505,7 @@ const TELOA: Data = {
         cursor: pct(T_ACCEPT),
         click: true,
         ...DEVICE_AND_ROW(350),
-        hold: 3200,
+        hold: 3800,
         fire: [{ ev: 'quote', msg: 'quote', from: T_ACCEPT, card: 'moments' }],
       },
       {
@@ -616,14 +619,13 @@ function usePhase(id: string, then: string | undefined, at: number) {
   return phase.id === id && phase.late && then ? then : null
 }
 
-/* What a session replay shows: blocks (Rostro) or stars (Teloa). */
-type Mask = 'none' | 'blocks' | 'stars'
+/* What a Rostro session replay shows: grey blocks (Teloa's stars are in teloa-phone-screens). */
+type Mask = 'none' | 'blocks'
 const MaskCtx = createContext<Mask>('none')
 const BLOCK: CSSProperties = { color: 'transparent', background: '#3A3A3A', borderRadius: 4, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }
 
-function Tx({ children, keep }: { children: string; keep?: boolean }) {
+function Tx({ children }: { children: string }) {
   const mask = useContext(MaskCtx)
-  if (mask === 'stars' && !keep) return <>{children.replace(/\S/g, '*')}</>
   if (mask === 'blocks') return <span style={BLOCK}>{children}</span>
   return <>{children}</>
 }
@@ -983,7 +985,7 @@ function RostroDevice({ state, api, idx }: { state: State; api: DemoApi; idx: (i
   const inner = { left: PHONE.inset, top: PHONE.inset, width: 390 * PHONE.scale, height: 840 * PHONE.scale }
   return (
     <motion.div
-      style={{ position: 'absolute', left: PHONE.x, top: DEV_Y, width: PHONE.w, height: DEV_H, borderRadius: 40, background: '#0b0b0b', boxShadow: '0 0 0 1.5px #2b2b2b, 0 24px 50px -24px rgba(0,0,0,.5)' }}
+      style={{ position: 'absolute', left: PHONE.x, top: DEV_Y, width: PHONE.w, height: DEV_H, borderRadius: 40, background: '#0b0b0b', boxShadow: '0 0 0 1.5px #2b2b2b' }}
       animate={{ opacity: state.asleep ? 0.55 : 1 }}
       transition={t}
     >
@@ -1026,329 +1028,11 @@ function ReplayBadge({ line: text }: { line: string }) {
 
 /* ---------------- Teloa browser ---------------- */
 
-const TL = { bg: '#0E0E0E', panel: '#141414', panel2: '#1F1F1F', border: '#373737', border2: '#262626', text: '#F5F3F0', text75: 'rgba(245,243,240,.75)', text50: 'rgba(245,243,240,.5)' }
-const TELOA_GRADIENT = 'linear-gradient(120.79deg, #ffffff 23.78%, #a4a3a1 62.06%)'
-const headline: CSSProperties = { fontFamily: serif.style.fontFamily, fontWeight: 400, background: TELOA_GRADIENT, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }
-const primary = (x: number, y: number, w: number, h: number): CSSProperties => ({ position: 'absolute', left: x, top: y, width: w, height: h, background: TELOA_GRADIENT, color: '#0E0E0E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: 13 })
-const HATCH = `repeating-linear-gradient(135deg, ${TL.border} 0 1px, transparent 1px 7px)`
-
-function TTag({ label, color }: { label: string; color: string }) {
-  return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 22, padding: '0 8px', fontSize: 11, color: tint(color, 85), background: tint(color, 6), boxShadow: `inset 0 0 0 1px ${tint(color, 14)}` }}>
-      <span style={{ width: 6, height: 6, background: color }} />
-      {label}
-    </span>
-  )
-}
-
-function Logo({ x, y, h = 16 }: { x: number; y: number; h?: number }) {
-  const mask = useContext(MaskCtx)
-  if (mask !== 'none') return <div style={{ position: 'absolute', left: x, top: y, height: h, width: (h * 282) / 72, background: '#3A3A3A' }} />
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/demos/teloa/teloa-logo-white.svg" alt="Teloa" style={{ position: 'absolute', left: x, top: y, height: h, width: (h * 282) / 72 }} />
-}
-
-function TSite() {
-  const cards = ['For Startups', 'Growing companies', 'Scaled companies', 'Product teams']
-  return (
-    <>
-      <Logo x={20} y={20} />
-      <span style={{ position: 'absolute', right: 20, top: 20, fontSize: 12, color: TL.text75 }}>Sign in</span>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 56, height: 22, background: HATCH, boxShadow: `inset 0 1px 0 ${TL.border}, inset 0 -1px 0 ${TL.border}` }} />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 116, textAlign: 'center', fontSize: 44, lineHeight: '48px', ...headline }}>Who it&rsquo;s for</div>
-      <div style={{ position: 'absolute', left: 50, right: 50, top: 186, textAlign: 'center', fontSize: 14, lineHeight: '21px', color: 'rgba(245,243,240,.7)' }}>
-        Quality, clarity and speed, without the overhead. If that&rsquo;s what you need, this is for you.
-      </div>
-      <div style={primary(160, 306, 160, 44)}>Book a call</div>
-      <div style={{ position: 'absolute', left: 20, right: 20, top: 386, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-        {cards.map((c, i) => (
-          <div key={c} style={{ height: 118, boxShadow: `inset 0 0 0 1px ${TL.border}`, padding: 14, fontSize: 13, color: TL.text, background: `radial-gradient(120px circle at 100% 100%, rgba(${['74 222 128', '96 165 250', '237 117 255', '255 201 51'][i]} / .09), transparent 120px)` }}>
-            {c}
-          </div>
-        ))}
-      </div>
-    </>
-  )
-}
-
-function TCal() {
-  const days = Array.from({ length: 35 }, (_, i) => i - 4)
-  return (
-    <>
-      <TSite />
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.62)' }} />
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.35 }}
-        style={{ position: 'absolute', left: 36, top: 96, width: 408, height: 450, background: '#101010', borderRadius: 8, boxShadow: 'inset 0 0 0 1px #2A2A2A', padding: 22, fontFamily: geist.style.fontFamily }}
-      >
-        <div style={{ fontSize: 12, color: TL.text50 }}>Teloa</div>
-        <div style={{ fontSize: 17, fontWeight: 600, marginTop: 4 }}>Intro call</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22, fontSize: 14, fontWeight: 600 }}>
-          <span>January 2027</span>
-          <span style={{ color: TL.text50 }}>‹ ›</span>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 5, marginTop: 14, fontSize: 11, textAlign: 'center', color: TL.text50 }}>
-          {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => (
-            <span key={d}>{d}</span>
-          ))}
-          {days.map((d) => {
-            const open = d > 3 && d < 29 && d % 7 !== 2 && d % 7 !== 3
-            return (
-              <span key={d} style={{ height: 40, display: 'grid', placeItems: 'center', borderRadius: 6, fontSize: 13, background: open ? '#232323' : 'transparent', color: d < 1 ? 'transparent' : open ? TL.text : TL.text50 }}>
-                {d}
-              </span>
-            )
-          })}
-        </div>
-      </motion.div>
-    </>
-  )
-}
-
-function TRegister() {
-  return (
-    <>
-      <Logo x={24} y={24} />
-      <div style={{ position: 'absolute', left: 24, top: 64, display: 'flex', gap: 6 }}>
-        {[1, 2, 3].map((n) => (
-          <span key={n} style={{ width: 44, height: 4, background: TL.text }} />
-        ))}
-      </div>
-      <div style={{ position: 'absolute', left: 24, top: 92, fontSize: 34, lineHeight: '40px', ...headline }}>Set up your workspace</div>
-      <div style={{ position: 'absolute', left: 24, top: 142, fontSize: 12.5, color: TL.text75 }}>Tell us a little about how you&rsquo;ll use Teloa.</div>
-      <div style={{ position: 'absolute', left: 24, top: 192, fontSize: 12.5 }}>I&rsquo;m setting up</div>
-      <div style={{ position: 'absolute', left: 24, width: 210, top: 216, height: 44, display: 'grid', placeItems: 'center', fontSize: 12.5, boxShadow: `inset 0 0 0 1px ${TL.border}` }}>as an individual</div>
-      <div style={{ position: 'absolute', left: 246, width: 210, top: 216, height: 44, display: 'grid', placeItems: 'center', fontSize: 12.5, background: TELOA_GRADIENT, color: '#181818' }}>for a company</div>
-      {(
-        [
-          ['Company name', 'Kally Workspace', 290],
-          ['Company size', '6-10 employees', 376],
-        ] as const
-      ).map(([label, value, top]) => (
-        <div key={label} style={{ position: 'absolute', left: 24, width: 432, top }}>
-          <div style={{ fontSize: 12.5 }}>{label}</div>
-          <div style={{ marginTop: 8, height: 44, boxShadow: `inset 0 0 0 1px ${TL.border}`, display: 'flex', alignItems: 'center', padding: '0 14px', fontSize: 13 }}>
-            {value}
-            {label === 'Company size' ? (
-              <span style={{ marginLeft: 'auto' }}>
-                <Glyph name="chev" size={16} color={TL.text50} />
-              </span>
-            ) : null}
-          </div>
-        </div>
-      ))}
-      <div style={primary(24, 520, 432, 46)}>Continue</div>
-    </>
-  )
-}
-
-/** The client dashboard, dimmed behind a window. */
-function TBehind({ title, tag }: { title: string; tag?: ReactNode }) {
-  return (
-    <>
-      <Logo x={20} y={18} h={14} />
-      <div style={{ position: 'absolute', left: 20, right: 20, top: 46, height: 1, background: TL.border2 }} />
-      <div style={{ position: 'absolute', left: 20, top: 64, fontSize: 26, lineHeight: '30px', ...headline }}>
-        <Tx>{title}</Tx>
-      </div>
-      {tag ? <div style={{ position: 'absolute', left: 20, top: 104 }}>{tag}</div> : null}
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} style={{ position: 'absolute', left: 20, right: 20, top: 150 + i * 58, height: 48, background: TL.panel, boxShadow: `inset 0 0 0 1px ${TL.border2}` }} />
-      ))}
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.6)' }} />
-    </>
-  )
-}
-
-function TRequest() {
-  const field = (label: string, value: string, top: number, icon?: string, hint?: string) => (
-    <div style={{ position: 'absolute', left: 18, right: 18, top }}>
-      <div style={{ fontSize: 11.5, color: TL.text75 }}>
-        <Tx keep>{label}</Tx>
-      </div>
-      {hint ? (
-        <div style={{ fontSize: 10.5, color: TL.text50, marginTop: 4 }}>
-          <Tx>{hint}</Tx>
-        </div>
-      ) : null}
-      <div style={{ marginTop: 8, height: 40, boxShadow: `inset 0 0 0 1px ${TL.border}`, display: 'flex', alignItems: 'center', padding: '0 12px', fontSize: 13 }}>
-        <Tx>{value}</Tx>
-        {icon ? (
-          <span style={{ marginLeft: 'auto' }}>
-            <Glyph name={icon} size={15} color={TL.text50} />
-          </span>
-        ) : null}
-      </div>
-    </div>
-  )
-  return (
-    <>
-      <TBehind title="Good day, let’s get it!" />
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} style={{ position: 'absolute', left: 20, top: 110, width: 440, height: 440, background: TL.panel, boxShadow: `inset 0 0 0 1px ${TL.border}` }}>
-        <div style={{ height: 52, display: 'flex', alignItems: 'center', padding: '0 18px', boxShadow: `inset 0 -1px 0 ${TL.border2}`, fontSize: 14 }}>
-          <Tx>Create a new request</Tx>
-          <span style={{ marginLeft: 'auto', fontSize: 11, color: TL.text50 }}>
-            <Tx>Submit when ready</Tx>
-          </span>
-        </div>
-        {field('Request title *', 'Spring launch page', 68)}
-        {field('Activity type *', 'Landing Page Design', 146, 'chev')}
-        {field('Proposed timeline', 'Jan 12, 2027', 224, 'cal', 'Your preferred delivery date. We’ll confirm it or suggest another.')}
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 350, height: 14, background: HATCH, boxShadow: `inset 0 1px 0 ${TL.border2}, inset 0 -1px 0 ${TL.border2}` }} />
-        <div style={{ ...primary(318, 392, 104, 36), fontSize: 12.5 }}>
-          <Tx>Proceed</Tx>
-        </div>
-      </motion.div>
-    </>
-  )
-}
-
-function TSubmitted() {
-  return (
-    <>
-      <TBehind title="Good day, let’s get it!" />
-      <div style={{ position: 'absolute', left: 20, top: 110, width: 440, height: 440, background: TL.panel, boxShadow: `inset 0 0 0 1px ${TL.border}` }}>
-        <div style={{ height: 52, display: 'flex', alignItems: 'center', padding: '0 18px', boxShadow: `inset 0 -1px 0 ${TL.border2}`, fontSize: 14 }}>Create a new request</div>
-        <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }} style={{ position: 'absolute', left: 190, top: 104, width: 60, height: 60, background: TELOA_GRADIENT, display: 'grid', placeItems: 'center' }}>
-          <Glyph name="check" size={30} color="#0E0E0E" />
-        </motion.div>
-        <div style={{ position: 'absolute', left: 30, right: 30, top: 200, textAlign: 'center', fontSize: 17 }}>Request submitted successfully</div>
-        <div style={{ position: 'absolute', left: 44, right: 44, top: 236, textAlign: 'center', fontSize: 12, lineHeight: '19px', color: 'rgba(245,243,239,.7)' }}>
-          We&rsquo;re reviewing it now. We&rsquo;ll message you here with any questions, and the status changes as the work moves along.
-        </div>
-      </div>
-    </>
-  )
-}
-
-function TQuote({ screen }: { screen: 'quote' | 'awaiting' | 'paid' }) {
-  const tag =
-    screen === 'quote' ? <TTag label="Quote sent" color="#60A5FA" /> : screen === 'awaiting' ? <TTag label="Awaiting payment" color="#FFE293" /> : <TTag label="In progress" color="#FF8A3D" />
-  return (
-    <>
-      <Logo x={20} y={18} h={14} />
-      <div style={{ position: 'absolute', left: 20, right: 20, top: 46, height: 1, background: TL.border2 }} />
-      <div style={{ position: 'absolute', left: 20, top: 58, fontSize: 11, color: TL.text50 }}>Custom requests</div>
-      <div style={{ position: 'absolute', left: 20, top: 78, fontSize: 26, lineHeight: '30px', ...headline }}>AI audio visualizer app</div>
-      <div style={{ position: 'absolute', left: 20, top: 118 }}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={screen} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-            {tag}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-      {screen === 'paid' ? (
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} style={{ position: 'absolute', left: 20, right: 20, top: 156, padding: '12px 16px', background: '#0F1712', boxShadow: `inset 0 -1px 0 ${TL.border2}` }}>
-          <div style={{ fontSize: 13, color: '#4ADE80' }}>Payment received</div>
-          <div style={{ fontSize: 11.5, lineHeight: '17px', color: TL.text75, marginTop: 4 }}>Thank you. $29,000 is paid and your project has started.</div>
-        </motion.div>
-      ) : null}
-      <div style={{ position: 'absolute', left: 20, right: 20, top: screen === 'paid' ? 238 : 156, height: 196, background: TL.panel, boxShadow: `inset 0 0 0 1px ${TL.border2}`, padding: 16 }}>
-        <div style={{ fontSize: 12, color: TL.text75 }}>{screen === 'quote' ? 'Quote' : 'Invoice'}</div>
-        <div style={{ fontSize: 30, marginTop: 10, ...headline }}>$29,000</div>
-        <div style={{ fontSize: 11, color: TL.text50, marginTop: 4 }}>{screen === 'quote' ? 'Valid for 14 days' : 'Quote & project plan'}</div>
-        {screen === 'paid' ? null : (
-          <div style={{ position: 'absolute', left: 16, bottom: 16, display: 'flex', gap: 8 }}>
-            <span style={{ ...primary(0, 0, 130, 34), position: 'relative', fontSize: 12 }}>{screen === 'quote' ? 'Accept quote' : 'Pay invoice'}</span>
-            <span style={{ height: 34, width: 130, display: 'grid', placeItems: 'center', fontSize: 12, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.15)' }}>{screen === 'quote' ? 'Request changes' : 'View invoice'}</span>
-          </div>
-        )}
-      </div>
-      {screen === 'awaiting' ? (
-        <div style={{ position: 'absolute', left: 20, right: 20, top: 364, fontSize: 10.5, lineHeight: '16px', color: TL.text50 }}>Payments are processed securely by Stripe. A receipt is emailed automatically.</div>
-      ) : null}
-      {screen === 'quote' ? (
-        <>
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,.6)' }} />
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} style={{ position: 'absolute', left: 60, top: 196, width: 360, height: 260, background: TL.panel, boxShadow: `inset 0 0 0 1px ${TL.border}` }}>
-            <div style={{ position: 'absolute', left: 160, top: 22, width: 40, height: 40, background: TELOA_GRADIENT, display: 'grid', placeItems: 'center' }}>
-              <Glyph name="check" size={20} color="#0E0E0E" />
-            </div>
-            <div style={{ position: 'absolute', left: 0, right: 0, top: 76, textAlign: 'center', fontSize: 15 }}>Accept this quote?</div>
-            <div style={{ position: 'absolute', left: 24, right: 24, top: 104, textAlign: 'center', fontSize: 11.5, lineHeight: '18px', color: TL.text75 }}>
-              <span style={{ color: TL.text }}>$29,000</span> for &ldquo;AI audio visualizer app&rdquo;. You&rsquo;ll get an invoice to pay within 14 days, and work starts once it&rsquo;s paid.
-            </div>
-            <span style={{ position: 'absolute', left: 20, top: 200, width: 156, height: 40, display: 'grid', placeItems: 'center', fontSize: 12.5, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.15)' }}>Not yet</span>
-            <span style={{ ...primary(184, 200, 156, 40), fontSize: 12.5 }}>Accept quote</span>
-          </motion.div>
-        </>
-      ) : null}
-    </>
-  )
-}
-
-function TPay() {
-  return (
-    <>
-      <div style={{ position: 'absolute', left: 24, top: 22, fontSize: 11.5, color: TL.text50 }}>← Back to project</div>
-      <div style={{ position: 'absolute', left: 24, top: 50, fontSize: 30, lineHeight: '34px', ...headline }}>Pay your invoice</div>
-      <div style={{ position: 'absolute', left: 24, top: 92, fontSize: 11.5, color: TL.text75 }}>Work starts as soon as your payment goes through.</div>
-      <div style={{ position: 'absolute', left: 24, right: 24, top: 128, boxShadow: `inset 0 0 0 1px ${TL.border2}`, background: TL.panel, padding: '12px 14px', fontSize: 11.5, display: 'grid', gap: 8 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', color: TL.text75 }}>
-          <span>Project</span>
-          <span style={{ color: TL.text }}>AI audio visualizer app</span>
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', color: TL.text75 }}>
-          <span>Total due</span>
-          <span style={{ fontSize: 22, ...headline }}>$29,000</span>
-        </div>
-      </div>
-      <div style={{ position: 'absolute', left: 24, right: 24, top: 254, fontFamily: geist.style.fontFamily, display: 'grid', gap: 12 }}>
-        <div>
-          <div style={{ fontSize: 12, color: TL.text75 }}>Card number</div>
-          <div style={{ marginTop: 6, height: 42, background: TL.panel2, boxShadow: `inset 0 0 0 1px ${TL.border}`, display: 'flex', alignItems: 'center', padding: '0 12px', fontSize: 14, letterSpacing: 0.5 }}>
-            4242 4242 4242 4242
-            <span style={{ marginLeft: 'auto', fontSize: 10, fontWeight: 700, color: '#1a1f71', background: '#fff', padding: '2px 5px' }}>VISA</span>
-          </div>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          {[
-            ['Expiration date', '12 / 29'],
-            ['Security code', '123'],
-          ].map(([l, v]) => (
-            <div key={l}>
-              <div style={{ fontSize: 12, color: TL.text75 }}>{l}</div>
-              <div style={{ marginTop: 6, height: 42, background: TL.panel2, boxShadow: `inset 0 0 0 1px ${TL.border}`, display: 'flex', alignItems: 'center', padding: '0 12px', fontSize: 14 }}>{v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div style={{ ...primary(40, 560, 400, 44) }}>Pay $29,000</div>
-      <div style={{ position: 'absolute', left: 40, right: 40, top: 620, textAlign: 'center', fontSize: 10.5, color: TL.text50 }}>Payments are processed securely by Stripe.</div>
-    </>
-  )
-}
-
-function TeloaScreen({ screen }: { screen: string }) {
-  const body =
-    screen === 'site' ? (
-      <TSite />
-    ) : screen === 'cal' ? (
-      <TCal />
-    ) : screen === 'register' ? (
-      <TRegister />
-    ) : screen === 'request' || screen === 'replay' ? (
-      <TRequest />
-    ) : screen === 'submitted' ? (
-      <TSubmitted />
-    ) : screen === 'pay' ? (
-      <TPay />
-    ) : (
-      <TQuote screen={screen as 'quote' | 'awaiting' | 'paid'} />
-    )
-  return (
-    <MaskCtx.Provider value={screen === 'replay' ? 'stars' : 'none'}>
-      <div style={{ position: 'absolute', inset: 0, background: TL.bg, color: TL.text, fontFamily: mono }}>{body}</div>
-    </MaskCtx.Provider>
-  )
-}
-
 const TELOA_URL: Record<string, string> = {
   site: 'teloa.xyz',
   cal: 'teloa.xyz',
   register: 'app.teloa.xyz/auth/register',
+  dashboard: 'app.teloa.xyz/dashboard',
   request: 'app.teloa.xyz/dashboard',
   replay: 'app.teloa.xyz/dashboard',
   submitted: 'app.teloa.xyz/dashboard',
@@ -1378,21 +1062,21 @@ function TeloaDevice({ state, api, idx }: { state: State; api: DemoApi; idx: (id
           {TELOA_URL[shown] ?? 'app.teloa.xyz'}
         </span>
       </div>
-      <div style={{ position: 'absolute', left: 0, top: BROWSER.bar, width: LEFT_W, height: DEV_H - BROWSER.bar, overflow: 'hidden', background: TL.bg }}>
-        <div style={{ position: 'absolute', left: 0, top: 0, width: 480, height: 668, transform: `scale(${BROWSER.scale})`, transformOrigin: '0 0' }}>
+      <div style={{ position: 'absolute', left: 0, top: BROWSER.bar, width: LEFT_W, height: DEV_H - BROWSER.bar, overflow: 'hidden', background: '#0E0E0E' }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: SCREEN_W, height: SCREEN_H, transform: `scale(${BROWSER.scale})`, transformOrigin: '0 0' }}>
           <AnimatePresence initial={false}>
             <motion.div key={shown} style={{ position: 'absolute', inset: 0 }} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={t}>
-              <TeloaScreen screen={shown} />
+              <TeloaPhone screen={shown as TeloaPhoneScreen} />
             </motion.div>
           </AnimatePresence>
           {shown === 'replay' ? <TeloaReplayBadge /> : null}
         </div>
       </div>
-      {shown === 'site' ? <Hit api={api} to={idx('t2')} label="Book a call" style={hit(T_BOOK, 116, 32)} /> : null}
-      {shown === 'register' ? <Hit api={api} to={idx('t3')} label="Continue" style={hit(T_CONTINUE, 306, 32)} /> : null}
-      {shown === 'request' ? <Hit api={api} to={idx('t5')} label="Proceed" style={hit(T_PROCEED, 74, 26)} /> : null}
-      {shown === 'quote' ? <Hit api={api} to={idx('t6')} label="Accept quote" style={hit(T_ACCEPT, 110, 28)} /> : null}
-      {shown === 'pay' ? <Hit api={api} to={idx('t7')} label="Pay $29,000" style={hit(T_PAY, 284, 32)} /> : null}
+      {shown === 'site' ? <Hit api={api} to={idx('t2')} label="Book a call" style={hit(T_BOOK, 90, 28)} /> : null}
+      {shown === 'register' ? <Hit api={api} to={idx('t3')} label="Continue" style={hit(T_CONTINUE, 293, 31)} /> : null}
+      {shown === 'request' ? <Hit api={api} to={idx('t5')} label="Proceed" style={hit(T_PROCEED, 320, 31)} /> : null}
+      {shown === 'quote' ? <Hit api={api} to={idx('t6')} label="Accept quote" style={hit(T_ACCEPT, 72, 24)} /> : null}
+      {shown === 'pay' ? <Hit api={api} to={idx('t7')} label="Pay $29,000" style={hit(T_PAY, 293, 26)} /> : null}
     </motion.div>
   )
 }
@@ -1403,7 +1087,7 @@ function TeloaReplayBadge() {
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3, duration: 0.4 }}
-      style={{ position: 'absolute', left: 60, right: 60, top: 40, height: 40, background: TELOA_GRADIENT, color: '#0E0E0E', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 12.5, fontWeight: 600, fontFamily: mono, zIndex: 3 }}
+      style={{ position: 'absolute', left: 60, right: 60, top: 8, height: 40, background: GRADIENT, color: '#0E0E0E', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 12.5, fontWeight: 600, fontFamily: mono, zIndex: 3 }}
     >
       <Glyph name="eye" size={16} color="#0E0E0E" />
       Session replay · after Accept only

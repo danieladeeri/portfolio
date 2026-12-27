@@ -1,0 +1,14 @@
+<svg width="220" height="140" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip)">
+<path d="M10.5 0V140M22.5 0V140M34.5 0V140M46.5 0V140M58.5 0V140M70.5 0V140M82.5 0V140M94.5 0V140M106.5 0V140M118.5 0V140M130.5 0V140M142.5 0V140M154.5 0V140M166.5 0V140M178.5 0V140M190.5 0V140M202.5 0V140M214.5 0V140M0 10.5H220M0 22.5H220M0 34.5H220M0 46.5H220M0 58.5H220M0 70.5H220M0 82.5H220M0 94.5H220M0 106.5H220M0 118.5H220M0 130.5H220" stroke="#F5F3F0" stroke-opacity="0.06"/>
+<rect width="220" height="140" fill="url(#fade)"/>
+<rect x="70.5" y="24.5" width="96" height="60" stroke="#F5F3F0" stroke-opacity="0.18" fill="#0E0E0E" stroke-dasharray="3 3"/><rect x="58.5" y="38.5" width="96" height="60" stroke="#F5F3F0" stroke-opacity="0.28" fill="#0E0E0E" stroke-dasharray="3 3"/><rect x="46.5" y="52.5" width="96" height="60" stroke="#F5F3F0" stroke-opacity="0.45" fill="#141414" stroke-dasharray="3 3"/><path d="M176.5 52.5V112.5M173.0 52.5H180.0M173.0 112.5H180.0" stroke="#F5F3F0" stroke-opacity="0.2" fill="none"/>
+</g>
+<defs>
+<radialGradient id="fade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 70) scale(120 120)">
+<stop stop-color="#0E0E0E" stop-opacity="0"/>
+<stop offset="1" stop-color="#0E0E0E"/>
+</radialGradient>
+<clipPath id="clip"><rect width="220" height="140" fill="white"/></clipPath>
+</defs>
+</svg>

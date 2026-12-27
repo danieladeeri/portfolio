@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="81" viewBox="0 0 140 81" fill="none" stroke-miterlimit="2">
+<g clip-path="url(#clip)">
+<path d="M4 0V81M16 0V81M28 0V81M40 0V81M52 0V81M64 0V81M76 0V81M88 0V81M100 0V81M112 0V81M124 0V81M136 0V81M0 3H140M0 15H140M0 27H140M0 39H140M0 51H140M0 63H140M0 75H140" stroke="url(#grid)" />
+<path d="M68.5 62.5H58.5V78.5H68.5V62.5Z" fill="#181818" stroke="#636261" />
+<path d="M84.5 54.5H74.5V78.5H84.5V54.5Z" fill="#181818" stroke="#636261" />
+<path d="M100.5 44.5H90.5V78.5H100.5V44.5Z" fill="#181818" stroke="#6E6D6C" />
+<path d="M116.5 32.5H106.5V78.5H116.5V32.5Z" fill="#181818" stroke="#797877" />
+<path d="M132.5 18.5H122.5V78.5H132.5V18.5Z" fill="#181818" />
+<path d="M122.5 20V18.5H123.75M122.5 23V26M122.5 29V32M122.5 35V38M122.5 41V44M122.5 47V50M122.5 53V56M122.5 59V62M122.5 65V68M122.5 71V74M122.5 77V78.5H123.75M126.25 78.5H128.75M131.25 78.5H132.5V77M132.5 74V71M132.5 68V65M132.5 62V59M132.5 56V53M132.5 50V47M132.5 44V41M132.5 38V35M132.5 32V29M132.5 26V23M132.5 20V18.5H131.25M128.75 18.5H126.25" stroke="#5A5A59" />
+<path d="M63.5 56.5L79.5 48.5L95.5 38.5L111.5 26.5L127.5 12.5" stroke="#908F8D" />
+<path d="M65 55H62V58H65V55Z" fill="#9B9A98" />
+<path d="M81 47H78V50H81V47Z" fill="#9B9A98" />
+<path d="M97 37H94V40H97V37Z" fill="#9B9A98" />
+<path d="M113 25H110V28H113V25Z" fill="#9B9A98" />
+<path d="M129 11H126V14H129V11Z" fill="#181818" stroke="#848482" />
+</g>
+<defs>
+<linearGradient id="grid" x1="0" y1="0" x2="140" y2="81" gradientUnits="userSpaceOnUse">
+<stop offset="0.3" stop-color="#141414" />
+<stop offset="1" stop-color="#282828" />
+</linearGradient>
+<clipPath id="clip"><rect width="140" height="81" fill="white" /></clipPath>
+</defs>
+</svg>
