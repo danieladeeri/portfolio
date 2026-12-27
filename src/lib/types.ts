@@ -49,6 +49,8 @@ export type ProjectSummary = {
 }
 
 export type Project = ProjectSummary & {
+  /** Wide artwork for the top of the project page. */
+  hero?: Media | null
   client: string
   category: string
   role?: string | null

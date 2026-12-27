@@ -42,9 +42,14 @@ export function ProjectView({ project }: { project: Project }) {
         <div className="badge px-[6px] pb-[9px] pt-[28px] md:px-[9px] md:pt-[41px]">
           <Lanyard />
           <div className="overflow-hidden rounded-[30px] bg-card shadow-card md:rounded-inner md:px-[21px] md:py-[46px]">
-            <div className="relative aspect-[358/245] overflow-hidden bg-surface md:aspect-[483/270] md:rounded-[14px]">
+            {/* the hero artwork is drawn 16:9 for this box; the card cover is cropped to fit it */}
+            <div
+              className={`relative overflow-hidden bg-surface md:rounded-[14px] ${
+                project.hero?.url ? 'aspect-video' : 'aspect-[358/245] md:aspect-[483/270]'
+              }`}
+            >
               <CmsImage
-                media={project.cover}
+                media={project.hero?.url ? project.hero : project.cover}
                 alt={`${project.title} cover`}
                 fill
                 sizes="(min-width: 40rem) 490px, 92vw"
