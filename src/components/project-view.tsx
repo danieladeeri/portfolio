@@ -7,15 +7,18 @@ import { Gallery, ProjectBlock } from '@/components/project-blocks'
 import { RevealOnScroll } from '@/components/reveal-on-scroll'
 import { RichText } from '@/components/rich-text'
 import { shortDate, slugify } from '@/lib/format'
+import { stillPath } from '@/lib/still'
 import type { Project } from '@/lib/types'
 
 function Fact({ icon, label, children }: { icon: IconName; label: string; children: React.ReactNode }) {
   return (
     <div className="flex min-h-[61px] items-center gap-3 rounded-[41px] bg-card py-[3px] pl-1.5 pr-7 md:min-h-[74px] md:gap-4 md:py-[9px] md:pl-2 md:pr-[30px]">
-      <span className="grid size-[54px] shrink-0 place-items-center rounded-full bg-surface text-ink/30 md:size-14">
-        <Icon name={icon} size={22} />
-      </span>
-      <dt className="t-14 shrink-0 text-muted">{label}</dt>
+      <dt className="t-14 flex shrink-0 items-center gap-3 text-muted md:gap-4">
+        <span className="grid size-[54px] shrink-0 place-items-center rounded-full bg-surface text-ink/30 md:size-14">
+          <Icon name={icon} size={22} />
+        </span>
+        {label}
+      </dt>
       <dd className="t-16 ml-auto max-w-[174px] text-balance py-[3px] text-right md:max-w-[301px] md:py-0">{children}</dd>
     </div>
   )
@@ -35,6 +38,7 @@ export function ProjectView({ project }: { project: Project }) {
   const overview = project.overview ?? []
   const links = project.links ?? []
   const showcase = project.showcase ?? []
+  const artwork = project.hero?.url ? project.hero : project.cover
 
   return (
     <RevealOnScroll as="article">
@@ -49,7 +53,8 @@ export function ProjectView({ project }: { project: Project }) {
               }`}
             >
               <CmsImage
-                media={project.hero?.url ? project.hero : project.cover}
+                media={artwork}
+                still={artwork ? stillPath(project.slug, artwork) : undefined}
                 alt={`${project.title} cover`}
                 fill
                 sizes="(min-width: 40rem) 490px, 92vw"

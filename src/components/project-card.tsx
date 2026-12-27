@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { stillPath } from '@/lib/still'
 import type { ProjectSummary } from '@/lib/types'
 
 import { CmsImage } from './cms-image'
@@ -8,11 +9,12 @@ import { Icon } from './icon'
 /** Cover card for a project. The whole card is one link. */
 export function ProjectCard({ project, priority }: { project: ProjectSummary; priority?: boolean }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="project-card" aria-label={`${project.title}: ${project.tagline}`}>
+    <Link href={`/projects/${project.slug}`} className="project-card">
       <CmsImage
         media={project.cover}
         alt={`${project.title} cover`}
         fill
+        still={project.cover ? stillPath(project.slug, project.cover) : undefined}
         sizes="(min-width: 40rem) 550px, 100vw"
         className="project-card-cover"
         priority={priority}

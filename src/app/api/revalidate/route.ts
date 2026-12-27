@@ -1,6 +1,9 @@
 import { timingSafeEqual } from 'node:crypto'
 
 import { revalidateTag } from 'next/cache'
+import { after } from 'next/server'
+
+import { pagesForTags, pingIndexNow } from '@/lib/indexnow'
 
 const ALLOWED = /^(projects|articles|testimonials|education)(:[a-z0-9-]{1,200})?$/
 
@@ -33,5 +36,6 @@ export async function POST(request: Request) {
 
   // expire: 0 → the very next visit waits for fresh content instead of seeing the old page once more
   for (const tag of valid) revalidateTag(tag, { expire: 0 })
+  after(() => pingIndexNow(pagesForTags(valid)))
   return Response.json({ revalidated: true, tags: valid })
 }

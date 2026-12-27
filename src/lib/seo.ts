@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
 import { toPlainText } from './lexical'
-import { SITE_URL, site, socials } from './site'
-import type { Article, Project } from './types'
+import { SITE_URL, profiles, site, skills } from './site'
+import { isAnimated, stillPath } from './still'
+import type { Article, EducationItem, Media, Project } from './types'
 
 export const absoluteUrl = (path = '/'): string => `${SITE_URL}${path === '/' ? '' : path}`
 
@@ -16,6 +17,9 @@ type PageMeta = {
   modifiedTime?: string
   noIndex?: boolean
 }
+
+/** Lets feed readers find the articles from any page. */
+export const FEED = { 'application/rss+xml': [{ url: '/feed.xml', title: `Articles by ${site.name}` }] }
 
 const DEFAULT_OG = { url: '/og-v2.jpg', width: 1200, height: 630, alt: site.title }
 
@@ -48,7 +52,7 @@ export const pageMetadata = ({
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: FEED },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
       title,
@@ -75,6 +79,9 @@ export const pageMetadata = ({
 const PERSON_ID = `${SITE_URL}/#person`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
+/** Points back to the full profile, but still names the author for readers that don't follow the link. */
+const authorLd = { '@type': 'Person', '@id': PERSON_ID, name: site.name, url: SITE_URL }
+
 export const personLd = () => ({
   '@type': 'Person',
   '@id': PERSON_ID,
@@ -82,12 +89,14 @@ export const personLd = () => ({
   honorificSuffix: 'PMP',
   url: SITE_URL,
   image: absoluteUrl('/img/avatar.jpg'),
-  jobTitle: 'Product Designer & Builder',
+  jobTitle: site.jobTitle,
   description: site.description,
   email: `mailto:${site.email}`,
-  sameAs: socials.map((s) => s.href),
+  sameAs: profiles.map((p) => p.href),
   knowsAbout: [
     'Product design',
+    'UX design',
+    'Mobile app development',
     'Web design',
     'Web development',
     'Brand identity',
@@ -132,26 +141,55 @@ export const articleLd = (article: Article) => {
     dateModified: article.updatedAt,
     wordCount: words || undefined,
     inLanguage: 'en',
-    author: { '@id': PERSON_ID },
-    publisher: { '@id': PERSON_ID },
+    author: authorLd,
+    publisher: authorLd,
     isPartOf: { '@id': WEBSITE_ID },
   }
 }
 
+/** The home page is about one person: who they are, what they studied and what they offer. */
+export const profilePageLd = (education: EducationItem[]) => ({
+  '@type': 'ProfilePage',
+  '@id': `${SITE_URL}/#profile`,
+  url: SITE_URL,
+  name: site.title,
+  isPartOf: { '@id': WEBSITE_ID },
+  mainEntity: {
+    ...authorLd,
+    alumniOf: education
+      .filter((item) => /university/i.test(item.institution))
+      .map((item) => ({ '@type': 'CollegeOrUniversity', name: item.institution })),
+    hasCredential: education.map((item) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: item.title,
+      recognizedBy: { '@type': 'Organization', name: item.institution },
+    })),
+    makesOffer: skills.map((skill) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: skill.title, description: skill.description, areaServed: 'Worldwide' },
+    })),
+  },
+})
+
+/** A project's artwork as a picture search engines can use: the first frame when it is animated. */
+export const projectImage = (slug: string, media: Media | null | undefined): string | undefined =>
+  media ? (isAnimated(media) ? absoluteUrl(stillPath(slug, media)) : media.url) : undefined
+
 export const projectLd = (project: Project) => ({
-  '@type': 'CreativeWork',
+  '@type': 'Article',
   '@id': `${absoluteUrl(`/projects/${project.slug}`)}#project`,
   mainEntityOfPage: absoluteUrl(`/projects/${project.slug}`),
-  name: project.title,
-  headline: project.title,
+  url: absoluteUrl(`/projects/${project.slug}`),
+  headline: `${project.title} case study`,
   description: project.meta?.description || project.tagline,
-  image: project.meta?.image?.url || project.cover?.url || undefined,
-  dateCreated: project.date,
+  image: project.meta?.image?.url || projectImage(project.slug, project.cover),
+  datePublished: project.date,
   dateModified: project.updatedAt,
-  genre: project.category,
-  sourceOrganization: project.client ? { '@type': 'Organization', name: project.client } : undefined,
-  url: project.websiteUrl || undefined,
-  creator: { '@id': PERSON_ID },
+  keywords: project.category,
+  about: { '@type': 'Thing', name: project.title, description: project.tagline, url: project.websiteUrl || undefined },
+  inLanguage: 'en',
+  author: authorLd,
+  publisher: authorLd,
   isPartOf: { '@id': WEBSITE_ID },
 })
 

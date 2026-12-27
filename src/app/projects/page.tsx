@@ -8,9 +8,9 @@ import { absoluteUrl, breadcrumbLd, graph, pageMetadata } from '@/lib/seo'
 import { copy } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
-  title: "Projects - Daniel Adeeri's Portfolio",
+  title: 'Product design & engineering case studies | Daniel Adeeri',
   description:
-    'Selected product design, web, brand and motion projects by Daniel Adeeri: case studies covering the problem, the process and the shipped result.',
+    'Case studies by Daniel Adeeri, product designer and engineer: apps, websites, AI and brands, covering the problem, the decisions and the shipped result.',
   path: '/projects',
 })
 

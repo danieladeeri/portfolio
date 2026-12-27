@@ -5,7 +5,7 @@ import { absoluteUrl, breadcrumbLd, graph, pageMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Contact me - Daniel Adeeri',
+  title: 'Contact Daniel Adeeri, product designer & engineer',
   description: `Get in touch with ${site.name} about product design, web, brand and AI projects. Send a message, chat on WhatsApp or email ${site.email}.`,
   path: '/contact',
 })

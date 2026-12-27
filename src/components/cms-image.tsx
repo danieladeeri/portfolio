@@ -1,6 +1,9 @@
 import Image from 'next/image'
 
+import { isAnimated } from '@/lib/still'
 import type { Media } from '@/lib/types'
+
+import { AnimatedCover } from './animated-cover'
 
 type Props = {
   media: Media | null | undefined
@@ -10,25 +13,23 @@ type Props = {
   priority?: boolean
   /** Fill the parent box instead of using the image's own dimensions. */
   fill?: boolean
-}
-
-/** A big WebP at modest dimensions is an animation (the covers converted from GIF). */
-const looksAnimated = (media: Media): boolean => {
-  const filesize = (media as { filesize?: number }).filesize ?? 0
-  const pixels = (media.width ?? 0) * (media.height ?? 0)
-  return media.mimeType === 'image/webp' && filesize > 1_000_000 && pixels > 0 && pixels <= 2_000_000
+  /** First frame of an animation, shown while the animation loads. */
+  still?: string
 }
 
 /**
  * An image from the CMS, resized and re-encoded by Next.js on demand.
  * Vector files and animations are passed through untouched.
  */
-export function CmsImage({ media, alt, sizes, className, priority, fill }: Props) {
+export function CmsImage({ media, alt, sizes, className, priority, fill, still }: Props) {
   if (!media?.url) return null
   const type = media.mimeType || ''
-  const passThrough = type === 'image/svg+xml' || type === 'image/gif' || looksAnimated(media)
+  const passThrough = type === 'image/svg+xml' || type === 'image/gif' || isAnimated(media)
   const text = alt ?? media.alt ?? ''
 
+  if (fill && still && isAnimated(media)) {
+    return <AnimatedCover src={media.url} still={still} alt={text} sizes={sizes} className={className} priority={priority} />
+  }
   if (fill || !media.width || !media.height) {
     return (
       <Image

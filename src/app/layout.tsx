@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/json-ld'
 import { Nav } from '@/components/nav'
 import { SiteFooter } from '@/components/site-footer'
 import { SmoothScroll } from '@/components/smooth-scroll'
-import { graph, personLd, websiteLd } from '@/lib/seo'
+import { FEED, graph, personLd, websiteLd } from '@/lib/seo'
 import { SITE_URL, site } from '@/lib/site'
 import { THEME_COLORS, themeScript } from '@/lib/theme'
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   publisher: site.name,
   alternates: {
     canonical: '/',
-    types: { 'application/rss+xml': [{ url: '/feed.xml', title: `Articles by ${site.name}` }] },
+    types: FEED,
   },
   icons: {
     icon: [

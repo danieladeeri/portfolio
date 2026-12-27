@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { getArticles, getProjects } from '@/lib/cms'
-import { absoluteUrl } from '@/lib/seo'
+import { absoluteUrl, projectImage } from '@/lib/seo'
 
 const latest = (dates: string[]): Date | undefined =>
   dates.length ? new Date(dates.reduce((a, b) => (a > b ? a : b))) : undefined
@@ -22,12 +22,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(project.updatedAt),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+      images: [projectImage(project.slug, project.cover)].filter((url) => url !== undefined),
     })),
     ...articles.map((article) => ({
       url: absoluteUrl(`/articles/${article.slug}`),
       lastModified: new Date(article.updatedAt),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+      images: article.thumbnail?.url ? [article.thumbnail.url] : [],
     })),
   ]
 }

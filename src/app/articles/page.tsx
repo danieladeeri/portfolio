@@ -9,7 +9,7 @@ import { absoluteUrl, breadcrumbLd, graph, pageMetadata } from '@/lib/seo'
 import { copy } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Articles by Daniel Adeeri',
+  title: 'Articles on AI, design and technology | Daniel Adeeri',
   description: copy.articlesIntro,
   path: '/articles',
 })

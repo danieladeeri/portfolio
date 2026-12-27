@@ -9,8 +9,10 @@ export const site = {
   fullName: 'Daniel Adeeri, PMP®',
   role: 'Design, Engineering & Products',
   title: 'Daniel Adeeri, PMP® | Design, Engineering & Products',
+  /** Shown under the name in search results, link previews and AI answers. */
   description:
-    'I design and build products, brands and digital experiences from 0 to 1. I do my best work in Product, web, brand, motion design, team & product leadership, AI training and evaluation.',
+    'Daniel Adeeri, PMP® is a product designer and engineer. I design and build apps, websites, brands and motion from 0 to 1, and train and evaluate AI models.',
+  jobTitle: 'Product Designer & Engineer',
   email: 'hello@danieladeeri.com',
   phone: '+234 703 5458 694',
   whatsapp: 'https://wa.me/2347035458694',
@@ -153,3 +155,11 @@ export const countries = [
   { name: 'Togo', flag: 'tg' },
   { name: 'Benin Republic', flag: 'bj' },
 ] as const
+
+/** Every public profile, so search engines and AI tools can tell they all belong to the same person. */
+export const profiles = [
+  ...socials,
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/danieladeeri' },
+  { name: 'GitHub', href: 'https://github.com/danieladeeri' },
+  ...creatorLinks,
+].map(({ name, href }) => ({ name, href }))
