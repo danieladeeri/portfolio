@@ -150,4 +150,6 @@ export const countries = [
   { name: 'Rwanda', flag: 'rw' },
   { name: 'Qatar', flag: 'qa' },
   { name: 'Kenya', flag: 'ke' },
+  { name: 'Togo', flag: 'tg' },
+  { name: 'Benin Republic', flag: 'bj' },
 ] as const
