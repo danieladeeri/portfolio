@@ -31,6 +31,7 @@ ${articles.map((a) => `- [${a.title}](${absoluteUrl(`/articles/${a.slug}`)}): ${
 
 ## Contact and profiles
 
+- [About ${site.name}](${absoluteUrl('/about')})
 - [Contact form](${absoluteUrl('/contact')})
 - Email: ${site.email}
 ${profiles.map((p) => `- [${p.name}](${p.href})`).join('\n')}

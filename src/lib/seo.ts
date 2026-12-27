@@ -80,7 +80,7 @@ const PERSON_ID = `${SITE_URL}/#person`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
 /** Points back to the full profile, but still names the author for readers that don't follow the link. */
-const authorLd = { '@type': 'Person', '@id': PERSON_ID, name: site.name, url: SITE_URL }
+export const authorLd = { '@type': 'Person', '@id': PERSON_ID, name: site.name, url: SITE_URL }
 
 export const personLd = () => ({
   '@type': 'Person',

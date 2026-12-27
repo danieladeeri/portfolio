@@ -3,6 +3,7 @@ import Image from 'next/image'
 
 import { copy, site } from '@/lib/site'
 
+import { ArrowLink } from './buttons'
 import { ContactForm } from './contact-form'
 import { Icon } from './icon'
 import { SocialLinks } from './social-links'
@@ -22,6 +23,9 @@ export async function SiteFooter() {
         <Image src="/img/avatar.jpg" alt={site.name} width={70} height={70} className="size-[66px] rounded-full md:size-[70px]" />
         <p className="t-22 mt-4">{site.fullName}</p>
         <p className="t-14 mt-1 text-muted">{site.role}</p>
+        <ArrowLink href="/about" className="mt-3">
+          About me
+        </ArrowLink>
         <div className="mt-4 md:mt-5">
           <SocialLinks variant="circles" />
         </div>
