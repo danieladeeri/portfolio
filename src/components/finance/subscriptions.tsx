@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 
-import { type Entry, MONTHS, type Subscription, type SubscriptionInput } from '@/lib/finance-types'
+import { type Entry, MONTHS, SUBSCRIPTIONS_FROM, type Subscription, type SubscriptionInput } from '@/lib/finance-types'
 
 import { dollars, readAmount, total } from './money'
 
@@ -23,6 +23,7 @@ export function Subscriptions({ subscriptions, expenses, year, busy, onSave, onR
   const monthly = total(subscriptions.filter((s) => s.active))
   const spent = MONTHS.map((_, i) => total(expenses.filter((row) => row.month === i + 1 && isSubscription(row))))
   const highest = Math.max(...spent, 1)
+  const tracked = year >= SUBSCRIPTIONS_FROM
 
   const save = async (input: SubscriptionInput) => {
     if (await onSave(input)) setEditing(null)
@@ -33,15 +34,17 @@ export function Subscriptions({ subscriptions, expenses, year, busy, onSave, onR
       <div className="ph">
         <h2 id="fin-subs">Monthly subscriptions</h2>
       </div>
-      <div className="subtop">
-        <div>
-          <span className="label">Every month</span>
-          <p className="big">{dollars(monthly)}</p>
+      {tracked && (
+        <div className="subtop">
+          <div>
+            <span className="label">Every month</span>
+            <p className="big">{dollars(monthly)}</p>
+          </div>
+          <p className="label">
+            A year <b>{dollars(Math.round(monthly * 1200) / 100)}</b>
+          </p>
         </div>
-        <p className="label">
-          A year <b>{dollars(Math.round(monthly * 1200) / 100)}</b>
-        </p>
-      </div>
+      )}
       <div className="bars" role="img" aria-label={`Subscription spending in ${year}: ${spent.map((v, i) => `${MONTHS[i]} ${dollars(v)}`).join(', ')}`}>
         {spent.map((value, i) => (
           <div key={MONTHS[i]} title={`${MONTHS[i]}: ${dollars(value)}`}>
@@ -51,42 +54,48 @@ export function Subscriptions({ subscriptions, expenses, year, busy, onSave, onR
           </div>
         ))}
       </div>
-      <div className="group">
-        {subscriptions.map((sub) =>
-          editing === sub.id ? (
-            <SubscriptionForm key={sub.id} subscription={sub} busy={busy} onSave={save} onCancel={() => setEditing(null)} />
-          ) : (
-            <div key={sub.id} className={sub.active ? 'sub' : 'sub off'}>
-              <button
-                className="sw"
-                role="switch"
-                aria-checked={sub.active}
-                aria-label={`${sub.name} is active`}
-                disabled={busy}
-                onClick={() => onSave({ ...sub, active: !sub.active })}
-              />
-              <button className="sub-main" aria-label={`Edit ${sub.name}`} onClick={() => setEditing(sub.id)}>
-                <span>
-                  {sub.name}
-                  <small>{sub.active ? `Day ${sub.day} of each month` : 'Paused'}</small>
-                </span>
-                {dollars(sub.amount)}
+      {tracked ? (
+        <>
+          <div className="group">
+            {subscriptions.map((sub) =>
+              editing === sub.id ? (
+                <SubscriptionForm key={sub.id} subscription={sub} busy={busy} onSave={save} onCancel={() => setEditing(null)} />
+              ) : (
+                <div key={sub.id} className={sub.active ? 'sub' : 'sub off'}>
+                  <button
+                    className="sw"
+                    role="switch"
+                    aria-checked={sub.active}
+                    aria-label={`${sub.name} is active`}
+                    disabled={busy}
+                    onClick={() => onSave({ ...sub, active: !sub.active })}
+                  />
+                  <button className="sub-main" aria-label={`Edit ${sub.name}`} onClick={() => setEditing(sub.id)}>
+                    <span>
+                      {sub.name}
+                      <small>{sub.active ? `Day ${sub.day} of each month` : 'Paused'}</small>
+                    </span>
+                    {dollars(sub.amount)}
+                  </button>
+                  <button className="x" aria-label={`Remove ${sub.name}`} disabled={busy} onClick={() => onRemove(sub)}>
+                    ×
+                  </button>
+                </div>
+              ),
+            )}
+            {editing === 'new' ? (
+              <SubscriptionForm busy={busy} onSave={save} onCancel={() => setEditing(null)} />
+            ) : (
+              <button className="new" onClick={() => setEditing('new')}>
+                + Add subscription
               </button>
-              <button className="x" aria-label={`Remove ${sub.name}`} disabled={busy} onClick={() => onRemove(sub)}>
-                ×
-              </button>
-            </div>
-          ),
-        )}
-        {editing === 'new' ? (
-          <SubscriptionForm busy={busy} onSave={save} onCancel={() => setEditing(null)} />
-        ) : (
-          <button className="new" onClick={() => setEditing('new')}>
-            + Add subscription
-          </button>
-        )}
-      </div>
-      <p className="hint">Each one is added to the current month’s expenses for you. Pausing or changing a price never touches months that have passed.</p>
+            )}
+          </div>
+          <p className="hint">Each one is added to the current month’s expenses for you. Pausing or changing a price never touches months that have passed.</p>
+        </>
+      ) : (
+        <p className="hint">Monthly subscriptions start in {SUBSCRIPTIONS_FROM}. Switch to that year to add or change them.</p>
+      )}
     </section>
   )
 }

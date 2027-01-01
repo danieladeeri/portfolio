@@ -18,6 +18,9 @@ export type Subscription = { id: number; name: string; amount: number; day: numb
 
 export type Finance = { entries: Entry[]; subscriptions: Subscription[] }
 
+/** Subscriptions are tracked from this year on; earlier years only have what was written in by hand. */
+export const SUBSCRIPTIONS_FROM = 2027
+
 export type EntryField = 'source' | 'amount' | 'tag' | 'date'
 export type NewEntry = Omit<Entry, 'id'>
 export type SubscriptionInput = Omit<Subscription, 'id'> & { id?: number }
