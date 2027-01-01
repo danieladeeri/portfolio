@@ -11,6 +11,17 @@ const mediaHosts = (process.env.MEDIA_HOSTS || '')
   .filter(Boolean)
 const isLocalCms = ['localhost', '127.0.0.1'].includes(cmsUrl.hostname)
 
+// The private finance tracker has its own address, finance.<this site's domain>.
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000')
+const financeUrl = `${siteUrl.protocol}//finance.${siteUrl.host.replace(/^www\./, '')}`
+const onFinance = [{ type: 'host' as const, value: 'finance\\..+' }]
+const privatePage = [
+  // keep it out of search engines, and out of frames altogether
+  { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+  { key: 'Referrer-Policy', value: 'same-origin' },
+]
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -42,6 +53,19 @@ const nextConfig: NextConfig = {
           { key: 'Content-Security-Policy', value: `frame-ancestors 'self' ${cmsUrl.origin}` },
         ],
       },
+      { source: '/finance', headers: privatePage },
+      { source: '/:path*', has: onFinance, headers: privatePage },
+    ]
+  },
+  async rewrites() {
+    return { beforeFiles: [{ source: '/', has: onFinance, destination: '/finance' }], afterFiles: [], fallback: [] }
+  },
+  async redirects() {
+    return [
+      { source: '/finance', missing: onFinance, destination: financeUrl, permanent: false },
+      { source: '/finance', has: onFinance, destination: '/', permanent: false },
+      // only the tracker lives on that address; every other page stays on the main one
+      { source: '/:path((?!_next/|finance$)[^.]+)', has: onFinance, destination: `${siteUrl.origin}/:path`, permanent: false },
     ]
   },
   turbopack: {
