@@ -50,10 +50,8 @@ export function SavingsLine({ points }: { points: number[] }) {
   )
 }
 
-const COLORS = {
-  income: ['#3fc56d', '#8be0a8', '#1f8a47', '#c4f0d2', '#2f6e45', '#5aa377'],
-  expense: ['#ff8a7a', '#ffb9ae', '#d9604f', '#ffd9d3', '#a8483a', '#f29ac0', '#f2a65a', '#c79a7b'],
-}
+// how many colours finance.css has for each side: --income-0…5, --expense-0…7
+const COLORS = { income: 6, expense: 8 }
 
 /** Totals by tag. Rows without a tag are shown as "No tag". */
 export function Donut({ kind, totals }: { kind: 'income' | 'expense'; totals: [string, number][] }) {
@@ -64,13 +62,13 @@ export function Donut({ kind, totals }: { kind: 'income' | 'expense'; totals: [s
   const parts = totals.map(([name, value], i) => ({
     name,
     value,
-    color: name === 'No tag' ? '#4a4a4a' : COLORS[kind][tagged.indexOf(name) % COLORS[kind].length],
+    color: name === 'No tag' ? 'var(--none)' : `var(--${kind}-${tagged.indexOf(name) % COLORS[kind]})`,
     length: (value / sum) * round,
     start: (totals.slice(0, i).reduce((t, [, v]) => t + v, 0) / sum) * round,
   }))
   const legend = parts.slice(0, 5).map(({ name, value, color }) => ({ name, value, color }))
   const rest = parts.slice(5)
-  if (rest.length) legend.push({ name: `${rest.length} more`, value: rest.reduce((t, p) => t + p.value, 0), color: '#2f2f2f' })
+  if (rest.length) legend.push({ name: `${rest.length} more`, value: rest.reduce((t, p) => t + p.value, 0), color: 'var(--more)' })
 
   return (
     <>

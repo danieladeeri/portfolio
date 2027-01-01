@@ -15,7 +15,7 @@ const DOTS: Record<string, string> = {
   Transportation: '#f0cf65',
   Insurance: '#f2a65a',
   Entertainment: '#c79a7b',
-  Retail: '#ececec',
+  Retail: 'var(--ink)',
   Gift: '#9a9a9a',
   Tithe: '#b79cff',
   Subscriptions: '#9a9a9a',

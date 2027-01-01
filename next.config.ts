@@ -20,6 +20,8 @@ const privatePage = [
   { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
   { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
   { key: 'Referrer-Policy', value: 'same-origin' },
+  // nobody's browser or cache keeps a copy
+  { key: 'Cache-Control', value: 'private, no-store' },
 ]
 
 const nextConfig: NextConfig = {

@@ -6,6 +6,8 @@ import { useEffect, useState, useTransition } from 'react'
 import { addEntry, editEntry, removeEntry, removeSubscription, type Result, saveSubscription, signOut, staySignedIn } from '@/app/finance/actions'
 import { type Entry, type EntryField, type Finance, type Kind, MONTHS, type NewEntry, type Subscription, type SubscriptionInput } from '@/lib/finance-types'
 
+import { ThemeToggle } from '@/components/theme-toggle'
+
 import { Donut, SavingsLine } from './charts'
 import { dollars, total } from './money'
 import { Subscriptions } from './subscriptions'
@@ -140,6 +142,7 @@ export function Tracker({ initial, year: thisYear, month: thisMonth }: { initial
               </button>
             ))}
           </div>
+          <ThemeToggle />
           <button className="ghost" onClick={() => startBusy(() => signOut().then(() => router.refresh()))} disabled={busy}>
             Sign out
           </button>

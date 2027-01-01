@@ -1,10 +1,8 @@
-/* The private finance tracker (/finance). Always dark, and without the public
-   site's navigation and footer. Everything is scoped to .fin. */
+/* The private finance tracker (/finance), without the public site's navigation
+   and footer. It uses the site's own colours, so it follows the light and dark
+   switch. Everything is scoped to .fin. */
 
 body:has(.fin) {
-  background: #0e0e0e;
-  color-scheme: dark;
-
   > footer,
   > .nav-wrap {
     display: none;
@@ -12,20 +10,30 @@ body:has(.fin) {
 }
 
 .fin {
-  --page: #0e0e0e;
-  --card: #1c1c1c;
-  --surface: #151515;
-  --surface-hover: #222222;
-  --line: #262626;
-  --edge: rgb(255 255 255 / 0.05);
-  --ink: #ececec;
-  --solid: #f2f2f2;
-  --on-solid: #171717;
-  --blue: #7c8bff;
-  --green: #3fc56d;
-  --error: #ff8a7a;
-  --fin-muted: rgb(236 236 236 / 0.62);
-  --fin-faint: rgb(236 236 236 / 0.45);
+  --fin-muted: color-mix(in srgb, var(--ink) 62%, transparent);
+  --fin-faint: color-mix(in srgb, var(--ink) 45%, transparent);
+  --fin-tint: color-mix(in srgb, var(--ink) 6%, transparent);
+  --fin-hover: color-mix(in srgb, var(--ink) 2%, transparent);
+  --fin-dash: color-mix(in srgb, var(--ink) 18%, transparent);
+  --fin-off: #3a3a3a;
+
+  /* charts: one colour per tag, biggest first */
+  --none: #4a4a4a;
+  --more: #2f2f2f;
+  --income-0: #3fc56d;
+  --income-1: #8be0a8;
+  --income-2: #1f8a47;
+  --income-3: #c4f0d2;
+  --income-4: #2f6e45;
+  --income-5: #5aa377;
+  --expense-0: #ff8a7a;
+  --expense-1: #ffb9ae;
+  --expense-2: #d9604f;
+  --expense-3: #ffd9d3;
+  --expense-4: #a8483a;
+  --expense-5: #f29ac0;
+  --expense-6: #f2a65a;
+  --expense-7: #c79a7b;
 
   min-height: 100svh;
   color: var(--ink);
@@ -52,6 +60,22 @@ body:has(.fin) {
   }
   svg text {
     letter-spacing: -0.04em;
+  }
+
+  .nav-link {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--edge);
+    opacity: 1;
+  }
+  .nav-link:hover {
+    background: var(--surface-hover);
   }
 
   .wrap {
@@ -349,7 +373,7 @@ body:has(.fin) {
     font-size: 14px;
 
     &:hover {
-      background: rgb(255 255 255 / 0.02);
+      background: var(--fin-hover);
     }
     &:has(input[type='date']) {
       grid-template-columns: minmax(0, 1fr) 84px 100px 128px 24px;
@@ -395,7 +419,7 @@ body:has(.fin) {
     min-height: 0;
     margin: 6px 0;
     padding: 0;
-    border: 1px dashed rgb(255 255 255 / 0.16);
+    border: 1px dashed var(--fin-dash);
     border-radius: 6px;
   }
   .cell.empty:hover {
@@ -422,7 +446,7 @@ body:has(.fin) {
     max-width: 100%;
     padding: 4px 9px;
     border-radius: 20px;
-    background: rgb(255 255 255 / 0.06);
+    background: var(--fin-tint);
     font-size: 12px;
     white-space: nowrap;
 
@@ -451,7 +475,7 @@ body:has(.fin) {
     border-top: 0;
   }
   .new:hover {
-    background: rgb(255 255 255 / 0.02);
+    background: var(--fin-hover);
     color: var(--ink);
   }
 
@@ -534,7 +558,7 @@ body:has(.fin) {
     width: 36px;
     height: 22px;
     border-radius: 20px;
-    background: #3a3a3a;
+    background: var(--fin-off);
     transition: background-color 0.2s;
 
     &::after {
@@ -635,6 +659,11 @@ body:has(.fin) {
       font-size: 16px;
     }
   }
+  .signin + .nav-link {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+  }
   .fin-wait {
     padding-top: 40svh;
     text-align: center;
@@ -694,7 +723,10 @@ body:has(.fin) {
     }
     .right {
       width: 100%;
-      justify-content: space-between;
+
+      .tabs {
+        margin-right: auto;
+      }
     }
     .charts {
       grid-template-columns: minmax(0, 1fr);
@@ -755,5 +787,36 @@ body:has(.fin) {
     .row > .x {
       grid-area: x;
     }
+  }
+}
+
+/* On white the pale chart colours would vanish, so light mode has deeper ones. */
+[data-theme='light'] .fin {
+  --fin-muted: color-mix(in srgb, var(--ink) 68%, transparent);
+  --fin-faint: color-mix(in srgb, var(--ink) 58%, transparent);
+  --fin-off: #c4c4c4;
+  --none: #bdbdbd;
+  --more: #dcdcdc;
+  --income-0: #00822e;
+  --income-1: #57b57a;
+  --income-2: #005a20;
+  --income-3: #98d2ad;
+  --income-4: #2e6b45;
+  --income-5: #7fa58d;
+  --expense-0: #d9482f;
+  --expense-1: #f0907f;
+  --expense-2: #a2301c;
+  --expense-3: #f5b9ae;
+  --expense-4: #74261a;
+  --expense-5: #d06a9a;
+  --expense-6: #d98428;
+  --expense-7: #a07a5c;
+
+  /* cards are white here, so the ones that sit on the white page go grey */
+  .month {
+    background: var(--surface);
+  }
+  .month:hover {
+    background: var(--surface-hover);
   }
 }
